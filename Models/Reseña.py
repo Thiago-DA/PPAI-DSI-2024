@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 class Reseña(object):
 
     """Devolución realizada por cada usuario para un vino"""

@@ -94,7 +94,6 @@ class Vino(object):
         self._imagenEtiqueta = value
 
 
-
     @property
     def notaDeCataBodega(self) -> str:
         """No sé si refiere a una nota numérica o a una nota escrita"""
@@ -120,20 +119,86 @@ class Vino(object):
         return False
 
 
-    # Quizás sea mejor devolver un diccionario que sea { reseña: fecha }
-    def buscarFechaReseña(self) -> list[datetime]:
+    def buscarFechaReseña(self) -> dict:
         """
         Si un vino tiene una reseña,
         este método pide la fecha en que fue realizada la misma
+
+        :returns: dict { Reseña: datetime }
         """
-        fechas = []
-        for reseña in self.reseñas:
-            fechas.append(reseña.getFechaReseña())
+        fechas = { reseña: reseña.getFechaReseña for reseña in self.reseñas }
 
         return fechas
 
     
-    def esReseñaPremium(self, reseñas:list[Reseña]):
-        """Comprueba para un conjunto de reseñas, cuáles son premium"""
+    def esReseñaPremium(self, reseñas:list[Reseña]) -> list:
+        """Para un conjunto de reseñas, devuelve sólo aquellas que son premium"""
+        premium = [ reseña for reseña in reseñas if reseña.esPremium ]
+
+        return premium
+
+
+    def promediar(self, sumatoria:float, cantidad:float):
+        """Divide la sumatoria entre la cantidad """
+        return sumatoria / cantidad
+
+
+    def calcularPromedioReseñas(self, reseñas:list[Reseña]):
+        """
+        Para un conjunto de reseñas, calcula el promedio
+        del puntaje de dichas reseñas
+        """
+        puntaje_total = 0
         for reseña in reseñas:
-            pass # Lo dejo acá y voy a dormir
+            puntaje_total += reseña.getPuntaje()
+
+        return self.promediar(puntaje_total, len(reseñas))
+
+    
+    def getNombre(self):
+        """Devuelve el nombre del vino """
+        return self.nombre
+
+
+    def getPrecioARS(self):
+        """Devuelve el precio sugerido para un vino """
+        return self.precioARS
+
+
+    def getNombreBodega(self):
+        """Devuelve el nombre de la bodega que produce el vino """
+        # TODO))
+        pass
+
+
+    def getRegiónBodega(self):
+        """Devuelve la región a la que pertenece la bodega que produce el vino """
+        # TODO))
+        pass
+
+
+    def getPaísBodega(self):
+        """Devuelve el país al que pertenece la bodega que produce el vino """
+        # TODO))
+        pass
+
+
+    def calcularRankinkg(self):
+        """No lo utilizamos """
+        pass
+
+
+    def compararEtiqueta(self):
+        """No lo utilizamos """
+        pass
+
+
+    def esDeBodega(self):
+        """No lo utilizamos """
+        pass
+
+
+    def esDeRegiónVitivinícola(self):
+        """No lo utilizamos """
+        pass
+

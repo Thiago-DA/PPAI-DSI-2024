@@ -1,1 +1,135 @@
-# TODO))
+from datetime import datetime
+from Models.Vino import Vino
+
+
+class GestorGenReporteRankingVinos(object):
+
+    """Gestor encargado de controlar y coordinar
+    la lógica del negocio para generar un Excel
+    con el ranking de los vinos"""
+
+    # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
+    def __init__(self, fechaDesde, fechaHasta, tipoReseña, tipoReporte, promedioSommelier):
+        self._fechaDesde = fechaDesde
+        self._fechaHasta = fechaHasta
+        self._tipoReseña = tipoReseña
+        self._tipoReporte = tipoReporte
+        self._promedioSommelier = promedioSommelier
+        
+
+    @property
+    def fechaDesde(self) -> datetime:
+        """Filtrar reseñas realizadas desde esta fecha"""
+        return self._fechaDesde
+
+    @fechaDesde.setter
+    def fechaDesde(self, value: datetime):
+        self._fechaDesde = value
+
+
+    @property
+    def fechaHasta(self) -> datetime:
+        """Filtrar reseñas realizadas hasta no más de esta fecha"""
+        return self._fechaHasta
+
+    @fechaHasta.setter
+    def fechaHasta(self, value: datetime):
+        self._fechaHasta = value
+
+
+    @property
+    def tipoReseña(self) -> str:
+        """Ni idea"""
+        return self._tipoReseña
+
+    @tipoReseña.setter
+    def tipoReseña(self, value: str):
+        self._tipoReseña = value
+
+
+    @property
+    def tipoReporte(self) -> str:
+        """Define el formato de salida del reporte"""
+        return self._tipoReporte
+
+    @tipoReporte.setter
+    def tipoReporte(self, value: str):
+        self._tipoReporte = value
+
+        
+    @property
+    def promedioSommelier(self) -> float:
+        """Resultado del promedio de únicamente todas las reseñas realizadas por sommeliers"""
+        return self._promedioSommelier
+
+    @promedioSommelier.setter
+    def promedioSommelier(self, value: float):
+        self._promedioSommelier = value
+
+
+    def generarRankingVinos(self):
+        """TODO)) Método que inicia la lógica de negocio"""
+        # pantalla.solicitarFechaDesdeReseñas()
+        # pantalla.solicitarFechaHastaReseñas()
+
+
+    def tomarFechaDesdeReseñas(self, fechaDesde:datetime):
+        """Almacena la fecha desde para filtrar reseñas """
+        self.fechaDesde = fechaDesde
+
+
+    def tomarFechaHastaReseñas(self, fechaHasta:datetime):
+        """Almacena la fecha hasta para filtrar reseñas """
+        self.fechaHasta = fechaHasta
+
+
+    def validarFechas(self):
+        """Valida que la fecha desde no sea mayor a la fecha hasta"""
+        # Si las fechas son iguales entonces se toman todas las de un solo día
+        return self.fechaDesde < self.fechaHasta
+
+
+    def tomarTipoReseña(self, tipo:str):
+        """Almacena el tipo de reseña seleccionado por el usuario """
+        self.tipoReseña = tipo
+
+
+    def tomarTipoReporte(self, tipo:str):
+        """Almacena el tipo de reporte seleccionado por el usuario"""
+        self.tipoReporte = tipo
+
+
+    def generarReporte(self):
+        """TODO)) """
+        pass
+
+
+    def tomarConfirmaciónGenReporte(self):
+        """TODO)) """
+        self.generarReporte()
+
+
+    def validarFechaEnPeriodo(self):
+        """
+        TODO))
+        Valida que las fechas correspondientes
+        a cada reseña estén dentro
+        del período ingresado por pantalla
+        """
+        pass
+
+
+    def ordenarPorCalificación(self):
+        """TODO)) Ordena los vinos según su promedio de reseñas """
+        pass
+
+
+    def getPaisBodega(self):
+        """TODO)) Devuelve el país en el que se encuentra una bodega"""
+        pass
+
+
+    def informarGeneraciónExitosa(self):
+        """TODO)) Muestra un mensaje de éxito por pantalla"""
+        pass
+
