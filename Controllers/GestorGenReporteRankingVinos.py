@@ -9,12 +9,12 @@ class GestorGenReporteRankingVinos(object):
     con el ranking de los vinos"""
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
-    def __init__(self, fechaDesde, fechaHasta, tipoReseña, tipoReporte, promedioSommelier):
-        self._fechaDesde = fechaDesde
-        self._fechaHasta = fechaHasta
-        self._tipoReseña = tipoReseña
-        self._tipoReporte = tipoReporte
-        self._promedioSommelier = promedioSommelier
+    def __init__(self):
+        self._fechaDesde = datetime(1970, 1, 1)
+        self._fechaHasta  = datetime(1970, 1, 1)
+        self._tipoReseña = "Tipo 1"
+        self._tipoReporte = "Excel"
+        self._promedioSommelier = 0
         
 
     @property

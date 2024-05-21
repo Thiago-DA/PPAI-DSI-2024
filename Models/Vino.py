@@ -1,5 +1,5 @@
 from datetime import datetime
-from Reseña import Reseña
+from Models.Reseña import Reseña
 
 
 class Vino(object):
