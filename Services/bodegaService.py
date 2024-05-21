@@ -23,7 +23,7 @@
     @property
     def listaNombre(self) -> list(str):
         return ("Villa Benegas,La Rosa,El Mendozino,Le deuxième,Tagliatelle secche, ")"""
-import random
+
 import Models.Bodega
 bodega1 = Models.Bodega.Bodega(
     nombre="El Mendozino",
