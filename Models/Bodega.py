@@ -60,11 +60,6 @@ class Bodega(object):
         self._periodoActualización = value
 
 
-    def getNombre(self) -> str:
-        """Obtener el nombre de la bodega"""
-        return self.nombre
-
-
     def getRegiónBodega(self):
         """Obtiene la región en la que se encuentra ubicada la bodega"""
         # Importar la región para ejecutar el método getRegión

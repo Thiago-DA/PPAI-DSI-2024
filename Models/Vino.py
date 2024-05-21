@@ -154,16 +154,6 @@ class Vino(object):
 
         return self.promediar(puntaje_total, len(reseñas))
 
-    
-    def getNombre(self):
-        """Devuelve el nombre del vino """
-        return self.nombre
-
-
-    def getPrecioARS(self):
-        """Devuelve el precio sugerido para un vino """
-        return self.precioARS
-
 
     def getNombreBodega(self):
         """Devuelve el nombre de la bodega que produce el vino """

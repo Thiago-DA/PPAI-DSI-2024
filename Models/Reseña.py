@@ -61,15 +61,7 @@ class Reseña(object):
         self._esPremium = value
         
 
-    def getFechaReseña(self) -> datetime:
-        """Devuelve la fecha en que se realizó una reseña """
-        return self.fechaReseña
-
     # noEsPremium() creo que se quita
-
-    def getPuntaje(self) -> float:
-        return self.puntaje
-
 
     def sosDeEnófilo(self):
         """No la utilizamos """
