@@ -52,7 +52,7 @@ class Reportes(QWidget):
         # Los tipos de reportes en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
         self._tiposReportes = [
             "Excel", "PDF",
-            "TXT", "Mail"
+            "Pantalla"
         ]
         self.gestor = None
         self.construirUI()
