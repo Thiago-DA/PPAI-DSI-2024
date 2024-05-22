@@ -1,7 +1,6 @@
-from datetime import datetime
-from PyQt6.QtCore import QSize, Qt, QDateTime
+from PyQt6.QtCore import Qt, QDateTime
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QRadioButton, QStyle, QTextEdit, QVBoxLayout, QWidget, QDateEdit
+from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStyle, QVBoxLayout, QWidget, QDateEdit
 
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
 
@@ -48,103 +47,122 @@ class Botones(QWidget):
 
 
 class Reportes(QWidget):
-    def __init__(self, gestor):
+    def __init__(self):
         super().__init__()
-        self.gestor = gestor
         # Los tipos de reportes en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
         self._tiposReportes = [
             "Excel", "PDF",
             "TXT", "Mail"
         ]
+        self.gestor = None
         self.construirUI()
 
     def construirUI(self):
-        lblTipoReporte = QLabel("Tipo de reporte:")
+        self._lblTipoReporte = QLabel("Tipo de reporte:")
+        self._lblTipoReporte.setVisible(False)
         self._cmbTipoReporte = QComboBox()
 
         for tipo in self._tiposReportes:
             self._cmbTipoReporte.addItem(tipo)
+        self._cmbTipoReporte.setCurrentIndex(-1)
+        self._cmbTipoReporte.currentIndexChanged.connect(self.tomarTipoReporte)
         self._cmbTipoReporte.setCurrentIndex(0)
-        # self._cmbTipoReseña.currentIndexChanged.connect(self.tomarTipoReseña)
+        self._cmbTipoReporte.setVisible(False)
         self._cmbTipoReporte.setDisabled(True)
 
         lytReporte = QHBoxLayout()
-        lytReporte.addWidget(lblTipoReporte)
+        lytReporte.addWidget(self._lblTipoReporte)
         lytReporte.addWidget(self._cmbTipoReporte)
 
         self.setLayout(lytReporte)
 
-    def solicitarTipoReporte(self, toggle):
-        self._cmbTipoReporte.setDisabled(not toggle)
+    def mostrarYSolicitarTiposReporte(self, habilitado, gestor):
+        self.gestor = gestor
+        self._lblTipoReporte.setVisible(habilitado)
+        self._cmbTipoReporte.setVisible(habilitado)
+        self._cmbTipoReporte.setDisabled(not habilitado)
 
     def tomarTipoReporte(self):
-        self.gestor.tomarTipoReporte(self._cmbTipoReporte.currentText())
+        tipo = None
+        if self._lblTipoReporte.isVisible():
+            tipo = self._cmbTipoReporte.currentText()
+        if self.gestor is not None:
+            self.gestor.tomarTipoReporte(tipo)
 
 
 class Reseñas(QWidget):
-    def __init__(self, gestor):
+    def __init__(self):
         super().__init__()
-        self.gestor = gestor
         # Los tipos de reseña en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
-        self._tiposReseñas = [
-            "Tipo 1", "Tipo 2",
-            "Tipo 3", "Tipo 4"
-        ]
+        self._tiposResenias = [ "Normales", "De Sommelier", "De Amigos" ]
+        self.gestor = None
         self.construirUI()
 
     def construirUI(self):
-        lblTipoReseña = QLabel("Tipo de reseña:")
-        self._cmbTipoReseña = QComboBox()
+        self._lblTipoReseña = QLabel("Tipo de reseña:")
+        self._lblTipoReseña.setVisible(False)
+        self._cmbTipoResenia = QComboBox()
 
-        for tipo in self._tiposReseñas:
-            self._cmbTipoReseña.addItem(tipo)
-        # Segfaults for some reason wtf
-        # self._cmbTipoReseña.currentIndexChanged.connect(self.tomarTipoReseña)
-        self._cmbTipoReseña.setCurrentIndex(0)
-        self._cmbTipoReseña.setDisabled(True)
+        for tipo in self._tiposResenias:
+            self._cmbTipoResenia.addItem(tipo)
+        self._cmbTipoResenia.currentIndexChanged.connect(self.tomarTipoResenia)
+        self._cmbTipoResenia.setCurrentIndex(-1)
+        self._cmbTipoResenia.setCurrentIndex(0)
+        self._cmbTipoResenia.setCurrentIndex(-1)
 
         lytReseña = QHBoxLayout()
-        lytReseña.addWidget(lblTipoReseña)
-        lytReseña.addWidget(self._cmbTipoReseña)
+        lytReseña.addWidget(self._lblTipoReseña)
+        lytReseña.addWidget(self._cmbTipoResenia)
 
         self.setLayout(lytReseña)
 
-    def solicitarTipoReseña(self, toggle):
-        self._cmbTipoReseña.setDisabled(not toggle)
+    def solicitarTipoResenia(self, toggle, gestor):
+        self.gestor = gestor
+        self._lblTipoReseña.setVisible(toggle)
+        self._cmbTipoResenia.setVisible(toggle)
+        self._cmbTipoResenia.setDisabled(not toggle)
+        if not toggle:
+            self._cmbTipoResenia.setCurrentIndex(-1)
+            self.gestor.tomarTipoReseña(None)
 
-    def tomarTipoReseña(self):
-        self.gestor.tomarTipoReseña(self._cmbTipoReseña.currentText())
+
+    def tomarTipoResenia(self):
+        tipo = self._cmbTipoResenia.currentText()
+        if tipo != "" or tipo != None:
+            if self.gestor is not None: 
+                self.gestor.tomarTipoReseña(tipo)
 
 
 class Fechas(QWidget):
-    def __init__(self, gestor):
+    def __init__(self):
         super().__init__()
         self._fechaDesde = QDateEdit()
         self._fechaHasta = QDateEdit()
-        self.gestor = gestor
+        self.gestor = None
         self.construirUI()
 
     def construirUI(self):
-        self._msgValidaciónFechasLbl = QLabel()
+        self._lblValidacionFechas = QLabel()
 
         datepickers = [self._fechaDesde, self._fechaHasta]
         for d in datepickers:
             d.dateChanged.connect(self.tomarFechaDesdeYHasta)
-            d.setDateTime(QDateTime.currentDateTime())
             d.setCalendarPopup(True)
             d.setAlignment(qa.AlignLeft | qa.AlignTop)
+            d.setVisible(False)
 
-        lblFechaDesde = QLabel("Fecha Desde: ")
-        lblFechaHasta = QLabel("Fecha Hasta: ")
-        labels = [lblFechaDesde, lblFechaHasta, self._msgValidaciónFechasLbl]
+        self._lblFechaDesde = QLabel("Fecha Desde: ")
+        self._lblFechaHasta = QLabel("Fecha Hasta: ")
+        labels = [self._lblFechaDesde, self._lblFechaHasta, self._lblValidacionFechas]
         for l in labels:
             l.setAlignment(qa.AlignLeft | qa.AlignTop)
+            l.setVisible(False)
 
         lytFechaDesde = QHBoxLayout()
         lytFechaHasta = QHBoxLayout()
         layouts = [lytFechaDesde, lytFechaHasta]
         lytFechas = QVBoxLayout()  # Layout final que contiene a los 2 anteriores
-        lytFechas.addWidget(self._msgValidaciónFechasLbl)
+        lytFechas.addWidget(self._lblValidacionFechas)
         for i in range(len(layouts)):
             layouts[i].addWidget(labels[i])
             layouts[i].addWidget(datepickers[i])
@@ -153,18 +171,28 @@ class Fechas(QWidget):
         lytFechas.setSpacing(25)
         self.setLayout(lytFechas)
 
-    def tomarFechaDesdeYHasta(self):
-        fechaDesde = self._fechaDesde.date().toPyDate()
-        fechaHasta = self._fechaHasta.date().toPyDate()
-        sonValidas = self.gestor.tomarFechaDesdeYHasta(fechaDesde, fechaHasta)
-        if sonValidas:
-            self._msgValidaciónFechasLbl.setText(
-                "El rango de fechas seleccionado es válido")
+    def solicitarFechaDesdeYHasta(self, gestor):
+        self.gestor = gestor
+        self._fechaDesde.setVisible(True)
+        self._fechaDesde.setDateTime(QDateTime.currentDateTime())
+        self._fechaHasta.setVisible(True)
+        self._fechaHasta.setDateTime(QDateTime.currentDateTime())
+        self._lblFechaDesde.setVisible(True)
+        self._lblFechaHasta.setVisible(True)
+        self._lblValidacionFechas.setVisible(True)
 
-        else:
-            self._msgValidaciónFechasLbl.setText(
-                "La fecha desde no puede ser mayor que la fecha hasta")
-        return sonValidas
+    def tomarFechaDesdeYHasta(self):
+        if self.gestor is not None:
+            fechaDesde = self._fechaDesde.date().toPyDate()
+            fechaHasta = self._fechaHasta.date().toPyDate()
+            sonValidas = self.gestor.tomarFechaDesdeYHasta(fechaDesde, fechaHasta)
+            if sonValidas:
+                self._lblValidacionFechas.setText(
+                    "El rango de fechas seleccionado es válido")
+
+            else:
+                self._lblValidacionFechas.setText(
+                    "La fecha desde no puede ser mayor que la fecha hasta")
 
 
 class WindowGenReporte(QMainWindow):
@@ -174,10 +202,12 @@ class WindowGenReporte(QMainWindow):
         super().__init__()
         self.setWindowTitle("Generar Reporte Ranking Vinos")
         self.setFixedSize(600, 480)
+        self.gestor = None
+        self.construirUI()
 
     def solicitarFechaDesdeYHasta(self, gestor):
         self.gestor = gestor
-        self.construirUI()
+        self._frameFechas.solicitarFechaDesdeYHasta(self.gestor)
 
     def construirUI(self):
         # Labels
@@ -185,9 +215,9 @@ class WindowGenReporte(QMainWindow):
         lblTitle.setAlignment(qa.AlignLeft)
         # self._frameReportes = Reportes(self.gestor)
         self._frameBotones = Botones()
-        self._frameReportes = Reportes(self.gestor)
-        self._frameReseñas = Reseñas(self.gestor)
-        self._frameFechas = Fechas(self.gestor)
+        self._frameReportes = Reportes()
+        self._frameReseñas = Reseñas()
+        self._frameFechas = Fechas()
 
         # Layout design
         self._lytMain = QVBoxLayout()
@@ -211,7 +241,7 @@ class WindowGenReporte(QMainWindow):
         self.setCentralWidget(container)
 
     def solicitarTipoReseña(self, toggleCombo):
-        self._frameReseñas.solicitarTipoReseña(toggleCombo)
+        self._frameReseñas.solicitarTipoResenia(toggleCombo, self.gestor)
 
-    def solicitarTipoReporte(self, toggleCombo):
-        self._frameReportes.solicitarTipoReporte(toggleCombo)
+    def mostrarYSolicitarTiposReporte(self, toggleCombo):
+        self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)

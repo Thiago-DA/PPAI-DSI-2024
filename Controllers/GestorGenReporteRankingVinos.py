@@ -93,7 +93,10 @@ class GestorGenReporteRankingVinos(object):
     def tomarTipoReseña(self, tipo:str):
         """Almacena el tipo de reseña seleccionado por el usuario """
         self.tipoReseña = tipo
-        print(self.tipoReseña)
+        habilitado = True
+        if tipo is None:
+            habilitado = False
+        self.pantalla.mostrarYSolicitarTiposReporte(habilitado)
 
 
     def tomarTipoReporte(self, tipo:str):
