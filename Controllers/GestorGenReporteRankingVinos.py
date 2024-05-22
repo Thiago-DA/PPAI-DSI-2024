@@ -1,6 +1,6 @@
 from datetime import date
 from Models.Vino import Vino
-# from Views.VistaGenReporteRankingVinos import WindowGenReporte as pantalla
+from Views.VistaGenReporteRankingVinos import WindowGenReporte
 
 
 class GestorGenReporteRankingVinos(object):
@@ -10,12 +10,13 @@ class GestorGenReporteRankingVinos(object):
     con el ranking de los vinos"""
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
-    def __init__(self):
+    def __init__(self, pantalla):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
         self._tipoReseña = "Tipo 1"
         self._tipoReporte = "Excel"
         self._promedioSommelier = 0
+        self.pantalla = pantalla
         # self.pantalla = pantalla(self)
         
 
@@ -69,31 +70,30 @@ class GestorGenReporteRankingVinos(object):
         self._promedioSommelier = value
 
 
-    def generarRankingVinos(self, app):
+    def generarRankingVinos(self):
         """TODO)) Método que inicia la lógica de negocio"""
-        # self.pantalla.solicitarFechaDesdeYHasta()
+        self.pantalla.solicitarFechaDesdeYHasta(gestor=self)
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
         """Almacena las fechas desde y hasta para filtrar reseñas """
         self.fechaDesde = fechaDesde
         self.fechaHasta = fechaHasta
-        sonValidas = self.validarFechas()
-        if sonValidas:
-            # pantalla(self).solicitarTipoReseña()
-            pass
-        return sonValidas
+        return self.validarFechas()
 
 
     def validarFechas(self):
         """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
-        return self.fechaDesde <= self.fechaHasta
+        sonValidas = self.fechaDesde <= self.fechaHasta
+        self.pantalla.solicitarTipoReseña(sonValidas)
+        return sonValidas
 
 
     def tomarTipoReseña(self, tipo:str):
         """Almacena el tipo de reseña seleccionado por el usuario """
         self.tipoReseña = tipo
+        print(self.tipoReseña)
 
 
     def tomarTipoReporte(self, tipo:str):
