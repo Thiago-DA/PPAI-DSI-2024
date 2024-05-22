@@ -1,5 +1,6 @@
-from datetime import datetime
+from datetime import date
 from Models.Vino import Vino
+# from Views.VistaGenReporteRankingVinos import WindowGenReporte as pantalla
 
 
 class GestorGenReporteRankingVinos(object):
@@ -10,30 +11,31 @@ class GestorGenReporteRankingVinos(object):
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
     def __init__(self):
-        self._fechaDesde = datetime(1970, 1, 1)
-        self._fechaHasta  = datetime(1970, 1, 1)
+        self._fechaDesde = date(1970, 1, 1)
+        self._fechaHasta  = date(1970, 1, 1)
         self._tipoReseña = "Tipo 1"
         self._tipoReporte = "Excel"
         self._promedioSommelier = 0
+        # self.pantalla = pantalla(self)
         
 
     @property
-    def fechaDesde(self) -> datetime:
+    def fechaDesde(self) -> date:
         """Filtrar reseñas realizadas desde esta fecha"""
         return self._fechaDesde
 
     @fechaDesde.setter
-    def fechaDesde(self, value: datetime):
+    def fechaDesde(self, value: date):
         self._fechaDesde = value
 
 
     @property
-    def fechaHasta(self) -> datetime:
+    def fechaHasta(self) -> date:
         """Filtrar reseñas realizadas hasta no más de esta fecha"""
         return self._fechaHasta
 
     @fechaHasta.setter
-    def fechaHasta(self, value: datetime):
+    def fechaHasta(self, value: date):
         self._fechaHasta = value
 
 
@@ -67,26 +69,26 @@ class GestorGenReporteRankingVinos(object):
         self._promedioSommelier = value
 
 
-    def generarRankingVinos(self):
+    def generarRankingVinos(self, app):
         """TODO)) Método que inicia la lógica de negocio"""
-        # pantalla.solicitarFechaDesdeReseñas()
-        # pantalla.solicitarFechaHastaReseñas()
+        # self.pantalla.solicitarFechaDesdeYHasta()
 
 
-    def tomarFechaDesdeReseñas(self, fechaDesde:datetime):
-        """Almacena la fecha desde para filtrar reseñas """
+    def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
+        """Almacena las fechas desde y hasta para filtrar reseñas """
         self.fechaDesde = fechaDesde
-
-
-    def tomarFechaHastaReseñas(self, fechaHasta:datetime):
-        """Almacena la fecha hasta para filtrar reseñas """
         self.fechaHasta = fechaHasta
+        sonValidas = self.validarFechas()
+        if sonValidas:
+            # pantalla(self).solicitarTipoReseña()
+            pass
+        return sonValidas
 
 
     def validarFechas(self):
         """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
-        return self.fechaDesde < self.fechaHasta
+        return self.fechaDesde <= self.fechaHasta
 
 
     def tomarTipoReseña(self, tipo:str):

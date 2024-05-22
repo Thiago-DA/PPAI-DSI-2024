@@ -1,11 +1,11 @@
-from datetime import datetime
+from datetime import date
 
 
 class Reseña(object):
 
     """Devolución realizada por cada usuario para un vino"""
 
-    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:datetime, tipoReseña:str, comentario:str):
+    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, tipoReseña:str, comentario:str):
         self._puntaje = puntaje
         self._esPremium = esPremium
         self._fechaReseña = fechaReseña
@@ -23,12 +23,12 @@ class Reseña(object):
 
 
     @property
-    def fechaReseña(self) -> datetime:
+    def fechaReseña(self) -> date:
         """dd/mm/yyyy, Cuándo se realizó la reseña"""
         return self._fechaReseña
 
     @fechaReseña.setter
-    def fechaReseña(self, value: datetime):
+    def fechaReseña(self, value: date):
         self._fechaReseña = value
 
 
