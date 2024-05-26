@@ -1,22 +1,19 @@
+from Models.Provincia import Provincia
 
+class ProvinciaService(object):
 
-import Models.Provincia
+    """Devuelve algunas provincias"""
 
-privincia1 = Models.Provincia.Provincia(nombre="Mendoza")
-privincia2 = Models.Provincia.Provincia(nombre="Cordoba")
+    def __init__(self):
+        self.crearProvincias()
 
-privincia3 = Models.Provincia.Provincia(nombre="Paris")
-privincia4 = Models.Provincia.Provincia(nombre="Lion")
-
-privincia5 = Models.Provincia.Provincia(nombre="Venecia")
-privincia6 = Models.Provincia.Provincia(nombre="Piamonte")
-
-privincia7 = Models.Provincia.Provincia(nombre="Creta")
-privincia8 = Models.Provincia.Provincia(nombre="Atenas")
-
-privincia9 = Models.Provincia.Provincia(nombre="Sidney")
-privincia10 = Models.Provincia.Provincia(nombre="Koalandia")
-
-
-
-
+    def crearProvincias(self):
+        nombresProvincias = [ 
+            "Mendoza", "Córdoba", "París", "Lion", "Venecia",
+            "Piamonte","Creta", "Atenas", "Sidney", "Koalandia"
+        ]
+        provincias = []
+        for nombre in nombresProvincias:
+            provincias.append(Provincia(nombre))
+        return provincias
+        
