@@ -2,12 +2,13 @@ class Bodega(object):
 
     """Bodega de la cual proviene un vino"""
 
-    def __init__(self, nombre, coordenadasUbicación, descripción, historia, periodoActualización):
+    def __init__(self, nombre, coordenadasUbicación, descripción, historia, periodoActualización, región):
         self._nombre = nombre
         self._coordenadasUbicación = coordenadasUbicación
         self._descripción = descripción
         self._historia = historia
         self._periodoActualización = periodoActualización
+        self._región = región
         
 
     @property
@@ -62,8 +63,8 @@ class Bodega(object):
 
     def getRegiónBodega(self):
         """Obtiene la región en la que se encuentra ubicada la bodega"""
-        # Importar la región para ejecutar el método getRegión
-        pass
+        # Debería devolver el nombre?
+        return self._región.nombre
 
 
     def contarReseñas(self):

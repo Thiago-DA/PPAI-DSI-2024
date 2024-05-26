@@ -7,7 +7,7 @@ class ReseñaService(object):
     """Devuelve algunas reseñas"""
 
     def __init__(self):
-        self.crearReseñas()
+        pass
 
     def crearReseñas(self):
         puntajes = [ 8.5, 10, 7.2, 5, 3, 1, 9.8, 6.4, 2 ]

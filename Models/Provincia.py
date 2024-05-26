@@ -2,8 +2,9 @@ class Provincia(object):
 
     """Provincia dentro de un País al que pertenece la bodega"""
 
-    def __init__(self, nombre):
+    def __init__(self, nombre, regiones):
         self._nombre = nombre
+        self._regiones = regiones
         
     @property
     def nombre(self) -> str:
@@ -15,10 +16,21 @@ class Provincia(object):
         self._nombre = value
 
 
-    def conocerRegion(self):
+    @property
+    def regiones(self) -> list:
+        return self._regiones
+
+    @regiones.setter
+    def regiones(self, value: list):
+        self._regiones = value
+
+
+    def esTuRegión(self, región):
         """Conocer región de la bodega? """
-        # TODO)) aunque creo que se quita
-        pass
+        for region in self._regiones:
+            if region.nombre == región:
+                return True
+        return False
 
 
     def mostrarRegiones(self):

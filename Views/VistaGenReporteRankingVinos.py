@@ -4,6 +4,75 @@ from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMainWindow, QMessag
 
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
 
+class WindowGenReporte(QMainWindow):
+    def __init__(self):
+        # When you subclass a Qt class you must always call the
+        # super __init__ function to allow Qt to set up the object.
+        super().__init__()
+        self.setWindowTitle("Generar Reporte Ranking Vinos")
+        self.setFixedSize(600, 480)
+        self.gestor = None
+        self.construirUI()
+
+    def solicitarFechaDesdeYHasta(self, gestor):
+        self.gestor = gestor
+        self._frameFechas.solicitarFechaDesdeYHasta(self.gestor)
+
+    def construirUI(self):
+        # Labels
+        lblTitle = QLabel("Generar Reporte Ranking Vinos")
+        lblTitle.setAlignment(qa.AlignLeft)
+        self._frameBotones = Botones()
+        self._frameReportes = Reportes()
+        self._frameReseñas = Reseñas()
+        self._frameFechas = Fechas()
+
+        # Layout design
+        self._lytMain = QVBoxLayout()
+
+        # Add to the main layout in order of appearance
+        self._lytMain.addWidget(lblTitle)
+        self._lytMain.addWidget(self._frameFechas)
+        self._lytMain.addWidget(self._frameReseñas)
+        self._lytMain.addWidget(self._frameReportes)
+        self._lytMain.addWidget(self._frameBotones)
+
+        # Set the window's layout
+        container = QWidget()
+        container.setLayout(self._lytMain)
+
+        # Set the central widget of the Window.
+        self.setCentralWidget(container)
+
+    def solicitarTipoReseña(self, toggleCombo):
+        self._frameReseñas.solicitarTipoResenia(toggleCombo, self.gestor)
+
+    def mostrarYSolicitarTiposReporte(self, toggleCombo):
+        self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)
+
+    def solicitarConfirmaciónGenReporte(self, toggleAceptar):
+        self._frameBotones.toggleAceptar(toggleAceptar, self.gestor)
+
+    def informarNoHayReseñasPremium(self):
+        pass
+
+    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado=""):
+        dlg = QMessageBox(self)
+        dlg.setWindowTitle("Generación de Reporte")
+        if fueExitosa:
+            dlg.setText("El reporte fue generado con éxito")
+            dlg.setIcon(QMessageBox.Icon.Information)
+        else:
+            dlg.setText("Ocurrió un error al generar el reporte")
+            if msgPersonalizado != "":
+                dlg.setText(msgPersonalizado)
+            dlg.setIcon(QMessageBox.Icon.Warning)
+        dlg.setStandardButtons(QMessageBox.StandardButton.Ok)
+        button = dlg.exec()
+
+        if button == QMessageBox.StandardButton.Ok:
+            dlg.close()
+
 
 class Botones(QWidget):
     def __init__(self):
@@ -205,60 +274,3 @@ class Fechas(QWidget):
                 self._lblValidacionFechas.setText(
                     "La fecha desde no puede ser mayor que la fecha hasta")
 
-
-class WindowGenReporte(QMainWindow):
-    def __init__(self):
-        # When you subclass a Qt class you must always call the
-        # super __init__ function to allow Qt to set up the object.
-        super().__init__()
-        self.setWindowTitle("Generar Reporte Ranking Vinos")
-        self.setFixedSize(600, 480)
-        self.gestor = None
-        self.construirUI()
-
-    def solicitarFechaDesdeYHasta(self, gestor):
-        self.gestor = gestor
-        self._frameFechas.solicitarFechaDesdeYHasta(self.gestor)
-
-    def construirUI(self):
-        # Labels
-        lblTitle = QLabel("Generar Reporte Ranking Vinos")
-        lblTitle.setAlignment(qa.AlignLeft)
-        # self._frameReportes = Reportes(self.gestor)
-        self._frameBotones = Botones()
-        self._frameReportes = Reportes()
-        self._frameReseñas = Reseñas()
-        self._frameFechas = Fechas()
-
-        # Layout design
-        self._lytMain = QVBoxLayout()
-
-        # self.frameFechas = Fechas(self.gestor)
-        # self.frameReseñas = Reseñas(self.gestor)
-        # accept_cancel_btns = AcceptCancelButtons()
-
-        # Add to the main layout in order of appearance
-        self._lytMain.addWidget(lblTitle)
-        self._lytMain.addWidget(self._frameFechas)
-        self._lytMain.addWidget(self._frameReseñas)
-        self._lytMain.addWidget(self._frameReportes)
-        self._lytMain.addWidget(self._frameBotones)
-
-        # Set the window's layout
-        container = QWidget()
-        container.setLayout(self._lytMain)
-
-        # Set the central widget of the Window.
-        self.setCentralWidget(container)
-
-    def solicitarTipoReseña(self, toggleCombo):
-        self._frameReseñas.solicitarTipoResenia(toggleCombo, self.gestor)
-
-    def mostrarYSolicitarTiposReporte(self, toggleCombo):
-        self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)
-
-    def solicitarConfirmaciónGenReporte(self, toggleAceptar):
-        self._frameBotones.toggleAceptar(toggleAceptar, self.gestor)
-
-    def informarNoHayReseñasPremium(self):
-        pass

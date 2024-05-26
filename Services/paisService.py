@@ -1,4 +1,5 @@
 from Models.Pais import Pais
+from Services.provinciasService import ProvinciaService
 
 
 class PaisService(object):
@@ -6,11 +7,13 @@ class PaisService(object):
     """Devuelve algunos países"""
 
     def __init__(self):
-        self.crearPaises()
+        pass
 
     def crearPaises(self):
         nombresPaises = [ "Argentina", "Francia", "Italia", "Grecia", "Australia" ]
         paises = []
         for nombre in nombresPaises:
-            paises.append(Pais(nombre))
+            paises.append(
+                Pais(nombre, ProvinciaService().crearProvincias())
+            )
         return paises

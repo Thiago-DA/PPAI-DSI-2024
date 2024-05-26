@@ -6,15 +6,16 @@ class Vino(object):
 
     """Bebida alcohólica a evaluar por el usuario"""
 
-    def __init__(self, nombre, variedad, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas):
+    def __init__(self, nombre, varietal, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas, bodega):
         self._nombre = nombre
-        self._variedad = variedad
+        self._varietal = varietal
         self._precioARS = precioARS
         self._añada = añada
         self._fechaActualización = fechaActualización
         self._imagenEtiqueta = imagenEtiqueta
         self._notaDeCataBodega = notaDeCataBodega
         self._reseñas = reseñas
+        self._bodega = bodega
         self._reseñasPremiumEnPeriodo = []
         
 
@@ -29,13 +30,13 @@ class Vino(object):
 
 
     @property
-    def variedad(self) -> str:
+    def varietal(self) -> str:
         """Variedad del vino"""
-        return self._variedad
+        return self._varietal
 
-    @variedad.setter
-    def variedad(self, value: str):
-        self._variedad = value
+    @varietal.setter
+    def varietal(self, value: str):
+        self._varietal = value
 
 
     @property
@@ -90,6 +91,7 @@ class Vino(object):
     def notaDeCataBodega(self, value: str):
         self._notaDeCataBodega = value
 
+
     @property
     def reseñas(self) -> list[Reseña]:
         """Reseñas asociadas a un vino"""
@@ -98,6 +100,16 @@ class Vino(object):
     @reseñas.setter
     def reseña(self, value: list[Reseña]):
         self._reseña = value
+
+
+    @property
+    def reseñasPremiumEnPeriodo(self) -> list:
+        """doc"""
+        return self._reseñasPremiumEnPeriodo
+
+    @reseñasPremiumEnPeriodo.setter
+    def reseñasPremiumEnPeriodo(self, value: list):
+        self._reseñasPremiumEnPeriodo = value
 
 
     def tieneReseña(self) -> bool:
@@ -155,14 +167,12 @@ class Vino(object):
 
     def getNombreBodega(self):
         """Devuelve el nombre de la bodega que produce el vino """
-        # TODO))
-        pass
+        return self._bodega.nombre
 
 
     def getRegiónBodega(self):
         """Devuelve la región a la que pertenece la bodega que produce el vino """
-        # TODO))
-        pass
+        return self._bodega.getRegiónBodega()
 
 
     def getPaísBodega(self):

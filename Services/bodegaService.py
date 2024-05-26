@@ -1,4 +1,5 @@
 from Models.Bodega import Bodega
+from Services.regionService import RegionService
 
 
 class BodegaService(object):
@@ -6,10 +7,10 @@ class BodegaService(object):
     """Devuelve las bodegas que se supone están en la base de datos"""
 
     def __init__(self):
-        self.obtenerBodegas()
-        
+        pass
 
     def obtenerBodegas(self):
+        regiones = RegionService().crearRegiones()
         bodega1 = Bodega(
             nombre = "El Mendozino",
             coordenadasUbicación = [ -32.89084, -68.82717 ],
@@ -19,7 +20,8 @@ class BodegaService(object):
             historia = "Fundada el 20/05/2024, en tan solo 5 días gano gran popularidad, "
                      "gracias a la gran calidad de sus vinos y al "
                      "misterioso desaparecimiento de sus competidores en la zona ",
-            periodoActualización = "Semanal"
+            periodoActualización = "Semanal",
+            región = regiones[0]
         )
 
         bodega2 = Bodega(
@@ -30,7 +32,8 @@ class BodegaService(object):
                         "su vino esta bien, tiene mejor aroma que los habitantes de la ciudad  ",
             historia="Se dice que el viñedo esta en el mismo campo donde fue criada Juana de Arco, " + \
                      "aunque no hay pruebas de ello. ",
-            periodoActualización="Bimestral"
+            periodoActualización="Bimestral",
+            región = regiones[1]
         )
 
         bodega3 = Bodega(
@@ -40,7 +43,9 @@ class BodegaService(object):
                         "una de las mas importantes del País. " + \
                         "Su vino es perfecto para acompañar pastas frescas",
             historia="La fundó Roberto Baggio tras retirarse del futbol. ",
-            periodoActualización="Bimestral"
+            periodoActualización="Bimestral",
+            región = regiones[2]
+
         )
 
         bodega4 = Bodega(
@@ -50,7 +55,8 @@ class BodegaService(object):
                         "una de las mas importantes del País. " + \
                         "El favorito de Dioniso",
             historia="La receta de su vino mas popular fue creada por un descendiente del rey Minos ",
-            periodoActualización="Anual"
+            periodoActualización="Anual",
+            región = regiones[3]
         )
 
         bodega5 = Bodega(
@@ -61,7 +67,8 @@ class BodegaService(object):
                         "Te hace dar vueltas como un boomerang",
             historia="Su vino fue creado accidentalmente mientras " + \
                      "intentaba crear un veneno para arañas (no funcionó, de hecho, atrajo aun mas) ",
-            periodoActualización="Trimestral"
+            periodoActualización="Trimestral",
+            región = regiones[4]
         )
 
         bodegas = [bodega1, bodega2, bodega3, bodega4, bodega5]
