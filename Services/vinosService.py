@@ -23,7 +23,6 @@ class VinoService(object):
         ]
         imagenesEtiqueta = [ "img1", "img2", "img3", "img4", "img5" ]
         notasCata = [ "nota1", "nota2", "nota3", "nota4", "nota5" ]
-        reseñas = ReseñaService().crearReseñas()
         
         vinos = []
         for _ in range(randrange(5, 30)):
@@ -36,7 +35,7 @@ class VinoService(object):
                     fechasActu[randrange(0, len(fechasActu)-1)],
                     imagenesEtiqueta[randrange(0, len(imagenesEtiqueta)-1)],
                     notasCata[randrange(0, len(notasCata)-1)],
-                    reseñas[randrange(0, len(reseñas)-1)],
+                    ReseñaService().crearReseñas(),
                 )
             )
         return vinos 

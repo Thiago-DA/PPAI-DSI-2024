@@ -10,10 +10,12 @@ class Botones(QWidget):
         super().__init__()
         self._acceptButton = QPushButton("Aceptar")
         self._cancelButton = QPushButton("Cancelar")
+        self._gestor = None
         self.construirUI()
 
     def construirUI(self):
         btnAccept = self._acceptButton
+        btnAccept.clicked.connect(self.aceptar)
         btnAccept.setEnabled(False)
         btnCancel = self._cancelButton
         btnCancel.clicked.connect(self.cancelar)
@@ -28,6 +30,10 @@ class Botones(QWidget):
         lytBotones.addWidget(btnAccept)
 
         self.setLayout(lytBotones)
+
+    def toggleAceptar(self, toggle, gestor):
+        self._gestor = gestor
+        self._acceptButton.setEnabled(toggle)
 
     def cancelar(self):
         dlg = QMessageBox(self)
@@ -44,6 +50,9 @@ class Botones(QWidget):
             if isinstance(parent_window, WindowGenReporte):
                 parent_window.close()
 
+    def aceptar(self):
+        if self._gestor is not None:
+            self._gestor.tomarConfirmaciónGenReporte()
 
 
 class Reportes(QWidget):
@@ -76,18 +85,20 @@ class Reportes(QWidget):
 
         self.setLayout(lytReporte)
 
-    def mostrarYSolicitarTiposReporte(self, habilitado, gestor):
+    def mostrarYSolicitarTiposReporte(self, toggle, gestor):
         self.gestor = gestor
-        self._lblTipoReporte.setVisible(habilitado)
-        self._cmbTipoReporte.setVisible(habilitado)
-        self._cmbTipoReporte.setDisabled(not habilitado)
+        self._lblTipoReporte.setVisible(toggle)
+        self._cmbTipoReporte.setVisible(toggle)
+        self._cmbTipoReporte.setDisabled(not toggle)
+        if not toggle:
+            self._cmbTipoReporte.setCurrentIndex(-1)
+            self.gestor.tomarTipoReporte(None)
 
     def tomarTipoReporte(self):
-        tipo = None
-        if self._lblTipoReporte.isVisible():
-            tipo = self._cmbTipoReporte.currentText()
-        if self.gestor is not None:
-            self.gestor.tomarTipoReporte(tipo)
+        tipo = self._cmbTipoReporte.currentText()
+        if tipo != "" or tipo != None:
+            if self.gestor is not None:
+                self.gestor.tomarTipoReporte(tipo)
 
 
 class Reseñas(QWidget):
@@ -245,6 +256,9 @@ class WindowGenReporte(QMainWindow):
 
     def mostrarYSolicitarTiposReporte(self, toggleCombo):
         self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)
+
+    def solicitarConfirmaciónGenReporte(self, toggleAceptar):
+        self._frameBotones.toggleAceptar(toggleAceptar, self.gestor)
 
     def informarNoHayReseñasPremium(self):
         pass

@@ -102,6 +102,7 @@ class Vino(object):
 
     def tieneReseña(self) -> bool:
         """Indica si se realizó al menos una reseña para este vino? """
+        # Hay que pasar el tipo por parámetro y ver si tiene reseña de ese tipo
         return self.reseñas != []
 
 
@@ -125,7 +126,7 @@ class Vino(object):
         a cada reseña estén dentro
         del período ingresado por pantalla
         """
-        return fechaDesde <= fechaReseña <= fechaHasta
+        return fechaDesde <= fechaReseña.date() <= fechaHasta
 
 
     def esReseñaPremium(self, reseñas:list[Reseña]) -> list:

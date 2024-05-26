@@ -103,6 +103,10 @@ class GestorGenReporteRankingVinos(object):
     def tomarTipoReporte(self, tipo:str):
         """Almacena el tipo de reporte seleccionado por el usuario"""
         self.tipoReporte = tipo
+        habilitado = True
+        if tipo is None:
+            habilitado = False
+        self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
 
     def buscarVinosParaReporte(self):
@@ -114,7 +118,7 @@ class GestorGenReporteRankingVinos(object):
 
     def calcularPromedioReseñas(self):
         for vino in self._vinosFiltrados:
-            vino.calcularPromedioReseñasPremium()
+            self._promediosSommelier.append(vino.calcularPromedioReseñasPremium())
             
 
     def generarReporte(self):
@@ -123,7 +127,10 @@ class GestorGenReporteRankingVinos(object):
 
 
     def tomarConfirmaciónGenReporte(self):
-        """TODO)) """
+        """
+        Busca toda la información para generar el reporte
+        y llama al método que lo genera
+        """
         self.buscarVinosParaReporte()
 
         try:
@@ -133,6 +140,8 @@ class GestorGenReporteRankingVinos(object):
             return
 
         self.ordenarPorCalificación()
+        # TODO)) QUITAR PRINT!
+        print(self._promediosSommelier)
         self.generarReporte()
 
 
@@ -143,8 +152,8 @@ class GestorGenReporteRankingVinos(object):
         # Bubble sort
         for i in range(cantPromedios):
             for j in range(cantPromedios - i - 1):
-                if prom[j] > prom[j + 1]:
-                    prom[j], prom[j + 1] = prom[j + 1], prom[j]
+                if prom[j] < prom[j + 1]:
+                    prom[j + 1], prom[j] = prom[j], prom[j + 1]
 
         self._promediosSommelier = prom
 
