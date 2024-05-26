@@ -114,16 +114,6 @@ class GestorGenReporteRankingVinos(object):
         self.generarReporte()
 
 
-    def validarFechaEnPeriodo(self):
-        """
-        TODO))
-        Valida que las fechas correspondientes
-        a cada reseña estén dentro
-        del período ingresado por pantalla
-        """
-        pass
-
-
     def ordenarPorCalificación(self):
         """TODO)) Ordena los vinos según su promedio de reseñas """
         pass

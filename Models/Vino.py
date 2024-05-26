@@ -115,8 +115,7 @@ class Vino(object):
 
     def tieneReseña(self) -> bool:
         """Indica si se realizó al menos una reseña para este vino? """
-        # TODO))
-        return False
+        return self.reseña != []
 
 
     def buscarFechaReseña(self) -> dict:
@@ -126,11 +125,21 @@ class Vino(object):
 
         :returns: dict { Reseña: datetime }
         """
-        fechas = { reseña: reseña.getFechaReseña for reseña in self.reseñas }
+        fechas = { reseña: reseña.fechaReseña for reseña in self.reseñas }
 
         return fechas
 
     
+    def validarFechaEnPeriodo(self):
+        """
+        TODO))
+        Valida que las fechas correspondientes
+        a cada reseña estén dentro
+        del período ingresado por pantalla
+        """
+        pass
+
+
     def esReseñaPremium(self, reseñas:list[Reseña]) -> list:
         """Para un conjunto de reseñas, devuelve sólo aquellas que son premium"""
         premium = [ reseña for reseña in reseñas if reseña.esPremium ]
