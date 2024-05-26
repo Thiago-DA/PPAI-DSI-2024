@@ -6,16 +6,16 @@ class Vino(object):
 
     """Bebida alcohólica a evaluar por el usuario"""
 
-    def __init__(self, nombre, variedad, precioARS, calificaciónPromedio, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas):
+    def __init__(self, nombre, variedad, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas):
         self._nombre = nombre
         self._variedad = variedad
         self._precioARS = precioARS
-        self._calificaciónPromedio = calificaciónPromedio
         self._añada = añada
         self._fechaActualización = fechaActualización
         self._imagenEtiqueta = imagenEtiqueta
         self._notaDeCataBodega = notaDeCataBodega
         self._reseñas = reseñas
+        self._reseñasPremiumEnPeriodo = []
         
 
     @property
@@ -46,19 +46,6 @@ class Vino(object):
     @precioARS.setter
     def precioARS(self, value: float):
         self._precioARS = value
-
-
-    @property
-    def calificaciónPromedio(self) -> float:
-        """
-        Resultado final de la sumatoria de todas las calificaciones
-        dividida entre la cantidad de calificaciones
-        """
-        return self._calificaciónPromedio
-
-    @calificaciónPromedio.setter
-    def calificaciónPromedio(self, value: float):
-        self._calificaciónPromedio = value
 
 
     @property
@@ -115,29 +102,30 @@ class Vino(object):
 
     def tieneReseña(self) -> bool:
         """Indica si se realizó al menos una reseña para este vino? """
-        return self.reseña != []
+        return self.reseñas != []
 
 
-    def buscarFechaReseña(self) -> dict:
+    def tieneReseñasPremiumEnPeriodo(self, fechaDesde, fechaHasta) -> bool:
         """
-        Si un vino tiene una reseña,
-        este método pide la fecha en que fue realizada la misma
-
-        :returns: dict { Reseña: datetime }
+        Comprueba que las reseñas de un vino
+        hayan sido realizadas en el periodo ingresado por pantalla
         """
-        fechas = { reseña: reseña.fechaReseña for reseña in self.reseñas }
-
-        return fechas
+        hayReseñaPremium = False
+        for reseña in self.reseñas:
+            if reseña.esPremium:
+                if self.validarFechaEnPeriodo(reseña.fechaReseña, fechaDesde, fechaHasta):
+                    self._reseñasPremiumEnPeriodo.append(reseña)
+                    hayReseñaPremium = True
+        return hayReseñaPremium
 
     
-    def validarFechaEnPeriodo(self):
+    def validarFechaEnPeriodo(self, fechaReseña, fechaDesde, fechaHasta):
         """
-        TODO))
         Valida que las fechas correspondientes
         a cada reseña estén dentro
         del período ingresado por pantalla
         """
-        pass
+        return fechaDesde <= fechaReseña <= fechaHasta
 
 
     def esReseñaPremium(self, reseñas:list[Reseña]) -> list:
@@ -152,16 +140,16 @@ class Vino(object):
         return sumatoria / cantidad
 
 
-    def calcularPromedioReseñas(self, reseñas:list[Reseña]):
+    def calcularPromedioReseñasPremium(self):
         """
         Para un conjunto de reseñas, calcula el promedio
         del puntaje de dichas reseñas
         """
         puntaje_total = 0
-        for reseña in reseñas:
-            puntaje_total += reseña.getPuntaje()
+        for reseña in self._reseñasPremiumEnPeriodo:
+            puntaje_total += reseña.puntaje
 
-        return self.promediar(puntaje_total, len(reseñas))
+        return self.promediar(puntaje_total, len(self._reseñasPremiumEnPeriodo))
 
 
     def getNombreBodega(self):

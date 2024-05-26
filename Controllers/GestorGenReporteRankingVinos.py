@@ -1,6 +1,6 @@
 from datetime import date
 from Models.Vino import Vino
-from Views.VistaGenReporteRankingVinos import WindowGenReporte
+from Models.Reseña import Reseña
 
 
 class GestorGenReporteRankingVinos(object):
@@ -10,14 +10,15 @@ class GestorGenReporteRankingVinos(object):
     con el ranking de los vinos"""
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
-    def __init__(self, pantalla):
+    def __init__(self, pantalla, vinos:list[Vino]):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
         self._tipoReseña = "Tipo 1"
         self._tipoReporte = "Excel"
-        self._promedioSommelier = 0
-        self.pantalla = pantalla
-        # self.pantalla = pantalla(self)
+        self._promediosSommelier = []
+        self._pantalla = pantalla
+        self._vinos = vinos
+        self._vinosFiltrados = []
         
 
     @property
@@ -61,18 +62,18 @@ class GestorGenReporteRankingVinos(object):
 
         
     @property
-    def promedioSommelier(self) -> float:
+    def promedioSommelier(self) -> list:
         """Resultado del promedio de únicamente todas las reseñas realizadas por sommeliers"""
-        return self._promedioSommelier
+        return self._promediosSommelier
 
     @promedioSommelier.setter
-    def promedioSommelier(self, value: float):
-        self._promedioSommelier = value
+    def promedioSommelier(self, value: list):
+        self._promediosSommelier = value
 
 
     def generarRankingVinos(self):
         """TODO)) Método que inicia la lógica de negocio"""
-        self.pantalla.solicitarFechaDesdeYHasta(gestor=self)
+        self._pantalla.solicitarFechaDesdeYHasta(gestor=self)
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
@@ -86,7 +87,7 @@ class GestorGenReporteRankingVinos(object):
         """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
         sonValidas = self.fechaDesde <= self.fechaHasta
-        self.pantalla.solicitarTipoReseña(sonValidas)
+        self._pantalla.solicitarTipoReseña(sonValidas)
         return sonValidas
 
 
@@ -96,13 +97,25 @@ class GestorGenReporteRankingVinos(object):
         habilitado = True
         if tipo is None:
             habilitado = False
-        self.pantalla.mostrarYSolicitarTiposReporte(habilitado)
+        self._pantalla.mostrarYSolicitarTiposReporte(habilitado)
 
 
     def tomarTipoReporte(self, tipo:str):
         """Almacena el tipo de reporte seleccionado por el usuario"""
         self.tipoReporte = tipo
 
+
+    def buscarVinosParaReporte(self):
+        for vino in self._vinos:
+            if vino.tieneReseña():
+                if vino.tieneReseñasPremiumEnPeriodo(self.fechaDesde, self.fechaHasta):
+                    self._vinosFiltrados.append(vino)
+
+
+    def calcularPromedioReseñas(self):
+        for vino in self._vinosFiltrados:
+            vino.calcularPromedioReseñasPremium()
+            
 
     def generarReporte(self):
         """TODO)) """
@@ -111,12 +124,29 @@ class GestorGenReporteRankingVinos(object):
 
     def tomarConfirmaciónGenReporte(self):
         """TODO)) """
+        self.buscarVinosParaReporte()
+
+        try:
+            self.calcularPromedioReseñas()
+        except:
+            self._pantalla.informarNoHayReseñasPremium()
+            return
+
+        self.ordenarPorCalificación()
         self.generarReporte()
 
 
     def ordenarPorCalificación(self):
         """TODO)) Ordena los vinos según su promedio de reseñas """
-        pass
+        cantPromedios = len(self._promediosSommelier)
+        prom = self._promediosSommelier[:]
+        # Bubble sort
+        for i in range(cantPromedios):
+            for j in range(cantPromedios - i - 1):
+                if prom[j] > prom[j + 1]:
+                    prom[j], prom[j + 1] = prom[j + 1], prom[j]
+
+        self._promediosSommelier = prom
 
 
     def getPaisBodega(self):

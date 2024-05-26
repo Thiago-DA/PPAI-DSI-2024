@@ -245,3 +245,6 @@ class WindowGenReporte(QMainWindow):
 
     def mostrarYSolicitarTiposReporte(self, toggleCombo):
         self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)
+
+    def informarNoHayReseñasPremium(self):
+        pass
