@@ -110,13 +110,18 @@ class GestorGenReporteRankingVinos(object):
         self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
 
-    def buscarVinosParaReporte(self):
+    def buscarVinosParaReporte(self, tipo):
         for vino in self._vinos:
             if vino.tieneReseña():
-                if vino.tieneReseñasPremiumEnPeriodo(
-                    self.fechaDesde, self.fechaHasta
-                ):
-                    self._vinosFiltrados.append(vino)
+                if tipo == "De Sommelier":
+                    if vino.tieneReseñasPremiumEnPeriodo(
+                        self.fechaDesde, self.fechaHasta
+                    ):
+                        self._vinosFiltrados.append(vino)
+                elif tipo == "Normales":
+                    pass
+                elif tipo == "De Amigos":
+                    pass
 
 
     def calcularPromedioReseñas(self):
@@ -147,27 +152,31 @@ class GestorGenReporteRankingVinos(object):
                     paisesBodegas.append(self.getPaisBodega(region))
                     ct += 1
             ct = 0
-            # if self.tipoReporte == Excel:
+            if self.tipoReporte == "PDF":
+                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
+            elif self.tipoReporte == "Pantalla":
+                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
+            elif self.tipoReporte == "Excel":
             #   self._impresoraReportes.exportarExcel(nombresVinos, preciosVinos, nombresBodegas, regionesBodegas, paisesBodegas)
-            cantItems = len(nombresVinos)
-            if cantItems < 1:
-                self._pantalla.informarGeneraciónExitosa(False, "No hay vinos en el periodo seleccionado")
-            else:
-                print("")
-                print("----------------------------------")
-                print("")
-                for i in range(len(nombresVinos)):
-                    print(f"Nombre vino: {nombresVinos[i]}")
-                    print(f"Calificación: {calificacionesVinos[i]}")
-                    print(f"Precio vino: {preciosVinos[i]}")
-                    print(f"Varietal vino: {varietalesVinos[i]}")
-                    print(f"Nombre bodega: {nombresBodegas[i]}")
-                    print(f"Región bodega: {regionesBodegas[i]}")
-                    print(f"País bodega: {paisesBodegas[i]}")
+                cantItems = len(nombresVinos)
+                if cantItems < 1:
+                    self._pantalla.informarGeneraciónExitosa(False, "No hay vinos que correspondan a los filtros seleccionados")
+                else:
                     print("")
                     print("----------------------------------")
                     print("")
-                self._pantalla.informarGeneraciónExitosa(True)
+                    for i in range(len(nombresVinos)):
+                        print(f"Nombre vino: {nombresVinos[i]}")
+                        print(f"Calificación: {calificacionesVinos[i]}")
+                        print(f"Precio vino: {preciosVinos[i]}")
+                        print(f"Varietal vino: {varietalesVinos[i]}")
+                        print(f"Nombre bodega: {nombresBodegas[i]}")
+                        print(f"Región bodega: {regionesBodegas[i]}")
+                        print(f"País bodega: {paisesBodegas[i]}")
+                        print("")
+                        print("----------------------------------")
+                        print("")
+                    self._pantalla.informarGeneraciónExitosa(True)
 
         except:
             self._pantalla.informarGeneraciónExitosa(False)
@@ -186,7 +195,7 @@ class GestorGenReporteRankingVinos(object):
         Busca toda la información para generar el reporte
         y llama al método que lo genera
         """
-        self.buscarVinosParaReporte()
+        self.buscarVinosParaReporte(self.tipoReseña)
 
         try:
             self.calcularPromedioReseñas()

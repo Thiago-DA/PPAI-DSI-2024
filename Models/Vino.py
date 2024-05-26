@@ -114,7 +114,6 @@ class Vino(object):
 
     def tieneReseña(self) -> bool:
         """Indica si se realizó al menos una reseña para este vino? """
-        # Hay que pasar el tipo por parámetro y ver si tiene reseña de ese tipo
         return self.reseñas != []
 
 

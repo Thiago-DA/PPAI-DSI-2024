@@ -20,17 +20,22 @@ class ReseñaService(object):
                 datetime(2022, 7, 2, 11, 22, 5), datetime(2023, 2, 8, 12, 33, 9),
                 datetime(2021, 10, 12, 11, 22, 5), datetime(2024, 2, 8, 12, 33, 9),
         ]
-        tiposReseña = [ "tipo1", "tipo2", "tipo3", "tipo4", "tipo5" ]
+        tiposReseña = [ "De Amigos", "Normales" ]
         comentarios = [ "comentario1", "comentario2", "", "comentario4", "" ]
 
         reseñas = []
         for _ in range(randrange(5, 30)):
+            tipoReseña = tiposReseña[randrange(0, len(tiposReseña)-1)]
+            esPremium = premium[randrange(0, 1)]
+            if esPremium:
+                tipoReseña = "De Sommelier"
+
             reseñas.append(
                 Reseña(
                     puntajes[randrange(0, len(puntajes)-1)],
-                    premium[randrange(0, 1)],
+                    esPremium,
                     fechasReseñas[randrange(0, len(fechasReseñas)-1)],
-                    tiposReseña[randrange(0, len(tiposReseña)-1)],
+                    tipoReseña,
                     comentarios[randrange(0, len(comentarios)-1)]
                 )
             )
