@@ -218,7 +218,7 @@ class Reseñas(ComboBox):
         # Cargar el combo
         if self._tiposResenias == []:
             self._tiposResenias = tiposReseña
-            super().loadCombo(combo, label, self.tomarTipoResenia)
+            super().loadCombo(combo, self._tiposResenias, self.tomarTipoResenia)
 
         self._cmbTipoResenia.setCurrentIndex(self._ultimoIndex)
         super().toggleCombo(combo, label, toggle, self._gestor.tomarTipoReseña)
