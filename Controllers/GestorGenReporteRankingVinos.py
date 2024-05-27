@@ -10,15 +10,16 @@ class GestorGenReporteRankingVinos(object):
     con el ranking de los vinos"""
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
-    def __init__(self, pantalla, paises:list[Pais], vinos:list[Vino]):
+    def __init__(self, pantalla, tiposReseña:list[str], paises:list[Pais], vinos:list[Vino]):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
-        self._tipoReseña = "Tipo 1"
-        self._tipoReporte = "Excel"
-        self._promediosSommelier = []
         self._pantalla = pantalla
+        self._tiposReseña = tiposReseña
         self._paises = paises
         self._vinos = vinos
+        self._tipoReseñaSel = ""
+        self._tipoReporteSel = ""
+        self._promediosSommelier = []
         self._vinosFiltrados = []
         
 
@@ -45,21 +46,21 @@ class GestorGenReporteRankingVinos(object):
     @property
     def tipoReseña(self) -> str:
         """Ni idea"""
-        return self._tipoReseña
+        return self._tipoReseñaSel
 
     @tipoReseña.setter
     def tipoReseña(self, value: str):
-        self._tipoReseña = value
+        self._tipoReseñaSel = value
 
 
     @property
     def tipoReporte(self) -> str:
         """Define el formato de salida del reporte"""
-        return self._tipoReporte
+        return self._tipoReporteSel
 
     @tipoReporte.setter
     def tipoReporte(self, value: str):
-        self._tipoReporte = value
+        self._tipoReporteSel = value
 
         
     @property
@@ -88,7 +89,7 @@ class GestorGenReporteRankingVinos(object):
         """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
         sonValidas = self.fechaDesde <= self.fechaHasta
-        self._pantalla.solicitarTipoReseña(sonValidas)
+        self._pantalla.solicitarTipoReseña(sonValidas, self._tiposReseña)
         return sonValidas
 
 

@@ -11,12 +11,12 @@ class WindowGenReporte(QMainWindow):
         super().__init__()
         self.setWindowTitle("Generar Reporte Ranking Vinos")
         self.setFixedSize(600, 480)
-        self.gestor = None
+        self._gestor = None
         self.construirUI()
 
     def solicitarFechaDesdeYHasta(self, gestor):
-        self.gestor = gestor
-        self._frameFechas.solicitarFechaDesdeYHasta(self.gestor)
+        self._gestor = gestor
+        self._frameFechas.solicitarFechaDesdeYHasta(self._gestor)
 
     def construirUI(self):
         # Labels
@@ -46,14 +46,14 @@ class WindowGenReporte(QMainWindow):
         # Set the central widget of the Window.
         self.setCentralWidget(container)
 
-    def solicitarTipoReseña(self, toggleCombo):
-        self._frameReseñas.solicitarTipoResenia(toggleCombo, self.gestor)
+    def solicitarTipoReseña(self, toggleCombo, tipos):
+        self._frameReseñas.solicitarTipoResenia(toggleCombo, self._gestor, tipos)
 
     def mostrarYSolicitarTiposReporte(self, toggleCombo):
-        self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self.gestor)
+        self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self._gestor)
 
     def solicitarConfirmaciónGenReporte(self, toggleAceptar):
-        self._frameBotones.toggleAceptar(toggleAceptar, self.gestor)
+        self._frameBotones.toggleAceptar(toggleAceptar, self._gestor)
 
     def informarNoHayReseñasPremium(self):
         pass
@@ -129,9 +129,8 @@ class Botones(QWidget):
 class Reportes(QWidget):
     def __init__(self):
         super().__init__()
-        # Los tipos de reportes en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
         self._tiposReportes = [ "Excel", "PDF", "Pantalla" ]
-        self.gestor = None
+        self._gestor = None
         self._ultimoIndex = -1
         self.construirUI()
 
@@ -153,30 +152,30 @@ class Reportes(QWidget):
         self.setLayout(lytReporte)
 
     def mostrarYSolicitarTiposReporte(self, toggle, gestor):
-        self.gestor = gestor
+        self._gestor = gestor
         self._lblTipoReporte.setVisible(toggle)
         self._cmbTipoReporte.setVisible(toggle)
         self._cmbTipoReporte.setDisabled(not toggle)
         self._cmbTipoReporte.setCurrentIndex(self._ultimoIndex)
         if not toggle:
             self._cmbTipoReporte.setCurrentIndex(-1)
-            self.gestor.tomarTipoReporte(None)
+            self._gestor.tomarTipoReporte(None)
 
     def tomarTipoReporte(self):
         tipo = self._cmbTipoReporte.currentText()
         if self._cmbTipoReporte.currentIndex() != -1:
             self._ultimoIndex = self._cmbTipoReporte.currentIndex()
         if tipo != "" or tipo != None:
-            if self.gestor is not None:
-                self.gestor.tomarTipoReporte(tipo)
+            if self._gestor is not None:
+                self._gestor.tomarTipoReporte(tipo)
 
 
 class Reseñas(QWidget):
     def __init__(self):
         super().__init__()
         # Los tipos de reseña en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
-        self._tiposResenias = [ "Normales", "De Sommelier", "De Amigos" ]
-        self.gestor = None
+        self._tiposResenias = [] 
+        self._gestor = None
         self._ultimoIndex = -1
         self.construirUI()
 
@@ -185,8 +184,6 @@ class Reseñas(QWidget):
         self._lblTipoReseña.setVisible(False)
         self._cmbTipoResenia = QComboBox()
 
-        for tipo in self._tiposResenias:
-            self._cmbTipoResenia.addItem(tipo)
         self._cmbTipoResenia.currentIndexChanged.connect(self.tomarTipoResenia)
 
         lytReseña = QHBoxLayout()
@@ -195,23 +192,29 @@ class Reseñas(QWidget):
 
         self.setLayout(lytReseña)
 
-    def solicitarTipoResenia(self, toggle, gestor):
-        self.gestor = gestor
+    def solicitarTipoResenia(self, toggle, gestor, tiposReseña):
+        self._gestor = gestor
+        # Cargar el combo
+        if self._tiposResenias == []:
+            self._tiposResenias = tiposReseña
+            for tipo in self._tiposResenias:
+                self._cmbTipoResenia.addItem(tipo)
+
         self._lblTipoReseña.setVisible(toggle)
         self._cmbTipoResenia.setVisible(toggle)
         self._cmbTipoResenia.setDisabled(not toggle)
         self._cmbTipoResenia.setCurrentIndex(self._ultimoIndex)
         if not toggle:
             self._cmbTipoResenia.setCurrentIndex(-1)
-            self.gestor.tomarTipoReseña(None)
+            self._gestor.tomarTipoReseña(None)
 
     def tomarTipoResenia(self):
         tipo = self._cmbTipoResenia.currentText()
         if self._cmbTipoResenia.currentIndex() != -1:
             self._ultimoIndex = self._cmbTipoResenia.currentIndex()
         if tipo != "" or tipo != None:
-            if self.gestor is not None: 
-                self.gestor.tomarTipoReseña(tipo)
+            if self._gestor is not None: 
+                self._gestor.tomarTipoReseña(tipo)
 
 
 class Fechas(QWidget):
@@ -219,7 +222,7 @@ class Fechas(QWidget):
         super().__init__()
         self._fechaDesde = QDateEdit()
         self._fechaHasta = QDateEdit()
-        self.gestor = None
+        self._gestor = None
         self.construirUI()
 
     def construirUI(self):
@@ -253,7 +256,7 @@ class Fechas(QWidget):
         self.setLayout(lytFechas)
 
     def solicitarFechaDesdeYHasta(self, gestor):
-        self.gestor = gestor
+        self._gestor = gestor
         self._fechaDesde.setVisible(True)
         self._fechaDesde.setDateTime(QDateTime.currentDateTime())
         self._fechaHasta.setVisible(True)
@@ -263,10 +266,10 @@ class Fechas(QWidget):
         self._lblValidacionFechas.setVisible(True)
 
     def tomarFechaDesdeYHasta(self):
-        if self.gestor is not None:
+        if self._gestor is not None:
             fechaDesde = self._fechaDesde.date().toPyDate()
             fechaHasta = self._fechaHasta.date().toPyDate()
-            sonValidas = self.gestor.tomarFechaDesdeYHasta(fechaDesde, fechaHasta)
+            sonValidas = self._gestor.tomarFechaDesdeYHasta(fechaDesde, fechaHasta)
             if sonValidas:
                 self._lblValidacionFechas.setText(
                     "El rango de fechas seleccionado es válido")

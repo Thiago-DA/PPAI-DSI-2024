@@ -9,6 +9,10 @@ class ReseñaService(object):
     def __init__(self):
         pass
 
+    def getTiposReseña(self):
+        tiposReseña = [ "De Sommelier", "De Amigos", "Normales" ]
+        return tiposReseña
+
     def crearReseñas(self):
         puntajes = [ 8.5, 10, 7.2, 5, 3, 1, 9.8, 6.4, 2 ]
         premium = [ True, False ]
@@ -20,7 +24,8 @@ class ReseñaService(object):
                 datetime(2022, 7, 2, 11, 22, 5), datetime(2023, 2, 8, 12, 33, 9),
                 datetime(2021, 10, 12, 11, 22, 5), datetime(2024, 2, 8, 12, 33, 9),
         ]
-        tiposReseña = [ "De Amigos", "Normales" ]
+        # [1:] Excluye "De Sommelier" para que no se cree alguna reseña noPremium de sommelier
+        tiposReseña = self.getTiposReseña()[1:] 
         comentarios = [ "comentario1", "comentario2", "", "comentario4", "" ]
 
         reseñas = []
