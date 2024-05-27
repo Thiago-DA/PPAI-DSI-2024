@@ -41,6 +41,8 @@ class WindowGenReporte(QMainWindow):
         container = QWidget()
         container.setLayout(self._lytMain)
 
+        # Make tab go to the accept button first
+        self.setTabOrder(self._frameBotones._acceptButton, self._frameBotones._cancelButton)
         # Set the central widget of the Window.
         self.setCentralWidget(container)
 
@@ -128,11 +130,9 @@ class Reportes(QWidget):
     def __init__(self):
         super().__init__()
         # Los tipos de reportes en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
-        self._tiposReportes = [
-            "Excel", "PDF",
-            "Pantalla"
-        ]
+        self._tiposReportes = [ "Excel", "PDF", "Pantalla" ]
         self.gestor = None
+        self._ultimoIndex = -1
         self.construirUI()
 
     def construirUI(self):
@@ -142,9 +142,7 @@ class Reportes(QWidget):
 
         for tipo in self._tiposReportes:
             self._cmbTipoReporte.addItem(tipo)
-        self._cmbTipoReporte.setCurrentIndex(-1)
         self._cmbTipoReporte.currentIndexChanged.connect(self.tomarTipoReporte)
-        self._cmbTipoReporte.setCurrentIndex(0)
         self._cmbTipoReporte.setVisible(False)
         self._cmbTipoReporte.setDisabled(True)
 
@@ -159,12 +157,15 @@ class Reportes(QWidget):
         self._lblTipoReporte.setVisible(toggle)
         self._cmbTipoReporte.setVisible(toggle)
         self._cmbTipoReporte.setDisabled(not toggle)
+        self._cmbTipoReporte.setCurrentIndex(self._ultimoIndex)
         if not toggle:
             self._cmbTipoReporte.setCurrentIndex(-1)
             self.gestor.tomarTipoReporte(None)
 
     def tomarTipoReporte(self):
         tipo = self._cmbTipoReporte.currentText()
+        if self._cmbTipoReporte.currentIndex() != -1:
+            self._ultimoIndex = self._cmbTipoReporte.currentIndex()
         if tipo != "" or tipo != None:
             if self.gestor is not None:
                 self.gestor.tomarTipoReporte(tipo)
@@ -176,6 +177,7 @@ class Reseñas(QWidget):
         # Los tipos de reseña en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
         self._tiposResenias = [ "Normales", "De Sommelier", "De Amigos" ]
         self.gestor = None
+        self._ultimoIndex = -1
         self.construirUI()
 
     def construirUI(self):
@@ -186,9 +188,6 @@ class Reseñas(QWidget):
         for tipo in self._tiposResenias:
             self._cmbTipoResenia.addItem(tipo)
         self._cmbTipoResenia.currentIndexChanged.connect(self.tomarTipoResenia)
-        self._cmbTipoResenia.setCurrentIndex(-1)
-        self._cmbTipoResenia.setCurrentIndex(0)
-        self._cmbTipoResenia.setCurrentIndex(-1)
 
         lytReseña = QHBoxLayout()
         lytReseña.addWidget(self._lblTipoReseña)
@@ -201,13 +200,15 @@ class Reseñas(QWidget):
         self._lblTipoReseña.setVisible(toggle)
         self._cmbTipoResenia.setVisible(toggle)
         self._cmbTipoResenia.setDisabled(not toggle)
+        self._cmbTipoResenia.setCurrentIndex(self._ultimoIndex)
         if not toggle:
             self._cmbTipoResenia.setCurrentIndex(-1)
             self.gestor.tomarTipoReseña(None)
 
-
     def tomarTipoResenia(self):
         tipo = self._cmbTipoResenia.currentText()
+        if self._cmbTipoResenia.currentIndex() != -1:
+            self._ultimoIndex = self._cmbTipoResenia.currentIndex()
         if tipo != "" or tipo != None:
             if self.gestor is not None: 
                 self.gestor.tomarTipoReseña(tipo)

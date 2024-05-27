@@ -73,7 +73,7 @@ class GestorGenReporteRankingVinos(object):
 
 
     def generarRankingVinos(self):
-        """TODO)) Método que inicia la lógica de negocio"""
+        """Método que inicia la lógica de negocio"""
         self._pantalla.solicitarFechaDesdeYHasta(gestor=self)
 
 
@@ -114,9 +114,7 @@ class GestorGenReporteRankingVinos(object):
         for vino in self._vinos:
             if vino.tieneReseña():
                 if tipo == "De Sommelier":
-                    if vino.tieneReseñasPremiumEnPeriodo(
-                        self.fechaDesde, self.fechaHasta
-                    ):
+                    if vino.tieneReseñasPremiumEnPeriodo(self.fechaDesde, self.fechaHasta):
                         self._vinosFiltrados.append(vino)
                 elif tipo == "Normales":
                     pass
