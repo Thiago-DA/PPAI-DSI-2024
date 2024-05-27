@@ -1,3 +1,4 @@
+from random import randrange
 from Models.Provincia import Provincia
 from Services.regionService import RegionService
 
@@ -16,9 +17,9 @@ class ProvinciaService(object):
         ]
 
         provincias = []
-        for nombre in nombresProvincias:
+        for _ in range(randrange(1,3)):
             provincias.append(
-                Provincia(nombre, RegionService().crearRegiones())
+                Provincia(nombresProvincias[randrange(0, len(nombresProvincias))], RegionService().crearRegiones())
             )
         return provincias
         
