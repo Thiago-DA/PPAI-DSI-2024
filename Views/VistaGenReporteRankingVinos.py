@@ -126,40 +126,66 @@ class Botones(QWidget):
             self._gestor.tomarConfirmaciónGenReporte()
 
 
-class Reportes(QWidget):
+class ComboBox(QWidget):
+    """Genera un ComboBox + label reutilizable"""
+
     def __init__(self):
         super().__init__()
-        self._tiposReportes = [ "Excel", "PDF", "Pantalla" ]
+
+    def createLayout(self, label, combo):
+        lytCombo = QHBoxLayout()
+        lytCombo.addWidget(label)
+        lytCombo.addWidget(combo)
+        return lytCombo
+
+    def createLabel(self, text):
+        label = QLabel(text)
+        label.setVisible(False)
+        return label
+    
+    def createCombo(self):
+        combo = QComboBox()
+        combo.setVisible(False)
+        combo.setDisabled(True)
+        return combo
+
+    def loadCombo(self, combo, items, connection):
+        for item in items:
+            combo.addItem(item)
+        combo.currentTextChanged.connect(connection)
+
+    def toggleCombo(self, combo, label, toggle, métodoGestor):
+        combo.setVisible(toggle)
+        label.setVisible(toggle)
+        combo.setDisabled(not toggle)
+        if not toggle:
+            combo.setCurrentIndex(-1)
+            métodoGestor(None)
+        
+
+class Reportes(ComboBox):
+    def __init__(self):
+        super().__init__()
+        self._tiposReportes = []
         self._gestor = None
         self._ultimoIndex = -1
         self.construirUI()
 
     def construirUI(self):
-        self._lblTipoReporte = QLabel("Tipo de reporte:")
-        self._lblTipoReporte.setVisible(False)
-        self._cmbTipoReporte = QComboBox()
-
-        for tipo in self._tiposReportes:
-            self._cmbTipoReporte.addItem(tipo)
-        self._cmbTipoReporte.currentIndexChanged.connect(self.tomarTipoReporte)
-        self._cmbTipoReporte.setVisible(False)
-        self._cmbTipoReporte.setDisabled(True)
-
-        lytReporte = QHBoxLayout()
-        lytReporte.addWidget(self._lblTipoReporte)
-        lytReporte.addWidget(self._cmbTipoReporte)
+        self._lblTipoReporte = super().createLabel("Tipo de reporte:")
+        self._cmbTipoReporte = super().createCombo()
+        lytReporte = super().createLayout(self._lblTipoReporte, self._cmbTipoReporte)
 
         self.setLayout(lytReporte)
 
     def mostrarYSolicitarTiposReporte(self, toggle, gestor):
         self._gestor = gestor
-        self._lblTipoReporte.setVisible(toggle)
-        self._cmbTipoReporte.setVisible(toggle)
-        self._cmbTipoReporte.setDisabled(not toggle)
+        if self._tiposReportes == []:
+            self._tiposReportes = [ "Excel", "PDF", "Pantalla" ]
+            super().loadCombo(self._cmbTipoReporte, self._tiposReportes, self.tomarTipoReporte)
+
         self._cmbTipoReporte.setCurrentIndex(self._ultimoIndex)
-        if not toggle:
-            self._cmbTipoReporte.setCurrentIndex(-1)
-            self._gestor.tomarTipoReporte(None)
+        super().toggleCombo(self._cmbTipoReporte, self._lblTipoReporte, toggle, self._gestor.tomarTipoReporte)
 
     def tomarTipoReporte(self):
         tipo = self._cmbTipoReporte.currentText()
@@ -170,43 +196,32 @@ class Reportes(QWidget):
                 self._gestor.tomarTipoReporte(tipo)
 
 
-class Reseñas(QWidget):
+class Reseñas(ComboBox):
     def __init__(self):
         super().__init__()
-        # Los tipos de reseña en realidad se deberían obtener desde el gestor, y el gestor obtenerlos desde el service
         self._tiposResenias = [] 
         self._gestor = None
         self._ultimoIndex = -1
         self.construirUI()
 
     def construirUI(self):
-        self._lblTipoReseña = QLabel("Tipo de reseña:")
-        self._lblTipoReseña.setVisible(False)
-        self._cmbTipoResenia = QComboBox()
-
-        self._cmbTipoResenia.currentIndexChanged.connect(self.tomarTipoResenia)
-
-        lytReseña = QHBoxLayout()
-        lytReseña.addWidget(self._lblTipoReseña)
-        lytReseña.addWidget(self._cmbTipoResenia)
+        self._lblTipoReseña = super().createLabel("Tipo de reseña:")
+        self._cmbTipoResenia = super().createCombo()
+        lytReseña = super().createLayout(self._lblTipoReseña, self._cmbTipoResenia)
 
         self.setLayout(lytReseña)
 
     def solicitarTipoResenia(self, toggle, gestor, tiposReseña):
+        combo = self._cmbTipoResenia
+        label = self._lblTipoReseña
         self._gestor = gestor
         # Cargar el combo
         if self._tiposResenias == []:
             self._tiposResenias = tiposReseña
-            for tipo in self._tiposResenias:
-                self._cmbTipoResenia.addItem(tipo)
+            super().loadCombo(combo, label, self.tomarTipoResenia)
 
-        self._lblTipoReseña.setVisible(toggle)
-        self._cmbTipoResenia.setVisible(toggle)
-        self._cmbTipoResenia.setDisabled(not toggle)
         self._cmbTipoResenia.setCurrentIndex(self._ultimoIndex)
-        if not toggle:
-            self._cmbTipoResenia.setCurrentIndex(-1)
-            self._gestor.tomarTipoReseña(None)
+        super().toggleCombo(combo, label, toggle, self._gestor.tomarTipoReseña)
 
     def tomarTipoResenia(self):
         tipo = self._cmbTipoResenia.currentText()

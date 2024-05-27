@@ -2,7 +2,7 @@
 Al generarse automáticamente, hay bodegas que pueden quedar sin un país asignado, lo cual devuelve un None en el reporte generado.
 - Implementar ventana principal
 - Implementar mejoras visuales
-- Abstraer más el código. El código de ambos combobox es muy parecido
+- Hecho, pero quizás se puede abstraer más? -- Abstraer más el código. El código de ambos combobox es muy parecido -- 
 - (No obligatorio) generar archivo Excel:
     Implica crear una clase de Interfaz.
     La clase impresora de pantalla hereda los métodos de dicha interfaz.
