@@ -6,10 +6,10 @@ from Controllers.GestorGenReporteRankingVinos import GestorGenReporteRankingVino
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
 
 class WindowGenReporte(QMainWindow):
-    def __init__(self):
+    def __init__(self, ventanaPrincipal):
         # When you subclass a Qt class you must always call the
         # super __init__ function to allow Qt to set up the object.
-        super().__init__()
+        super().__init__(ventanaPrincipal)
         self.setWindowTitle("Generar Reporte Ranking Vinos")
         self.setFixedSize(600, 480)
         self.construirUI()
@@ -23,7 +23,7 @@ class WindowGenReporte(QMainWindow):
         # Labels
         lblTitle = QLabel("Generar Reporte Ranking Vinos")
         lblTitle.setAlignment(qa.AlignLeft)
-        self._frameBotones = Botones()
+        self._frameBotones = Botones(self.parent())
         self._frameReportes = Reportes()
         self._frameReseñas = Reseñas()
         self._frameFechas = Fechas()
@@ -78,10 +78,11 @@ class WindowGenReporte(QMainWindow):
 
 
 class Botones(QWidget):
-    def __init__(self):
+    def __init__(self, ventanaPrincipal):
         super().__init__()
         self._acceptButton = QPushButton("Aceptar")
         self._cancelButton = QPushButton("Cancelar")
+        self._ventanaPrincipal = ventanaPrincipal
         self._gestor = None
         self.construirUI()
 
@@ -120,7 +121,10 @@ class Botones(QWidget):
         if button == QMessageBox.StandardButton.Yes:
             parent_window = self.window()
             if isinstance(parent_window, WindowGenReporte):
+                # Cerrar la ventana de generación de reportes
                 parent_window.close()
+                # Mostrar de nuevo la ventana principal
+                self._ventanaPrincipal.show()
 
     def aceptar(self):
         if self._gestor is not None:
