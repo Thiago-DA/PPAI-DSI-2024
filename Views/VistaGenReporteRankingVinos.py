@@ -1,6 +1,6 @@
 from PyQt6.QtCore import Qt, QDateTime
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStyle, QVBoxLayout, QWidget, QDateEdit
+from PyQt6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStyle, QTextEdit, QVBoxLayout, QWidget, QDateEdit
 from Controllers.GestorGenReporteRankingVinos import GestorGenReporteRankingVinos
 
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
@@ -13,6 +13,7 @@ class WindowGenReporte(QMainWindow):
         self.setWindowTitle("Generar Reporte Ranking Vinos")
         self.setFixedSize(600, 480)
         self.construirUI()
+        self._ventanaPrincipal = ventanaPrincipal
         self._gestor = GestorGenReporteRankingVinos()
         self._gestor.generarRankingVinos(self)
 
@@ -23,7 +24,7 @@ class WindowGenReporte(QMainWindow):
         # Labels
         lblTitle = QLabel("Generar Reporte Ranking Vinos")
         lblTitle.setAlignment(qa.AlignLeft)
-        self._frameBotones = Botones(self.parent())
+        self._frameBotones = Botones()
         self._frameReportes = Reportes()
         self._frameReseñas = Reseñas()
         self._frameFechas = Fechas()
@@ -59,7 +60,7 @@ class WindowGenReporte(QMainWindow):
     def informarNoHayReseñasPremium(self):
         pass
 
-    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado=""):
+    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado="", txtReporte=""):
         dlg = QMessageBox(self)
         dlg.setWindowTitle("Generación de Reporte")
         if fueExitosa:
@@ -75,14 +76,45 @@ class WindowGenReporte(QMainWindow):
 
         if button == QMessageBox.StandardButton.Ok:
             dlg.close()
+        if fueExitosa:
+            # No se implementó la impresión del Excel así que se muestra en pantalla
+            self.mostrarReporteEnPantalla(txtReporte)
+
+    def mostrarReporteEnPantalla(self, reporte):
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Reporte")
+        dlg.setFixedSize(600, 480)
+
+        lineasReporte = reporte.splitlines()
+        txtReporte = QTextEdit()
+        txtReporte.setReadOnly(True)
+        for linea in lineasReporte:
+            txtReporte.append(linea)
+
+        btnCerrar = QPushButton("Cerrar")
+        btnCerrar.clicked.connect(dlg.close)
+
+        lytReporte = QVBoxLayout()
+        lytReporte.addWidget(txtReporte)
+        lytReporte.addWidget(btnCerrar)
+
+        dlg.setLayout(lytReporte)
+        dlg.exec()
+
+    # Override el método de QMainWindow que se encarga de cerrar la ventana
+    # para que vuelva a mostrar la ventana principal
+    def closeEvent(self, a0):
+        if a0 is not None:
+            self._ventanaPrincipal.show()
+            a0.accept()
+
 
 
 class Botones(QWidget):
-    def __init__(self, ventanaPrincipal):
+    def __init__(self):
         super().__init__()
         self._acceptButton = QPushButton("Aceptar")
         self._cancelButton = QPushButton("Cancelar")
-        self._ventanaPrincipal = ventanaPrincipal
         self._gestor = None
         self.construirUI()
 
@@ -123,8 +155,6 @@ class Botones(QWidget):
             if isinstance(parent_window, WindowGenReporte):
                 # Cerrar la ventana de generación de reportes
                 parent_window.close()
-                # Mostrar de nuevo la ventana principal
-                self._ventanaPrincipal.show()
 
     def aceptar(self):
         if self._gestor is not None:

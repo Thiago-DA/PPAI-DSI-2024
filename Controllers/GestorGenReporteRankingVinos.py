@@ -198,21 +198,18 @@ class GestorGenReporteRankingVinos(object):
                 if cantItems < 1:
                     self._pantalla.informarGeneraciónExitosa(False, "No hay vinos que correspondan a los filtros seleccionados")
                 else:
-                    print("")
-                    print("----------------------------------")
-                    print("")
+                    txtReporte = "\n----------------------------------\n"
                     for i in range(len(nombresVinos)):
-                        print(f"Nombre vino: {nombresVinos[i]}")
-                        print(f"Calificación: {calificacionesVinos[i]}")
-                        print(f"Precio vino: {preciosVinos[i]}")
-                        print(f"Varietal vino: {varietalesVinos[i]}")
-                        print(f"Nombre bodega: {nombresBodegas[i]}")
-                        print(f"Región bodega: {regionesBodegas[i]}")
-                        print(f"País bodega: {paisesBodegas[i]}")
-                        print("")
-                        print("----------------------------------")
-                        print("")
-                    self._pantalla.informarGeneraciónExitosa(True)
+                        txtReporte += f"Nombre vino: {nombresVinos[i]}\n"
+                        txtReporte += f"Calificación: {calificacionesVinos[i]}\n"
+                        txtReporte += f"Precio vino: {preciosVinos[i]}\n"
+                        txtReporte += f"Varietal vino: {varietalesVinos[i]}\n"
+                        txtReporte += f"Nombre bodega: {nombresBodegas[i]}\n"
+                        txtReporte += f"Región bodega: {regionesBodegas[i]}\n"
+                        txtReporte += f"País bodega: {paisesBodegas[i]}\n"
+                        txtReporte += "\n----------------------------------\n"
+
+                    self._pantalla.informarGeneraciónExitosa(True, txtReporte=txtReporte)
 
         except:
             self._pantalla.informarGeneraciónExitosa(False)
