@@ -1,6 +1,7 @@
 from PyQt6.QtCore import Qt, QDateTime
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStyle, QVBoxLayout, QWidget, QDateEdit
+from Controllers.GestorGenReporteRankingVinos import GestorGenReporteRankingVinos
 
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
 
@@ -11,11 +12,11 @@ class WindowGenReporte(QMainWindow):
         super().__init__()
         self.setWindowTitle("Generar Reporte Ranking Vinos")
         self.setFixedSize(600, 480)
-        self._gestor = None
         self.construirUI()
+        self._gestor = GestorGenReporteRankingVinos()
+        self._gestor.generarRankingVinos(self)
 
-    def solicitarFechaDesdeYHasta(self, gestor):
-        self._gestor = gestor
+    def solicitarFechaDesdeYHasta(self):
         self._frameFechas.solicitarFechaDesdeYHasta(self._gestor)
 
     def construirUI(self):

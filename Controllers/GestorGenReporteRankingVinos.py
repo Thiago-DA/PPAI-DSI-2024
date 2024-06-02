@@ -1,6 +1,9 @@
 from datetime import date
 from Models.Vino import Vino
 from Models.Pais import Pais
+from Services.reseñaService import ReseñaService
+from Services.vinosService import VinoService
+from Services.paisService import PaisService
 
 
 class GestorGenReporteRankingVinos(object):
@@ -10,13 +13,13 @@ class GestorGenReporteRankingVinos(object):
     con el ranking de los vinos"""
 
     # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
-    def __init__(self, pantalla, tiposReseña:list[str], paises:list[Pais], vinos:list[Vino]):
+    def __init__(self):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
-        self._pantalla = pantalla
-        self._tiposReseña = tiposReseña
-        self._paises = paises
-        self._vinos = vinos
+        self._pantalla = None
+        self._tiposReseña = []
+        self._paises = []
+        self._vinos = []
         self._tipoReseñaSel = ""
         self._tipoReporteSel = ""
         self._promediosSommelier = []
@@ -44,38 +47,72 @@ class GestorGenReporteRankingVinos(object):
 
 
     @property
-    def tipoReseña(self) -> str:
-        """Ni idea"""
+    def tiposReseña(self) -> list:
+        """Todos los tipos de reseña disponibles"""
+        return self._tiposReseña
+
+    @tiposReseña.setter
+    def tiposReseña(self, value: list):
+        self._tiposReseña = value
+
+
+    @property
+    def paises(self) -> list:
+        """Todos los países disponibles en el sistema"""
+        return self._paises
+
+    @paises.setter
+    def paises(self, value: list):
+        self._paises = value
+
+
+    @property
+    def vinos(self) -> list:
+        """Todos los vinos disponibles en el sistema"""
+        return self._vinos
+
+    @vinos.setter
+    def vinos(self, value: list):
+        self._vinos = value
+
+
+    @property
+    def tipoReseñaSel(self) -> str:
+        """Tipo de reseña seleccionada en pantalla"""
         return self._tipoReseñaSel
 
-    @tipoReseña.setter
-    def tipoReseña(self, value: str):
+    @tipoReseñaSel.setter
+    def tipoReseñaSel(self, value: str):
         self._tipoReseñaSel = value
 
 
     @property
-    def tipoReporte(self) -> str:
+    def tipoReporteSel(self) -> str:
         """Define el formato de salida del reporte"""
         return self._tipoReporteSel
 
-    @tipoReporte.setter
-    def tipoReporte(self, value: str):
+    @tipoReporteSel.setter
+    def tipoReporteSel(self, value: str):
         self._tipoReporteSel = value
 
         
     @property
-    def promedioSommelier(self) -> list:
+    def promediosSommelier(self) -> list:
         """Resultado del promedio de únicamente todas las reseñas realizadas por sommeliers"""
         return self._promediosSommelier
 
-    @promedioSommelier.setter
-    def promedioSommelier(self, value: list):
+    @promediosSommelier.setter
+    def promediosSommelier(self, value: list):
         self._promediosSommelier = value
 
 
-    def generarRankingVinos(self):
+    def generarRankingVinos(self, pantalla):
         """Método que inicia la lógica de negocio"""
-        self._pantalla.solicitarFechaDesdeYHasta(gestor=self)
+        self.paises = PaisService().crearPaises()
+        self.vinos = VinoService().crearVinos()
+        self.tiposReseña = ReseñaService().getTiposReseña()
+        self._pantalla = pantalla
+        self._pantalla.solicitarFechaDesdeYHasta()
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
@@ -95,7 +132,7 @@ class GestorGenReporteRankingVinos(object):
 
     def tomarTipoReseña(self, tipo:str):
         """Almacena el tipo de reseña seleccionado por el usuario """
-        self.tipoReseña = tipo
+        self.tipoReseñaSel = tipo
         habilitado = True
         if tipo is None:
             habilitado = False
@@ -104,7 +141,7 @@ class GestorGenReporteRankingVinos(object):
 
     def tomarTipoReporte(self, tipo:str):
         """Almacena el tipo de reporte seleccionado por el usuario"""
-        self.tipoReporte = tipo
+        self.tipoReporteSel = tipo
         habilitado = True
         if tipo is None:
             habilitado = False
@@ -151,11 +188,11 @@ class GestorGenReporteRankingVinos(object):
                     paisesBodegas.append(self.getPaisBodega(region))
                     ct += 1
             ct = 0
-            if self.tipoReporte == "PDF":
+            if self.tipoReporteSel == "PDF":
                 self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
-            elif self.tipoReporte == "Pantalla":
+            elif self.tipoReporteSel == "Pantalla":
                 self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
-            elif self.tipoReporte == "Excel":
+            elif self.tipoReporteSel == "Excel":
             #   self._impresoraReportes.exportarExcel(nombresVinos, preciosVinos, nombresBodegas, regionesBodegas, paisesBodegas)
                 cantItems = len(nombresVinos)
                 if cantItems < 1:
@@ -194,7 +231,7 @@ class GestorGenReporteRankingVinos(object):
         Busca toda la información para generar el reporte
         y llama al método que lo genera
         """
-        self.buscarVinosParaReporte(self.tipoReseña)
+        self.buscarVinosParaReporte(self.tipoReseñaSel)
 
         try:
             self.calcularPromedioReseñas()
