@@ -1,6 +1,5 @@
 from datetime import date
-from Models.Vino import Vino
-from Models.Pais import Pais
+from Models.Impresoras import ImpresoraExcel,ImpresoraPantalla
 from Services.reseñaService import ReseñaService
 from Services.vinosService import VinoService
 from Services.paisService import PaisService
@@ -188,28 +187,29 @@ class GestorGenReporteRankingVinos(object):
                     paisesBodegas.append(self.getPaisBodega(region))
                     ct += 1
             ct = 0
-            if self.tipoReporteSel == "PDF":
-                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
-            elif self.tipoReporteSel == "Pantalla":
-                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
-            elif self.tipoReporteSel == "Excel":
-            #   self._impresoraReportes.exportarExcel(nombresVinos, preciosVinos, nombresBodegas, regionesBodegas, paisesBodegas)
-                cantItems = len(nombresVinos)
-                if cantItems < 1:
-                    self._pantalla.informarGeneraciónExitosa(False, "No hay vinos que correspondan a los filtros seleccionados")
-                else:
-                    txtReporte = "\n----------------------------------\n"
-                    for i in range(len(nombresVinos)):
-                        txtReporte += f"Nombre vino: {nombresVinos[i]}\n"
-                        txtReporte += f"Calificación: {calificacionesVinos[i]}\n"
-                        txtReporte += f"Precio vino: {preciosVinos[i]}\n"
-                        txtReporte += f"Varietal vino: {varietalesVinos[i]}\n"
-                        txtReporte += f"Nombre bodega: {nombresBodegas[i]}\n"
-                        txtReporte += f"Región bodega: {regionesBodegas[i]}\n"
-                        txtReporte += f"País bodega: {paisesBodegas[i]}\n"
-                        txtReporte += "\n----------------------------------\n"
 
-                    self._pantalla.informarGeneraciónExitosa(True, txtReporte=txtReporte)
+            cantItems = len(nombresVinos)
+            if cantItems < 1:
+                self._pantalla.informarGeneraciónExitosa(False, "No hay vinos que correspondan a los filtros seleccionados")
+
+            elif self.tipoReporteSel == "PDF":
+                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
+
+            elif self.tipoReporteSel == "Pantalla":
+                txtReporte = ImpresoraPantalla().crearReporte(
+                    self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
+                    nombresVinos, calificacionesVinos, preciosVinos, 
+                    varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
+                )
+                self._pantalla.informarGeneraciónExitosa(True, txtReporte, mostrarReportePantalla=True)
+
+            elif self.tipoReporteSel == "Excel":
+                ImpresoraExcel().crearReporte(
+                    self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
+                    nombresVinos, calificacionesVinos, preciosVinos, 
+                    varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
+                )
+                self._pantalla.informarGeneraciónExitosa(True)
 
         except:
             self._pantalla.informarGeneraciónExitosa(False)

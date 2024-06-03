@@ -60,7 +60,7 @@ class WindowGenReporte(QMainWindow):
     def informarNoHayReseñasPremium(self):
         pass
 
-    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado="", txtReporte=""):
+    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado="", mostrarReportePantalla=False):
         dlg = QMessageBox(self)
         dlg.setWindowTitle("Generación de Reporte")
         if fueExitosa:
@@ -76,9 +76,9 @@ class WindowGenReporte(QMainWindow):
 
         if button == QMessageBox.StandardButton.Ok:
             dlg.close()
-        if fueExitosa:
-            # No se implementó la impresión del Excel así que se muestra en pantalla
-            self.mostrarReporteEnPantalla(txtReporte)
+        if mostrarReportePantalla:
+            if fueExitosa: # Sólo pa estar seguros de no mostrar una ventana vacía
+                self.mostrarReporteEnPantalla(msgPersonalizado)
 
     def mostrarReporteEnPantalla(self, reporte):
         dlg = QDialog(self)

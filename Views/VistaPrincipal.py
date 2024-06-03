@@ -42,3 +42,8 @@ class VentanaPrincipal(QMainWindow):
     def salir(self):
         exit(0)
 
+    # Override el método de QMainWindow que se encarga de cerrar la ventana
+    # Por alguna razón sin el override se vuelve a abrir sola
+    def closeEvent(self, a0):
+        if a0 is not None:
+            a0.accept()
