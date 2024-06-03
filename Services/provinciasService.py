@@ -10,16 +10,39 @@ class ProvinciaService(object):
     def __init__(self):
         pass
 
-    def crearProvincias(self):
-        nombresProvincias = [ 
-            "Mendoza", "Córdoba", "París", "Lion", "Venecia",
-            "Piamonte","Creta", "Atenas", "Sidney", "Koalandia"
+    def crearProvincias(self, nombrePais):
+        provinciasArgentina = [ 
+            "Buenos Aires", "Catamarca", "Chaco", "Chubut", "Córdoba", "Mendoza", 
+        ]
+        provinciasFrancia = [ 
+            "París", "Lille", "Bordeaux", "Dijon", "Lyon", "Nantes"
+        ]
+        provinciasItalia = [
+            "Chieti", "Piamonte", "Crotona", "Pescara", "Teramo", "Foggia"
+        ]
+        provinciasGrecia = [ 
+            "Atenas", "Tesalónica", "Patras", "Creta", "Larissa", "Volos"
+        ]
+        provinciasAustralia = [ 
+            "Sidney", "Dubbo", "Adelaida", "Perth", "Broome", "Mandurah"
         ]
 
+        listadoProvincias = []
+        if nombrePais == "Argentina":
+            listadoProvincias = provinciasArgentina
+        elif nombrePais == "Francia":
+            listadoProvincias = provinciasFrancia
+        elif nombrePais == "Italia":
+            listadoProvincias = provinciasItalia
+        elif nombrePais == "Grecia":
+            listadoProvincias = provinciasGrecia
+        elif nombrePais == "Australia":
+            listadoProvincias = provinciasAustralia
+
         provincias = []
-        for _ in range(randrange(1,3)):
+        for provincia in listadoProvincias:
             provincias.append(
-                Provincia(nombresProvincias[randrange(0, len(nombresProvincias))], RegionService().crearRegiones())
+                Provincia(provincia, RegionService().crearRegiones(provincia))
             )
         return provincias
         

@@ -14,6 +14,6 @@ class PaisService(object):
         paises = []
         for nombre in nombresPaises:
             paises.append(
-                Pais(nombre, ProvinciaService().crearProvincias())
+                Pais(nombre, ProvinciaService().crearProvincias(nombre))
             )
         return paises

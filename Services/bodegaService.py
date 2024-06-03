@@ -10,7 +10,6 @@ class BodegaService(object):
         pass
 
     def obtenerBodegas(self):
-        regiones = RegionService().crearRegiones()
         bodega1 = Bodega(
             nombre = "El Mendozino",
             coordenadasUbicación = [ -32.89084, -68.82717 ],
@@ -21,7 +20,7 @@ class BodegaService(object):
                      "gracias a la gran calidad de sus vinos y al "
                      "misterioso desaparecimiento de sus competidores en la zona ",
             periodoActualización = "Semanal",
-            región = regiones[0]
+            región = RegionService().crearRegiones("Mendoza")[0]
         )
 
         bodega2 = Bodega(
@@ -33,7 +32,7 @@ class BodegaService(object):
             historia="Se dice que el viñedo esta en el mismo campo donde fue criada Juana de Arco, " + \
                      "aunque no hay pruebas de ello. ",
             periodoActualización="Bimestral",
-            región = regiones[1]
+            región = RegionService().crearRegiones("París")[3]
         )
 
         bodega3 = Bodega(
@@ -44,7 +43,7 @@ class BodegaService(object):
                         "Su vino es perfecto para acompañar pastas frescas",
             historia="La fundó Roberto Baggio tras retirarse del futbol. ",
             periodoActualización="Bimestral",
-            región = regiones[2]
+            región = RegionService().crearRegiones("Piamonte")[1]
 
         )
 
@@ -56,7 +55,7 @@ class BodegaService(object):
                         "El favorito de Dioniso",
             historia="La receta de su vino mas popular fue creada por un descendiente del rey Minos ",
             periodoActualización="Anual",
-            región = regiones[3]
+            región = RegionService().crearRegiones("Creta")[4]
         )
 
         bodega5 = Bodega(
@@ -68,7 +67,7 @@ class BodegaService(object):
             historia="Su vino fue creado accidentalmente mientras " + \
                      "intentaba crear un veneno para arañas (no funcionó, de hecho, atrajo aun mas) ",
             periodoActualización="Trimestral",
-            región = regiones[4]
+            región = RegionService().crearRegiones("Sidney")[2]
         )
 
         bodegas = [bodega1, bodega2, bodega3, bodega4, bodega5]
