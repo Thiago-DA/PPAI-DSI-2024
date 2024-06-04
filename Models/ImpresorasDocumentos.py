@@ -3,7 +3,21 @@ from datetime import datetime
 from Interfaces.Impresora import ImpresoraReportes
 
 class ImpresoraExcel(ImpresoraReportes):
-    def crearReporte(self, tipoReseña, fechaDesde, fechaHasta, vinos, califs, precios, varietales, nombresBod, regionesBod, paisesBod):
+    def crearReporte(self, datosReporte):
+        try:
+            tipoReseña = datosReporte[0]
+            fechaDesde = datosReporte[1]
+            fechaHasta = datosReporte[2]
+            vinos = datosReporte[3]
+            califs = datosReporte[4]
+            precios = datosReporte[5]
+            varietales = datosReporte[6]
+            nombresBod = datosReporte[7]
+            regionesBod = datosReporte[8]
+            paisesBod = datosReporte[9]
+        except:
+            return False
+
         # Create an new Excel file and add a worksheet.
         workbook = xlsxwriter.Workbook(
             f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}.xlsx'
@@ -36,25 +50,9 @@ class ImpresoraExcel(ImpresoraReportes):
             worksheet.write(f'G{i+2}', str(paisesBod[i]))
 
         workbook.close()
-        return ""
-
-
-class ImpresoraPantalla(ImpresoraReportes):
-    def crearReporte(self, tipoReseña, fechaDesde, fechaHasta, vinos, califs, precios, varietales, nombresBod, regionesBod, paisesBod):
-        txtReporte = f"Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}\n"
-        txtReporte += "\n----------------------------------\n"
-        for i in range(len(vinos)):
-            txtReporte += f"Nombre vino: {vinos[i]}\n"
-            txtReporte += f"Calificación: {califs[i]}\n"
-            txtReporte += f"Precio vino: {precios[i]}\n"
-            txtReporte += f"Varietal vino: {varietales[i]}\n"
-            txtReporte += f"Nombre bodega: {nombresBod[i]}\n"
-            txtReporte += f"Región bodega: {regionesBod[i]}\n"
-            txtReporte += f"País bodega: {paisesBod[i]}\n"
-            txtReporte += "\n----------------------------------\n"
-        return txtReporte
+        return True
 
 
 class ImpresoraPDF(ImpresoraReportes):
-    def crearReporte(self, tipoReseña, fechaDesde, fechaHasta, vinos, califs, precios, varietales, nombresBod, regionesBod, paisesBod):
-        pass
+    def crearReporte(self, datosReporte):
+        return False

@@ -1,5 +1,7 @@
 from datetime import date
-from Models.Impresoras import ImpresoraExcel,ImpresoraPantalla
+from Interfaces.Impresora import ImpresoraReportes
+from Models.ImpresorasDocumentos import ImpresoraExcel
+from Views.VistaReporte import ImpresoraPantalla
 from Services.reseñaService import ReseñaService
 from Services.vinosService import VinoService
 from Services.paisService import PaisService
@@ -15,7 +17,6 @@ class GestorGenReporteRankingVinos(object):
     def __init__(self):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
-        self._pantalla = None
         self._tiposReseña = []
         self._paises = []
         self._vinos = []
@@ -188,39 +189,44 @@ class GestorGenReporteRankingVinos(object):
                     ct += 1
             ct = 0
 
-            cantItems = len(nombresVinos)
+            datosReporte = [
+                self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
+                nombresVinos, calificacionesVinos, preciosVinos,
+                varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
+            ]
+
+            cantItems = len(calificacionesVinos)
             if cantItems < 1:
-                self._pantalla.informarGeneraciónExitosa(False, "No hay vinos que correspondan a los filtros seleccionados")
-
+                self._pantalla.informarGeneraciónExitosa(
+                    False, "No hay vinos que correspondan a los filtros seleccionados"
+                )
+                self.resetearAtributos()
+                return
             elif self.tipoReporteSel == "PDF":
-                self._pantalla.informarGeneraciónExitosa(False, "Formato de reporte aún no implementado")
-
+                self._pantalla.informarGeneraciónExitosa(
+                    False, "Formato de reporte aún no implementado"
+                )
+                self.resetearAtributos()
+                return
             elif self.tipoReporteSel == "Pantalla":
-                txtReporte = ImpresoraPantalla().crearReporte(
-                    self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
-                    nombresVinos, calificacionesVinos, preciosVinos, 
-                    varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
-                )
-                self._pantalla.informarGeneraciónExitosa(True, txtReporte, mostrarReportePantalla=True)
+                impresora = ImpresoraPantalla()
+            else:
+                impresora = ImpresoraExcel()
 
-            elif self.tipoReporteSel == "Excel":
-                ImpresoraExcel().crearReporte(
-                    self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
-                    nombresVinos, calificacionesVinos, preciosVinos, 
-                    varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
-                )
-                self._pantalla.informarGeneraciónExitosa(True)
+            fueExitosa = impresora.crearReporte(datosReporte)
+            self._pantalla.informarGeneraciónExitosa(fueExitosa)
+            self.resetearAtributos()
 
         except:
             self._pantalla.informarGeneraciónExitosa(False)
 
-        # Resetear los valores de los atributos para poder generar más de una vez
+
+    # Resetear los valores de los atributos para poder generar más de una vez
+    def resetearAtributos(self):
         for vino in self._vinos:
             vino.reseñasPremiumEnPeriodo = []
         self._vinosFiltrados = []
         self._promediosSommelier = []
-
-
 
 
     def tomarConfirmaciónGenReporte(self):

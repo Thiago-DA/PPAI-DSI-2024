@@ -60,7 +60,7 @@ class WindowGenReporte(QMainWindow):
     def informarNoHayReseñasPremium(self):
         pass
 
-    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado="", mostrarReportePantalla=False):
+    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado=""):
         dlg = QMessageBox(self)
         dlg.setWindowTitle("Generación de Reporte")
         if fueExitosa:
@@ -72,34 +72,15 @@ class WindowGenReporte(QMainWindow):
                 dlg.setText(msgPersonalizado)
             dlg.setIcon(QMessageBox.Icon.Warning)
         dlg.setStandardButtons(QMessageBox.StandardButton.Ok)
-        button = dlg.exec()
 
+        # Si ya le aparece el reporte en la pantalla al usuario,
+        # no hay por qué reafirmarle que se generó el reporte
+        if fueExitosa and self._frameReportes.tipoReporteSel == "Pantalla":
+            return
+
+        button = dlg.exec()
         if button == QMessageBox.StandardButton.Ok:
             dlg.close()
-        if mostrarReportePantalla:
-            if fueExitosa: # Sólo pa estar seguros de no mostrar una ventana vacía
-                self.mostrarReporteEnPantalla(msgPersonalizado)
-
-    def mostrarReporteEnPantalla(self, reporte):
-        dlg = QDialog(self)
-        dlg.setWindowTitle("Reporte")
-        dlg.setFixedSize(600, 480)
-
-        lineasReporte = reporte.splitlines()
-        txtReporte = QTextEdit()
-        txtReporte.setReadOnly(True)
-        for linea in lineasReporte:
-            txtReporte.append(linea)
-
-        btnCerrar = QPushButton("Cerrar")
-        btnCerrar.clicked.connect(dlg.close)
-
-        lytReporte = QVBoxLayout()
-        lytReporte.addWidget(txtReporte)
-        lytReporte.addWidget(btnCerrar)
-
-        dlg.setLayout(lytReporte)
-        dlg.exec()
 
     # Override el método de QMainWindow que se encarga de cerrar la ventana
     # para que vuelva a mostrar la ventana principal
@@ -204,6 +185,7 @@ class Reportes(ComboBox):
         self._tiposReportes = []
         self._gestor = None
         self._ultimoIndex = -1
+        self.tipoReporteSel = None
         self.construirUI()
 
     def construirUI(self):
@@ -227,6 +209,7 @@ class Reportes(ComboBox):
         if self._cmbTipoReporte.currentIndex() != -1:
             self._ultimoIndex = self._cmbTipoReporte.currentIndex()
         if tipo != "" or tipo != None:
+            self.tipoReporteSel = tipo
             if self._gestor is not None:
                 self._gestor.tomarTipoReporte(tipo)
 
