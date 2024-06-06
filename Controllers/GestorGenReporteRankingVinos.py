@@ -219,6 +219,7 @@ class GestorGenReporteRankingVinos(object):
 
         except:
             self._pantalla.informarGeneraciónExitosa(False)
+            self.resetearAtributos()
 
 
     # Resetear los valores de los atributos para poder generar más de una vez

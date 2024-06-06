@@ -18,9 +18,12 @@ class ImpresoraExcel(ImpresoraReportes):
         except:
             return False
 
+        # Remove Windows incompatible characters
+        fechaHoraActual = datetime.now().strftime("%Y-%m-%d %H.%M.%S")
+        fechaHoraActual.replace(":", "-")
         # Create an new Excel file and add a worksheet.
         workbook = xlsxwriter.Workbook(
-            f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}.xlsx'
+            f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.xlsx'
         )
         worksheet = workbook.add_worksheet()
 
