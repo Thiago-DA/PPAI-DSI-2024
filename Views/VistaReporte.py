@@ -17,7 +17,7 @@ class ImpresoraPantalla(ImpresoraReportes):
             regionesBod = datosReporte[8]
             paisesBod = datosReporte[9]
         except:
-            return False
+            return [False, ""]
 
         txtReporte = f"Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}\n"
         txtReporte += "\n----------------------------------\n"
@@ -33,9 +33,9 @@ class ImpresoraPantalla(ImpresoraReportes):
 
         try:
             VentanaReporte().mostrarReporteEnPantalla(txtReporte)
-            return True
+            return [True, ""]
         except:
-            return False
+            return [False, ""]
 
 class VentanaReporte(QWidget):
     def mostrarReporteEnPantalla(self, reporte):

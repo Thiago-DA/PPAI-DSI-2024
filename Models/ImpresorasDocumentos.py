@@ -16,7 +16,7 @@ class ImpresoraExcel(ImpresoraReportes):
             regionesBod = datosReporte[8]
             paisesBod = datosReporte[9]
         except:
-            return False
+            return [False, ""]
 
         # Remove Windows incompatible characters
         fechaHoraActual = datetime.now().strftime("%Y-%m-%d %H.%M.%S")
@@ -53,9 +53,9 @@ class ImpresoraExcel(ImpresoraReportes):
             worksheet.write(f'G{i+2}', str(paisesBod[i]))
 
         workbook.close()
-        return True
+        return [True, ""]
 
 
 class ImpresoraPDF(ImpresoraReportes):
     def crearReporte(self, datosReporte):
-        return False
+        return [False, "Formato de reporte aún no implementado"]

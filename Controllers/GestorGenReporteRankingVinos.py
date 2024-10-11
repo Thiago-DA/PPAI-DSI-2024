@@ -1,7 +1,5 @@
 from datetime import date
 from Interfaces.Impresora import ImpresoraReportes
-from Models.ImpresorasDocumentos import ImpresoraExcel
-from Views.VistaReporte import ImpresoraPantalla
 from Services.reseñaService import ReseñaService
 from Services.vinosService import VinoService
 from Services.paisService import PaisService
@@ -21,7 +19,7 @@ class GestorGenReporteRankingVinos(object):
         self._paises = []
         self._vinos = []
         self._tipoReseñaSel = ""
-        self._tipoReporteSel = ""
+        self._impresoraReporte = None
         self._promediosSommelier = []
         self._vinosFiltrados = []
         
@@ -87,13 +85,13 @@ class GestorGenReporteRankingVinos(object):
 
 
     @property
-    def tipoReporteSel(self) -> str:
+    def impresoraReporte(self):
         """Define el formato de salida del reporte"""
-        return self._tipoReporteSel
+        return self._impresoraReporte
 
-    @tipoReporteSel.setter
-    def tipoReporteSel(self, value: str):
-        self._tipoReporteSel = value
+    @impresoraReporte.setter
+    def impresoraReporte(self, value: ImpresoraReportes):
+        self._impresoraReporte = value
 
         
     @property
@@ -139,9 +137,9 @@ class GestorGenReporteRankingVinos(object):
         self._pantalla.mostrarYSolicitarTiposReporte(habilitado)
 
 
-    def tomarTipoReporte(self, tipo:str):
+    def tomarTipoReporte(self, tipo:ImpresoraReportes):
         """Almacena el tipo de reporte seleccionado por el usuario"""
-        self.tipoReporteSel = tipo
+        self.impresoraReporte = tipo
         habilitado = True
         if tipo is None:
             habilitado = False
@@ -197,28 +195,26 @@ class GestorGenReporteRankingVinos(object):
 
             cantItems = len(calificacionesVinos)
             if cantItems < 1:
-                self._pantalla.informarGeneraciónExitosa(
+                self._pantalla.informarEstadoGeneraciónReporte(
                     False, "No hay vinos que correspondan a los filtros seleccionados"
                 )
                 self.resetearAtributos()
                 return
-            elif self.tipoReporteSel == "PDF":
-                self._pantalla.informarGeneraciónExitosa(
-                    False, "Formato de reporte aún no implementado"
-                )
-                self.resetearAtributos()
-                return
-            elif self.tipoReporteSel == "Pantalla":
-                impresora = ImpresoraPantalla()
-            else:
-                impresora = ImpresoraExcel()
 
-            fueExitosa = impresora.crearReporte(datosReporte)
-            self._pantalla.informarGeneraciónExitosa(fueExitosa)
-            self.resetearAtributos()
+            # [0]: bool; [1]: mensaje de error, si es que lo hay
+            if self.impresoraReporte is not None:
+                fueExitosaYMensajeError = self.impresoraReporte.crearReporte(datosReporte)
+                self._pantalla.informarEstadoGeneraciónReporte(fueExitosaYMensajeError[0], fueExitosaYMensajeError[1])
+                self.resetearAtributos()
+            else:
+                # This should NEVER happen, but just in case
+                self._pantalla.informarEstadoGeneraciónReporte(
+                    False, "Código del error: CHORIPÁN, contacte al administrador del sistema."
+                )
+
 
         except:
-            self._pantalla.informarGeneraciónExitosa(False)
+            self._pantalla.informarEstadoGeneraciónReporte(False)
             self.resetearAtributos()
 
 
@@ -271,9 +267,4 @@ class GestorGenReporteRankingVinos(object):
             if pais.esTuRegión(región):
                 return pais.nombre
         return None
-
-
-    def informarGeneraciónExitosa(self):
-        """TODO)) Muestra un mensaje de éxito por pantalla"""
-        pass
 

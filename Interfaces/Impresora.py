@@ -8,5 +8,5 @@ class ImpresoraReportes(metaclass=abc.ABCMeta):
             callable(subclass.load_data_source))
 
     @abc.abstractmethod
-    def crearReporte(self, datosReporte: list) -> bool:
+    def crearReporte(self, datosReporte: list) -> list:
         pass

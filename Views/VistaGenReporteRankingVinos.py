@@ -2,6 +2,8 @@ from PyQt6.QtCore import Qt, QDateTime
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QStyle, QTextEdit, QVBoxLayout, QWidget, QDateEdit
 from Controllers.GestorGenReporteRankingVinos import GestorGenReporteRankingVinos
+from Models.ImpresorasDocumentos import ImpresoraExcel, ImpresoraPDF
+from Views.VistaReporte import ImpresoraPantalla
 
 qa = Qt.AlignmentFlag  # Simplemente para escribir menos
 
@@ -48,19 +50,19 @@ class WindowGenReporte(QMainWindow):
         # Set the central widget of the Window.
         self.setCentralWidget(container)
 
-    def solicitarTipoReseña(self, toggleCombo, tipos):
+    def solicitarTipoReseña(self, toggleCombo: bool, tipos: list):
         self._frameReseñas.solicitarTipoResenia(toggleCombo, self._gestor, tipos)
 
-    def mostrarYSolicitarTiposReporte(self, toggleCombo):
+    def mostrarYSolicitarTiposReporte(self, toggleCombo: bool):
         self._frameReportes.mostrarYSolicitarTiposReporte(toggleCombo, self._gestor)
 
-    def solicitarConfirmaciónGenReporte(self, toggleAceptar):
+    def solicitarConfirmaciónGenReporte(self, toggleAceptar: bool):
         self._frameBotones.toggleAceptar(toggleAceptar, self._gestor)
 
     def informarNoHayReseñasPremium(self):
         pass
 
-    def informarGeneraciónExitosa(self, fueExitosa, msgPersonalizado=""):
+    def informarEstadoGeneraciónReporte(self, fueExitosa, msgPersonalizado=""):
         dlg = QMessageBox(self)
         dlg.setWindowTitle("Generación de Reporte")
         if fueExitosa:
@@ -211,7 +213,12 @@ class Reportes(ComboBox):
         if tipo != "" or tipo != None:
             self.tipoReporteSel = tipo
             if self._gestor is not None:
-                self._gestor.tomarTipoReporte(tipo)
+                interfazImpresora = ImpresoraExcel()
+                if tipo == "PDF":
+                    interfazImpresora = ImpresoraPDF()
+                elif tipo == "Pantalla":
+                    interfazImpresora = ImpresoraPantalla()
+                self._gestor.tomarTipoReporte(interfazImpresora)
 
 
 class Reseñas(ComboBox):
