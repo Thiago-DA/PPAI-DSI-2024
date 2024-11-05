@@ -193,7 +193,7 @@ class Reportes(ComboBox):
         super().__init__()
         self._tiposReportes = []
         self._gestor = None
-        self._ultimoIndex = -1
+        self._ultimoIndex = 0
         self.tipoReporteSel = None
         self.construirUI()
 
@@ -235,7 +235,7 @@ class Reseñas(ComboBox):
         super().__init__()
         self._tiposResenias = [] 
         self._gestor = None
-        self._ultimoIndex = -1
+        self._ultimoIndex = 0
         self.construirUI()
 
     def construirUI(self):
