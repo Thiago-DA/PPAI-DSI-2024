@@ -229,8 +229,7 @@ class GestorGenReporteRankingVinos(object):
     def resetearAtributos(self):
         for vino in self._vinos:
             vino.reseñasPremiumEnPeriodo = []
-        self._vinosFiltrados = []
-        self._promediosSommelier = []
+            vino.promedioPremium = None
 
 
     def tomarConfirmaciónGenReporte(self):
