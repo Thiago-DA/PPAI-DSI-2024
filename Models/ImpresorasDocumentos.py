@@ -3,7 +3,7 @@ from datetime import datetime
 from Interfaces.Impresora import ImpresoraReportes
 
 class ImpresoraExcel(ImpresoraReportes):
-    def crearReporte(self, datosReporte):
+    def crearReporteVinos(self, datosReporte):
         try:
             tipoReseña = datosReporte[0]
             fechaDesde = datosReporte[1]
@@ -57,5 +57,5 @@ class ImpresoraExcel(ImpresoraReportes):
 
 
 class ImpresoraPDF(ImpresoraReportes):
-    def crearReporte(self, datosReporte):
+    def crearReporteVinos(self, datosReporte):
         return [False, "Formato de reporte aún no implementado"]

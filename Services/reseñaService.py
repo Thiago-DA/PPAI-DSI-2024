@@ -1,5 +1,5 @@
 from Models.Reseña import Reseña
-from datetime import datetime
+from datetime import date
 from random import randrange
 
 class ReseñaService(object):
@@ -17,12 +17,12 @@ class ReseñaService(object):
         puntajes = [ 8.5, 10, 7.2, 5, 3, 1, 9.8, 6.4, 2 ]
         premium = [ True, False ]
         fechasReseñas = [
-                datetime(2021, 1, 7, 15, 15, 14), datetime(2024, 1, 3, 14, 20, 1),
-                datetime(2022, 8, 2, 11, 22, 5), datetime(2023, 2, 8, 12, 33, 9),
-                datetime(2018, 4, 2, 11, 22, 5), datetime(2020, 9, 12, 12, 33, 9),
-                datetime(2024, 2, 2, 11, 22, 5), datetime(2019, 1, 13, 12, 33, 9),
-                datetime(2022, 7, 2, 11, 22, 5), datetime(2023, 2, 8, 12, 33, 9),
-                datetime(2021, 10, 12, 11, 22, 5), datetime(2024, 2, 8, 12, 33, 9),
+                date(2021, 1, 7), date(2024, 1, 3),
+                date(2022, 8, 2), date(2023, 2, 8),
+                date(2018, 4, 2), date(2020, 9, 12),
+                date(2024, 2, 2), date(2019, 1, 13),
+                date(2022, 7, 2), date(2023, 2, 8),
+                date(2021, 10, 12), date(2024, 2, 8),
         ]
         # [1:] Excluye "De Sommelier" para que no se cree alguna reseña noPremium de sommelier
         tiposReseña = self.getTiposReseña()[1:] 

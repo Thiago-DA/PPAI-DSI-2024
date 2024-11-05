@@ -20,8 +20,6 @@ class GestorGenReporteRankingVinos(object):
         self._vinos = []
         self._tipoReseñaSel = ""
         self._impresoraReporte = None
-        self._promediosSommelier = []
-        self._vinosFiltrados = []
         
 
     @property
@@ -146,24 +144,32 @@ class GestorGenReporteRankingVinos(object):
         self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
 
-    def buscarVinosParaReporte(self, tipo):
+    def buscarVinosConReseñas(self, tipo):
         for vino in self._vinos:
             if vino.tieneReseña():
                 if tipo == "De Sommelier":
                     if vino.tieneReseñasPremiumEnPeriodo(self.fechaDesde, self.fechaHasta):
-                        self._vinosFiltrados.append(vino)
+                        return True
+                    else:
+                        raise(LookupError)
                 elif tipo == "Normales":
                     pass
                 elif tipo == "De Amigos":
                     pass
 
 
-    def calcularPromedioReseñas(self):
-        for vino in self._vinosFiltrados:
-            self._promediosSommelier.append(vino.calcularPromedioReseñasPremium())
+    def calcularPromedioReseñas(self, tipo):
+        for vino in self._vinos:
+            if vino.tieneReseña():
+                if tipo == "De Sommelier":
+                    vino.calcularPromedioReseñasPremium(self.fechaDesde, self.fechaHasta)
+                elif tipo == "Normales":
+                    pass
+                elif tipo == "De Amigos":
+                    pass
             
 
-    def generarReporte(self):
+    def generarReporte(self, vinosOrdenados:list):
         try:
             nombresVinos = []
             calificacionesVinos = []
@@ -173,19 +179,20 @@ class GestorGenReporteRankingVinos(object):
             regionesBodegas = []
             paisesBodegas = []
 
-            ct = 0
-            for vino in self._vinosFiltrados:
-                if ct <= 9:
+            vinosParseados = 0
+            for vino in vinosOrdenados:
+                if vinosParseados <= 9:
                     nombresVinos.append(vino.nombre)
-                    calificacionesVinos.append(self._promediosSommelier[ct])
+                    calificacionesVinos.append(vino.promedioPremium)
                     preciosVinos.append(vino.precioARS)
                     varietalesVinos.append(vino.varietal)
                     nombresBodegas.append(vino.getNombreBodega())
+
                     region = vino.getRegiónBodega()
                     regionesBodegas.append(region)
                     paisesBodegas.append(self.getPaisBodega(region))
-                    ct += 1
-            ct = 0
+                    vinosParseados += 1
+            vinosParseados = 0
 
             datosReporte = [
                 self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
@@ -201,9 +208,9 @@ class GestorGenReporteRankingVinos(object):
                 self.resetearAtributos()
                 return
 
-            # [0]: bool; [1]: mensaje de error, si es que lo hay
             if self.impresoraReporte is not None:
-                fueExitosaYMensajeError = self.impresoraReporte.crearReporte(datosReporte)
+                # [0]: bool; [1]: mensaje de error, si es que lo hay
+                fueExitosaYMensajeError = self.impresoraReporte.crearReporteVinos(datosReporte)
                 self._pantalla.informarEstadoGeneraciónReporte(fueExitosaYMensajeError[0], fueExitosaYMensajeError[1])
                 self.resetearAtributos()
             else:
@@ -231,34 +238,39 @@ class GestorGenReporteRankingVinos(object):
         Busca toda la información para generar el reporte
         y llama al método que lo genera
         """
-        self.buscarVinosParaReporte(self.tipoReseñaSel)
 
         try:
-            self.calcularPromedioReseñas()
-        except:
+            self.buscarVinosConReseñas(self.tipoReseñaSel)
+        except LookupError:
             self._pantalla.informarNoHayReseñasPremium()
             return
 
-        self.ordenarPorCalificación()
-        self.generarReporte()
+        self.calcularPromedioReseñas(self.tipoReseñaSel)
+        self.generarReporte(self.ordenarPorCalificaciónPremium()) # pasar vinosOrdenados como argumento
 
 
-    def ordenarPorCalificación(self):
-        """TODO)) Ordena los vinos según su promedio de reseñas """
-        cantPromedios = len(self._promediosSommelier)
-        prom = self._promediosSommelier[:]
-        vinoProm = self._vinosFiltrados[:]
-        # Bubble sort
-        for i in range(cantPromedios):
-            for j in range(cantPromedios - i - 1):
-                if prom[j] < prom[j + 1]:
-                    prom[j + 1], prom[j] = prom[j], prom[j + 1]
-                    # Si reordeno la calificación, también tengo que reordenar el vino
-                    # para poder asociar ambos más tarde
-                    vinoProm[j + 1], vinoProm[j] = vinoProm[j], vinoProm[j + 1]
+    def ordenarPorCalificaciónPremium(self):
+        """Ordena los vinos según su promedio de reseñas premium"""
+        # TODO)) Tomo _promediosSommelier de dentro de cada vino 
 
-        self._promediosSommelier = prom
-        self._vinosFiltrados = vinoProm
+        vinosOrdenados = []
+        for vino in self._vinos:
+            try:
+                # Slow
+                if len(vinosOrdenados) > 0:
+                    for index, vinoOrd in enumerate(vinosOrdenados):
+                        if vino.promedioPremium >= vinoOrd.promedioPremium:
+                            vinosOrdenados.insert(index, vino)
+                            break
+                        else:
+                            if index + 1 == len(vinosOrdenados):
+                                vinosOrdenados.append(vino)
+                else:
+                    vinosOrdenados.append(vino)
+            except:
+                # Ese vino no tiene promedio premium
+                pass
+        return vinosOrdenados
 
 
     def getPaisBodega(self, región):

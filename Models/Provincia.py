@@ -26,9 +26,9 @@ class Provincia(object):
 
 
     def esTuRegión(self, región):
-        """Conocer región de la bodega? """
+        """Conocer región de la bodega """
         for region in self._regiones:
-            if region.nombre == región:
+            if region.esMiRegión(región):
                 return True
         return False
 

@@ -213,8 +213,10 @@ class Reportes(ComboBox):
         if tipo != "" or tipo != None:
             self.tipoReporteSel = tipo
             if self._gestor is not None:
-                interfazImpresora = ImpresoraExcel()
-                if tipo == "PDF":
+                interfazImpresora = None
+                if tipo == "Excel":
+                    interfazImpresora = ImpresoraExcel()
+                elif tipo == "PDF":
                     interfazImpresora = ImpresoraPDF()
                 elif tipo == "Pantalla":
                     interfazImpresora = ImpresoraPantalla()

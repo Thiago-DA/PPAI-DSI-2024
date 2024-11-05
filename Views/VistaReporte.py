@@ -1,10 +1,10 @@
 from PyQt6.QtWidgets import QDialog, QPushButton, QTextEdit, QVBoxLayout, QWidget
 from Interfaces.Impresora import ImpresoraReportes
-from datetime import datetime
+from datetime import date, datetime
 
 
 class ImpresoraPantalla(ImpresoraReportes):
-    def crearReporte(self, datosReporte):
+    def crearReporteVinos(self, datosReporte) -> list:
         try:
             tipoReseña = datosReporte[0]
             fechaDesde = datosReporte[1]

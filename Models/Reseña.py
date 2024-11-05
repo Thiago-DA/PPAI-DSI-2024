@@ -53,15 +53,23 @@ class Reseña(object):
 
     @property
     def esPremium(self) -> bool:
-        """Sólo es premium si fue realizada por un sommelier"""
+        """Solo es premium si fue realizada por un sommelier"""
         return self._esPremium
+
 
     @esPremium.setter
     def esPremium(self, value: bool):
         self._esPremium = value
         
 
-    # noEsPremium() creo que se quita
+    def tieneFechaEnPeriodo(self, fechaDesde, fechaHasta):
+        """
+        Valida que las fechas correspondientes
+        a cada reseña estén dentro
+        del período ingresado por pantalla
+        """
+        return fechaDesde <= self.fechaReseña <= fechaHasta
+
 
     def sosDeEnófilo(self):
         """No la utilizamos """

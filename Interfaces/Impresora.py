@@ -1,4 +1,5 @@
 import abc
+from datetime import date
 
 class ImpresoraReportes(metaclass=abc.ABCMeta):
     """Interfaz para generar reportes"""
@@ -8,5 +9,5 @@ class ImpresoraReportes(metaclass=abc.ABCMeta):
             callable(subclass.load_data_source))
 
     @abc.abstractmethod
-    def crearReporte(self, datosReporte: list) -> list:
+    def crearReporteVinos(self, datosReporte) -> list:
         pass

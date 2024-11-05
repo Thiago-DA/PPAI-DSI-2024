@@ -31,6 +31,8 @@ class RegiónVitivinícola(object):
         """Devuelve el nombre de la región? O se supone que devuelve al objeto en sí? """
         return self.nombre
 
+    def esMiRegión(self, nombreRegión) -> bool:
+        return self.nombre == nombreRegión
 
     def contarBodegas(self):
         """No lo utilizamos """

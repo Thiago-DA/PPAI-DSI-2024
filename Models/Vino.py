@@ -16,7 +16,7 @@ class Vino(object):
         self._notaDeCataBodega = notaDeCataBodega
         self._reseñas = reseñas
         self._bodega = bodega
-        self._reseñasPremiumEnPeriodo = []
+        self._promedioPremium = None
         
 
     @property
@@ -103,13 +103,12 @@ class Vino(object):
 
 
     @property
-    def reseñasPremiumEnPeriodo(self) -> list:
-        """doc"""
-        return self._reseñasPremiumEnPeriodo
+    def promedioPremium(self) -> float|None:
+        return self._promedioPremium
 
-    @reseñasPremiumEnPeriodo.setter
-    def reseñasPremiumEnPeriodo(self, value: list):
-        self._reseñasPremiumEnPeriodo = value
+    @promedioPremium.setter
+    def promedioPremium(self, value: float):
+        self._promedioPremium = value
 
 
     def tieneReseña(self) -> bool:
@@ -122,46 +121,32 @@ class Vino(object):
         Comprueba que las reseñas de un vino
         hayan sido realizadas en el periodo ingresado por pantalla
         """
-        hayReseñaPremium = False
         for reseña in self.reseñas:
             if reseña.esPremium:
-                if self.validarFechaEnPeriodo(reseña.fechaReseña, fechaDesde, fechaHasta):
-                    self._reseñasPremiumEnPeriodo.append(reseña)
-                    hayReseñaPremium = True
-        return hayReseñaPremium
+                if reseña.tieneFechaEnPeriodo(fechaDesde, fechaHasta):
+                    return True 
+        return False
 
     
-    def validarFechaEnPeriodo(self, fechaReseña, fechaDesde, fechaHasta):
-        """
-        Valida que las fechas correspondientes
-        a cada reseña estén dentro
-        del período ingresado por pantalla
-        """
-        return fechaDesde <= fechaReseña.date() <= fechaHasta
-
-
-    def esReseñaPremium(self, reseñas:list[Reseña]) -> list:
-        """Para un conjunto de reseñas, devuelve sólo aquellas que son premium"""
-        premium = [ reseña for reseña in reseñas if reseña.esPremium ]
-
-        return premium
-
-
     def promediar(self, sumatoria:float, cantidad:float):
         """Divide la sumatoria entre la cantidad """
         return sumatoria / cantidad
 
 
-    def calcularPromedioReseñasPremium(self):
+    def calcularPromedioReseñasPremium(self, fechaDesde, fechaHasta):
         """
         Para un conjunto de reseñas, calcula el promedio
         del puntaje de dichas reseñas
         """
         puntaje_total = 0
-        for reseña in self._reseñasPremiumEnPeriodo:
-            puntaje_total += reseña.puntaje
+        cantidad_reseñas = 0
+        for reseña in self.reseñas:
+            if reseña.esPremium:
+                if reseña.tieneFechaEnPeriodo(fechaDesde, fechaHasta):
+                    puntaje_total += reseña.puntaje
+                    cantidad_reseñas += 1
 
-        return self.promediar(puntaje_total, len(self._reseñasPremiumEnPeriodo))
+        self.promedioPremium = self.promediar(puntaje_total, cantidad_reseñas)
 
 
     def getNombreBodega(self):
