@@ -111,11 +111,6 @@ class Vino(object):
         self._promedioPremium = value
 
 
-    def tieneReseña(self) -> bool:
-        """Indica si se realizó al menos una reseña para este vino? """
-        return self.reseñas != []
-
-
     def tieneReseñasPremiumEnPeriodo(self, fechaDesde, fechaHasta) -> bool:
         """
         Comprueba que las reseñas de un vino

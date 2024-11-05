@@ -20,76 +20,6 @@ class GestorGenReporteRankingVinos(object):
         self._vinos = []
         self._tipoReseñaSel = ""
         self._impresoraReporte = None
-        
-
-    @property
-    def fechaDesde(self) -> date:
-        """Filtrar reseñas realizadas desde esta fecha"""
-        return self._fechaDesde
-
-    @fechaDesde.setter
-    def fechaDesde(self, value: date):
-        self._fechaDesde = value
-
-
-    @property
-    def fechaHasta(self) -> date:
-        """Filtrar reseñas realizadas hasta no más de esta fecha"""
-        return self._fechaHasta
-
-    @fechaHasta.setter
-    def fechaHasta(self, value: date):
-        self._fechaHasta = value
-
-
-    @property
-    def tiposReseña(self) -> list:
-        """Todos los tipos de reseña disponibles"""
-        return self._tiposReseña
-
-    @tiposReseña.setter
-    def tiposReseña(self, value: list):
-        self._tiposReseña = value
-
-
-    @property
-    def paises(self) -> list:
-        """Todos los países disponibles en el sistema"""
-        return self._paises
-
-    @paises.setter
-    def paises(self, value: list):
-        self._paises = value
-
-
-    @property
-    def vinos(self) -> list:
-        """Todos los vinos disponibles en el sistema"""
-        return self._vinos
-
-    @vinos.setter
-    def vinos(self, value: list):
-        self._vinos = value
-
-
-    @property
-    def tipoReseñaSel(self) -> str:
-        """Tipo de reseña seleccionada en pantalla"""
-        return self._tipoReseñaSel
-
-    @tipoReseñaSel.setter
-    def tipoReseñaSel(self, value: str):
-        self._tipoReseñaSel = value
-
-
-    @property
-    def impresoraReporte(self):
-        """Define el formato de salida del reporte"""
-        return self._impresoraReporte
-
-    @impresoraReporte.setter
-    def impresoraReporte(self, value: ImpresoraReportes):
-        self._impresoraReporte = value
 
         
     @property
@@ -104,40 +34,40 @@ class GestorGenReporteRankingVinos(object):
 
     def generarRankingVinos(self, pantalla):
         """Método que inicia la lógica de negocio"""
-        self.paises = PaisService().crearPaises()
-        self.vinos = VinoService().crearVinos()
-        self.tiposReseña = ReseñaService().getTiposReseña()
+        self._paises = PaisService().crearPaises()
+        self._vinos = VinoService().crearVinos()
+        self._tiposReseña = ReseñaService().getTiposReseña()
         self._pantalla = pantalla
         self._pantalla.solicitarFechaDesdeYHasta()
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
         """Almacena las fechas desde y hasta para filtrar reseñas """
-        self.fechaDesde = fechaDesde
-        self.fechaHasta = fechaHasta
+        self._fechaDesde = fechaDesde
+        self._fechaHasta = fechaHasta
         return self.validarFechas()
 
 
     def validarFechas(self):
         """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
-        sonValidas = self.fechaDesde <= self.fechaHasta
+        sonValidas = self._fechaDesde <= self._fechaHasta
         self._pantalla.solicitarTipoReseña(sonValidas, self._tiposReseña)
         return sonValidas
 
 
-    def tomarTipoReseña(self, tipo:str):
+    def tomarTipoReseña(self, tipo:str|None):
         """Almacena el tipo de reseña seleccionado por el usuario """
-        self.tipoReseñaSel = tipo
+        self._tipoReseñaSel = tipo
         habilitado = True
         if tipo is None:
             habilitado = False
         self._pantalla.mostrarYSolicitarTiposReporte(habilitado)
 
 
-    def tomarTipoReporte(self, tipo:ImpresoraReportes):
+    def tomarTipoReporte(self, tipo:ImpresoraReportes|None):
         """Almacena el tipo de reporte seleccionado por el usuario"""
-        self.impresoraReporte = tipo
+        self._impresoraReporte = tipo
         habilitado = True
         if tipo is None:
             habilitado = False
@@ -146,27 +76,26 @@ class GestorGenReporteRankingVinos(object):
 
     def buscarVinosConReseñas(self, tipo):
         for vino in self._vinos:
-            if vino.tieneReseña():
-                if tipo == "De Sommelier":
-                    if vino.tieneReseñasPremiumEnPeriodo(self.fechaDesde, self.fechaHasta):
-                        return True
-                    else:
-                        raise(LookupError)
-                elif tipo == "Normales":
-                    pass
-                elif tipo == "De Amigos":
-                    pass
+            if tipo == "De Sommelier":
+                if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
+                    return True
+                else:
+                    raise(LookupError)
+            elif tipo == "Normales":
+                pass
+            elif tipo == "De Amigos":
+                pass
 
 
     def calcularPromedioReseñas(self, tipo):
         for vino in self._vinos:
-            if vino.tieneReseña():
-                if tipo == "De Sommelier":
-                    vino.calcularPromedioReseñasPremium(self.fechaDesde, self.fechaHasta)
-                elif tipo == "Normales":
-                    pass
-                elif tipo == "De Amigos":
-                    pass
+            if tipo == "De Sommelier":
+                if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
+                    vino.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
+            elif tipo == "Normales":
+                pass
+            elif tipo == "De Amigos":
+                pass
             
 
     def generarReporte(self, vinosOrdenados:list):
@@ -195,7 +124,7 @@ class GestorGenReporteRankingVinos(object):
             vinosParseados = 0
 
             datosReporte = [
-                self.tipoReseñaSel, self.fechaDesde, self.fechaHasta,
+                self._tipoReseñaSel, self._fechaDesde, self._fechaHasta,
                 nombresVinos, calificacionesVinos, preciosVinos,
                 varietalesVinos, nombresBodegas, regionesBodegas, paisesBodegas
             ]
@@ -208,9 +137,9 @@ class GestorGenReporteRankingVinos(object):
                 self.resetearAtributos()
                 return
 
-            if self.impresoraReporte is not None:
+            if self._impresoraReporte is not None:
                 # [0]: bool; [1]: mensaje de error, si es que lo hay
-                fueExitosaYMensajeError = self.impresoraReporte.crearReporteVinos(datosReporte)
+                fueExitosaYMensajeError = self._impresoraReporte.crearReporteVinos(datosReporte)
                 self._pantalla.informarEstadoGeneraciónReporte(fueExitosaYMensajeError[0], fueExitosaYMensajeError[1])
                 self.resetearAtributos()
             else:
@@ -239,13 +168,16 @@ class GestorGenReporteRankingVinos(object):
         """
 
         try:
-            self.buscarVinosConReseñas(self.tipoReseñaSel)
+            self.buscarVinosConReseñas(self._tipoReseñaSel)
         except LookupError:
-            self._pantalla.informarNoHayReseñasPremium()
+            self._pantalla.informarNoSePudoGenerarReporte("No hay reseñas suficientes para generar un reporte")
             return
 
-        self.calcularPromedioReseñas(self.tipoReseñaSel)
-        self.generarReporte(self.ordenarPorCalificaciónPremium()) # pasar vinosOrdenados como argumento
+        self.calcularPromedioReseñas(self._tipoReseñaSel)
+        try:
+            self.generarReporte(self.ordenarPorCalificaciónPremium())
+        except:
+            self._pantalla.informarNoSePudoGenerarReporte("Caso alternativo no implementado")
 
 
     def ordenarPorCalificaciónPremium(self):
@@ -254,8 +186,7 @@ class GestorGenReporteRankingVinos(object):
 
         vinosOrdenados = []
         for vino in self._vinos:
-            try:
-                # Slow
+            if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
                 if len(vinosOrdenados) > 0:
                     for index, vinoOrd in enumerate(vinosOrdenados):
                         if vino.promedioPremium >= vinoOrd.promedioPremium:
@@ -266,9 +197,6 @@ class GestorGenReporteRankingVinos(object):
                                 vinosOrdenados.append(vino)
                 else:
                     vinosOrdenados.append(vino)
-            except:
-                # Ese vino no tiene promedio premium
-                pass
         return vinosOrdenados
 
 

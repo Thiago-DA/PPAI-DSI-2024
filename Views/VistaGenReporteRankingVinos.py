@@ -59,8 +59,15 @@ class WindowGenReporte(QMainWindow):
     def solicitarConfirmaciónGenReporte(self, toggleAceptar: bool):
         self._frameBotones.toggleAceptar(toggleAceptar, self._gestor)
 
-    def informarNoHayReseñasPremium(self):
-        pass
+    def informarNoSePudoGenerarReporte(self, msgPersonalizado):
+        dlg = QMessageBox(self)
+        dlg.setWindowTitle("Generación de Reporte")
+        dlg.setText(msgPersonalizado)
+        dlg.setIcon(QMessageBox.Icon.Warning)
+        dlg.setStandardButtons(QMessageBox.StandardButton.Ok)
+        button = dlg.exec()
+        if button == QMessageBox.StandardButton.Ok:
+            dlg.close()
 
     def informarEstadoGeneraciónReporte(self, fueExitosa, msgPersonalizado=""):
         dlg = QMessageBox(self)
