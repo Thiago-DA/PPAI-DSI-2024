@@ -1,29 +1,29 @@
-import abc
+from abc import ABC, abstractmethod
 
-class Iiterador(metaclass=abc.ABCMeta):
+class Iiterador(ABC):
     @classmethod
     def __subclasshook__(cls, subclass):
         return (
             hasattr(subclass, 'Primero') and
-            callable(subclass.load_data_source) and
+            callable(subclass.primero) and
             hasattr(subclass, 'Siguiente') and
-            callable(subclass.load_data_source) and
+            callable(subclass.siguiente) and
             hasattr(subclass, 'HaTerminado') and
-            callable(subclass.load_data_source) and
+            callable(subclass.haterminado) and
             hasattr(subclass, 'Actual') and
-            callable(subclass.load_data_source)
+            callable(subclass.actual)
         )
 
-    @abc.abstractmethod
+    @abstractmethod
     def Primero(self):
         pass
-    @abc.abstractmethod
+    @abstractmethod
     def Siguiente(self):
         pass
-    @abc.abstractmethod    
+    @abstractmethod    
     def HaTerminado(self) -> bool:
         pass
-    @abc.abstractmethod
+    @abstractmethod
     def Actual(self) -> object:
         pass
     

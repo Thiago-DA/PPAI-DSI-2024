@@ -1,13 +1,13 @@
-import abc
+from abc import ABC, ABCMeta, abstractmethod
 from Interfaces.Iiterador import Iiterador
 
-class Iiterable(metaclass=abc.ABCMeta):
+class Iiterable(ABC, metaclass=ABCMeta):
     @classmethod
     def __subclasshook__(cls, subclass):
         return (hasattr(subclass, 'creariterador') and 
-            callable(subclass.load_data_source))
+            callable(subclass.creariterador))
     
-    @abc.abstractmethod
+    @abstractmethod
     def creariterador(elementos) -> Iiterador:
         pass
 

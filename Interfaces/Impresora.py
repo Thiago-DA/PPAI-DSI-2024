@@ -1,13 +1,12 @@
-import abc
-from datetime import date
+from abc import ABC, ABCMeta, abstractmethod
 
-class ImpresoraReportes(metaclass=abc.ABCMeta):
+class ImpresoraReportes(ABC, metaclass=ABCMeta):
     """Interfaz para generar reportes"""
     @classmethod
     def __subclasshook__(cls, subclass):
         return (hasattr(subclass, 'crearReporteVinos') and 
-            callable(subclass.load_data_source))
+            callable(subclass.crearReporteVinos))
 
-    @abc.abstractmethod
+    @abstractmethod
     def crearReporteVinos(self, datosReporte) -> list:
         pass
