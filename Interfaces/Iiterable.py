@@ -1,3 +1,4 @@
+from typing import Type
 from abc import ABC, ABCMeta, abstractmethod
 from Interfaces.Iiterador import Iiterador
 
@@ -8,6 +9,6 @@ class Iiterable(ABC, metaclass=ABCMeta):
             callable(subclass.creariterador))
     
     @abstractmethod
-    def creariterador(elementos) -> Iiterador:
+    def creariterador(self, elementos) -> Iiterador|None:
         pass
 
