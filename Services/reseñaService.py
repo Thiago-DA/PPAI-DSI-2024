@@ -24,13 +24,13 @@ class ReseñaService(object):
                 date(2022, 7, 2), date(2023, 2, 8),
                 date(2021, 10, 12), date(2024, 2, 8),
         ]
-        # [1:] Excluye "De Sommelier" para que no se cree alguna reseña noPremium de sommelier
-        tiposReseña = self.getTiposReseña()[1:] 
+        tiposReseña = self.getTiposReseña() 
         comentarios = [ "comentario1", "comentario2", "", "comentario4", "" ]
 
         reseñas = []
         for _ in range(randrange(5, 30)):
-            tipoReseña = tiposReseña[randrange(0, len(tiposReseña)-1)]
+            # Nos aseguramos de que solo las premium sean de sommelier
+            tipoReseña = tiposReseña[randint(1, 2)]
             esPremium = premium[randint(0, 1)]
             if esPremium:
                 tipoReseña = "De Sommelier"

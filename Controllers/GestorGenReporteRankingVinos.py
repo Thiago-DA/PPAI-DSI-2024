@@ -40,10 +40,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
         if self._conexionDB is None:
             self._conexionDB = ConexionDB()
-        try:
-            self._conexionDB.crearDB()
-        except:
-            pass
         self._pantalla = pantalla
         self._pantalla.solicitarFechaDesdeYHasta()
 
