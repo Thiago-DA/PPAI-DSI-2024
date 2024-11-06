@@ -4,7 +4,7 @@ from Interfaces.Iiterable import Iiterable
 from Interfaces.Iiterador import Iiterador
 from Models.Vino import Vino
 from Models.VinoIterator import VinoIterator
-from Data.ConexionDB import ConexionDB
+from Data.MatDesmat import MatDesmat
 
 
 class GestorGenReporteRankingVinos(Iiterable):
@@ -13,7 +13,6 @@ class GestorGenReporteRankingVinos(Iiterable):
     la lógica del negocio para generar un Excel
     con el ranking de los vinos"""
 
-    # Faltan atributos para el gestor, van a ir apareciendo conforme se programe...
     def __init__(self):
         self._fechaDesde = date(1970, 1, 1)
         self._fechaHasta  = date(1970, 1, 1)
@@ -21,9 +20,8 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._paises = []
         self._vinos = []
         self._tipoReseñaSel = ""
-        self._conexionDB = None
+        self._DB = MatDesmat()
         self._impresoraReporte = None
-        #self._iteradorVino = None
         
     @property
     def promediosSommelier(self) -> list:
@@ -34,12 +32,28 @@ class GestorGenReporteRankingVinos(Iiterable):
     def promediosSommelier(self, value: list):
         self._promediosSommelier = value
 
+    def getTiposReseña(self):
+        self._tiposReseña = self._DB.materializarTiposReseña()
+        print(self._tiposReseña)
+    #
+    # def getPaises(self):
+    #     self._paises = self._DB
+
+    def getVinos(self):
+        if self._DB is not None:
+            pass
+
+
+    def cargarDatosEnMemoria(self):
+        self._DB = MatDesmat()
+        # self.getVinos()
+        # self._paises = self._DB
+        self.getTiposReseña()
+
 
     def generarRankingVinos(self, pantalla):
         """Método que inicia la lógica de negocio"""
-
-        if self._conexionDB is None:
-            self._conexionDB = ConexionDB()
+        self.cargarDatosEnMemoria()
         self._pantalla = pantalla
         self._pantalla.solicitarFechaDesdeYHasta()
 
@@ -77,19 +91,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
 
-    # def buscarVinosConReseñas(self, tipo):
-    #     for vino in self._vinos:
-    #         if tipo == "De Sommelier":
-    #             if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
-    #                 return True
-    #             else:
-    #                 raise(LookupError)
-    #         elif tipo == "Normales":
-    #             pass
-    #         elif tipo == "De Amigos":
-    #             pass
-
-    def buscarVinosConReseñas(self, tipo): #como creo el iterador desde aca?
+    def buscarVinosConReseñas(self, tipo):
         iterador = self.creariterador(self._vinos)
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
@@ -108,15 +110,7 @@ class GestorGenReporteRankingVinos(Iiterable):
                 pass
         raise(LookupError)
 
-    # def calcularPromedioReseñas(self, tipo):
-    #     for vino in self._vinos:
-    #         if tipo == "De Sommelier":
-    #             if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
-    #                 vino.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
-    #         elif tipo == "Normales":
-    #             pass
-    #         elif tipo == "De Amigos":
-    #             pass
+
     def calcularPromedioReseñas(self, tipo): #creo otro o asigno a una variable y reuso el mismo iterador?
         iterador = self.creariterador(self._vinos)
         # Fail early if needed

@@ -5,7 +5,7 @@ class Reseña(object):
 
     """Devolución realizada por cada usuario para un vino"""
 
-    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, tipoReseña:str, comentario:str):
+    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, comentario:str, tipoReseña:str):
         self._puntaje = puntaje
         self._esPremium = esPremium
         self._fechaReseña = fechaReseña

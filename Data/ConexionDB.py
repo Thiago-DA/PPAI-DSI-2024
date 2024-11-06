@@ -211,5 +211,90 @@ class ConexionDB:
                                             self.insertarReseña(reseña, idVino, idTipo)
         self.conexion.commit()
 
+    def getTiposReseña(self):
+        tipos = []
+        try:
+            with self.conexion:
+                self.cursor.execute(
+                    '''SELECT
+                    TiposReseña.nombre
+                    FROM TiposReseña'''
+                )
+                while row := self.cursor.fetchone():
+                        tipos.append(row)
+        except sqlite3.Error as e:
+            print("Error consultando los Tipos en la BD: ", e)
+        return tipos
 
+
+    def getBodegas(self):
+        bodegas = []
+        try:
+            with self.conexion:
+                self.cursor.execute(
+                    '''SELECT
+                    Bodegas.nombre as nombreBodega,
+                    Bodegas.latUbicacion as latUbicacionBodega,
+                    Bodegas.longUbicacion as longUbicacionBodega,
+                    Bodegas.descripcion as descripcionBodega,
+                    Bodegas.historia as historiaBodega,
+                    Bodegas.periodoActu as periodoActualizacionBodega
+                    from Bodegas
+                    '''
+                )
+        except sqlite3.Error as e:
+            print("Error consultando las Bodegas en la BD: ", e)
+        return bodegas
+
+    def getReseñas(self):
+        reseñas = []
+        try:
+            with self.conexion:
+                self.cursor.execute(
+                '''SELECT
+                Reseñas.puntaje,
+                Reseñas.esPremium,
+                Reseñas.fecha,
+                Reseñas.comentario
+                FROM Reseñas'''
+            )
+        except sqlite3.Error as e:
+            print("Error consultando las Reseñas en la BD: ", e)
+        return reseñas
+
+
+    def getVinos(self):
+        vinos = []
+        try:
+            with self.conexion:
+                self.cursor.execute(
+                    '''SELECT
+                    Vinos.nombre as nombreVino,
+                    Vinos.varietal as varietalVino,
+                    Vinos.precio as precioVino,
+                    Vinos.añada as añadaVino,
+                    Vinos.fechaActu as fechaActualizacionVino,
+                    Vinos.imgEtiqueta as imgEtiquetaVino,
+                    Vinos.notaCata as notaCataVino,
+                    Bodegas.nombre as nombreBodega,
+                    Bodegas.latUbicacion as latUbicacionBodega,
+                    Bodegas.longUbicacion as longUbicacionBodega,
+                    Bodegas.descripcion as descripcionBodega,
+                    Bodegas.historia as historiaBodega,
+                    Bodegas.periodoActu as periodoActualizacionBodega,
+                    Regiones.nombre as nombreRegion,
+                    Regiones.descripcion as descripcionRegion,
+                    Provincias.nombre as nombreProvincia,
+                    Paises.nombre as nombrePais
+                    FROM Vinos
+                    LEFT JOIN Bodegas ON Vinos.idBod = Bodegas.idBod
+                    LEFT JOIN Regiones ON Bodegas.idReg = Regiones.idReg
+                    LEFT JOIN Provincias ON Regiones.idProv = Provincias.idProv
+                    LEFT JOIN Paises ON Provincias.idPais = Paises.idPais;'''
+                )
+                while row := self.cursor.fetchone():
+                        vinos.append(row)
+        except sqlite3.Error as e:
+            print("Error consultando los Vinos en la BD: ", e)
+        return vinos
 
