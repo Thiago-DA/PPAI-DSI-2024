@@ -48,7 +48,7 @@ class VinoIterator(Iiterador): #como obligo a imple
             self._position += 1
         
     def HaTerminado(self) -> bool:
-        return self.position < len(self.collection)
+        return self.position > len(self.collection)
     
     def Actual(self) -> object:
         self.collection[self.position]

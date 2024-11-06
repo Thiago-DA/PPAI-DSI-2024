@@ -1,6 +1,11 @@
-from abc import ABC, abstractmethod
+import abc
 
-class Iiterator(ABC):
+class Iiterador(metaclass=abc.ABCMeta):
+    @classmethod
+    def __subclasshook__(cls, subclass):
+        return (hasattr(subclass, 'Primero', 'Siguiente',
+                'HaTerminado','Actual') and 
+            callable(subclass.load_data_source))   
     @abstractmethod
     def Primero(self):
         pass
@@ -13,3 +18,4 @@ class Iiterator(ABC):
     @abstractmethod
     def Actual(self) -> object:
         pass
+    
