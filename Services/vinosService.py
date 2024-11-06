@@ -30,10 +30,10 @@ class VinoService(object):
         notasCata = [ "nota1", "nota2", "nota3", "nota4", "nota5" ]
         
         vinos = []
-        for _ in range(randrange(10, 500)):
+        for i in range(randrange(10, 500)):
             vinos.append(
                 Vino(
-                    nombresVinos[randrange(0, len(nombresVinos)-1)],
+                    nombresVinos[randrange(0, len(nombresVinos)-1)]+str(i),
                     varietalesVinos[randrange(0, len(varietalesVinos))],
                     preciosVinos[randrange(0, len(preciosVinos)-1)],
                     añadasVinos[randrange(0, len(añadasVinos)-1)],

@@ -1,6 +1,6 @@
 from Models.Reseña import Reseña
 from datetime import date
-from random import randrange
+from random import randrange, randint
 
 class ReseñaService(object):
 
@@ -31,7 +31,7 @@ class ReseñaService(object):
         reseñas = []
         for _ in range(randrange(5, 30)):
             tipoReseña = tiposReseña[randrange(0, len(tiposReseña)-1)]
-            esPremium = premium[randrange(0, 1)]
+            esPremium = premium[randint(0, 1)]
             if esPremium:
                 tipoReseña = "De Sommelier"
 

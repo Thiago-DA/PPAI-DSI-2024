@@ -1,5 +1,6 @@
 from Models.Bodega import Bodega
 from Services.regionService import RegionService
+from Services.paisService import PaisService
 
 
 class BodegaService(object):
@@ -20,7 +21,8 @@ class BodegaService(object):
                      "gracias a la gran calidad de sus vinos y al "
                      "misterioso desaparecimiento de sus competidores en la zona ",
             periodoActualización = "Semanal",
-            región = RegionService().crearRegiones("Mendoza")[0]
+            # región = RegionService().crearRegiones("Mendoza")[0]
+            región = PaisService().crearPaises()[0].provincias[5].regiones[0]
         )
 
         bodega2 = Bodega(
@@ -32,7 +34,8 @@ class BodegaService(object):
             historia="Se dice que el viñedo esta en el mismo campo donde fue criada Juana de Arco, " + \
                      "aunque no hay pruebas de ello. ",
             periodoActualización="Bimestral",
-            región = RegionService().crearRegiones("París")[3]
+            # región = RegionService().crearRegiones("París")[3]
+            región = PaisService().crearPaises()[1].provincias[0].regiones[3]
         )
 
         bodega3 = Bodega(
@@ -43,7 +46,8 @@ class BodegaService(object):
                         "Su vino es perfecto para acompañar pastas frescas",
             historia="La fundó Roberto Baggio tras retirarse del futbol. ",
             periodoActualización="Bimestral",
-            región = RegionService().crearRegiones("Piamonte")[1]
+            # región = RegionService().crearRegiones("Piamonte")[1]
+            región = PaisService().crearPaises()[2].provincias[1].regiones[1]
 
         )
 
@@ -55,7 +59,8 @@ class BodegaService(object):
                         "El favorito de Dioniso",
             historia="La receta de su vino mas popular fue creada por un descendiente del rey Minos ",
             periodoActualización="Anual",
-            región = RegionService().crearRegiones("Creta")[4]
+            # región = RegionService().crearRegiones("Creta")[4]
+            región = PaisService().crearPaises()[3].provincias[3].regiones[4]
         )
 
         bodega5 = Bodega(
@@ -67,7 +72,8 @@ class BodegaService(object):
             historia="Su vino fue creado accidentalmente mientras " + \
                      "intentaba crear un veneno para arañas (no funcionó, de hecho, atrajo aun mas) ",
             periodoActualización="Trimestral",
-            región = RegionService().crearRegiones("Sidney")[2]
+            # región = RegionService().crearRegiones("Sidney")[2]
+            región = PaisService().crearPaises()[4].provincias[0].regiones[2]
         )
 
         bodegas = [bodega1, bodega2, bodega3, bodega4, bodega5]

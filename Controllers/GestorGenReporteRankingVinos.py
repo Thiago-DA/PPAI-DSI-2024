@@ -3,10 +3,8 @@ from Interfaces.Impresora import ImpresoraReportes
 from Interfaces.Iiterable import Iiterable
 from Interfaces.Iiterador import Iiterador
 from Models.Vino import Vino
-from Services.reseñaService import ReseñaService
-from Services.vinosService import VinoService
-from Services.paisService import PaisService
 from Models.VinoIterator import VinoIterator
+from Data.ConexionDB import ConexionDB
 
 
 class GestorGenReporteRankingVinos(Iiterable):
@@ -23,6 +21,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._paises = []
         self._vinos = []
         self._tipoReseñaSel = ""
+        self._conexionDB = None
         self._impresoraReporte = None
         #self._iteradorVino = None
         
@@ -38,9 +37,13 @@ class GestorGenReporteRankingVinos(Iiterable):
 
     def generarRankingVinos(self, pantalla):
         """Método que inicia la lógica de negocio"""
-        self._paises = PaisService().crearPaises()
-        self._vinos = VinoService().crearVinos()
-        self._tiposReseña = ReseñaService().getTiposReseña()
+
+        if self._conexionDB is None:
+            self._conexionDB = ConexionDB()
+        try:
+            self._conexionDB.crearDB()
+        except:
+            pass
         self._pantalla = pantalla
         self._pantalla.solicitarFechaDesdeYHasta()
 
