@@ -8,6 +8,6 @@ class Iiterable(metaclass=abc.ABCMeta):
             callable(subclass.load_data_source))
     
     @abc.abstractmethod
-    def creariterador(elementos:[]) -> Iiterador:
+    def creariterador(elementos) -> Iiterador:
         pass
 

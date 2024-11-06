@@ -5,7 +5,7 @@ from Interfaces.Iiterador import Iiterador
 from Services.reseñaService import ReseñaService
 from Services.vinosService import VinoService
 from Services.paisService import PaisService
-from Models import VinoIterator
+from Models.VinoIterator import VinoIterator
 
 
 class GestorGenReporteRankingVinos(object,):
@@ -103,7 +103,7 @@ class GestorGenReporteRankingVinos(object,):
                 pass
             elif tipo == "De Amigos":
                 pass
-            raise(LookupError)
+        raise(LookupError)
 
     # def calcularPromedioReseñas(self, tipo):
     #     for vino in self._vinos:
@@ -116,7 +116,7 @@ class GestorGenReporteRankingVinos(object,):
     #             pass
     def calcularPromedioReseñas(self, tipo): #creo otro o asigno a una variable y reuso el mismo iterador?
         iterador = VinoIterator(self._vinos)
-        self.iterador.Primero()
+        iterador.Primero()
         while not iterador.HaTerminado():
             vino = iterador.Actual()
             if tipo == "De Sommelier":
@@ -233,7 +233,7 @@ class GestorGenReporteRankingVinos(object,):
         """Ordena los vinos según su promedio de reseñas premium"""
         # TODO)) Tomo _promediosSommelier de dentro de cada vino 
         iterador = VinoIterator(self._vinos)
-        self.iterador.Primero()
+        iterador.Primero()
         vinosOrdenados = []
         while not iterador.HaTerminado():
             vino = iterador.Actual()
