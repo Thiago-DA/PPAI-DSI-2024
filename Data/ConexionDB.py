@@ -247,13 +247,51 @@ class ConexionDB:
             print("Error consultando las Reseñas en la BD: ", e)
         return reseñas
 
-    def getPaisesFull(self):
+    def getProvinciasDePais(self, idPais):
+        provincias = []
+        try:
+            with self.conexion:
+                self.cursor.execute('''
+                SELECT
+                Provincias.idProv as idProv,
+                Provincias.nombre as nombreProv
+                FROM Provincias
+                WHERE Provincias.idPais = ?''', (idPais,))
+                while row := self.cursor.fetchone():
+                        provincias.append(row)
+        except sqlite3.Error as e:
+            print("Error consultando las Provincias en la BD: ", e)
+        return provincias
+
+    def getRegionesDeProvincia(self, idProv):
+        regiones = []
+        try:
+            with self.conexion:
+                self.cursor.execute('''
+                SELECT
+                Regiones.nombre as nombreReg,
+                Regiones.descripcion as descReg
+                FROM Regiones
+                WHERE Regiones.idProv = ?''', (idProv,))
+                while row := self.cursor.fetchone():
+                        regiones.append(row)
+        except sqlite3.Error as e:
+            print("Error consultando las Regiones en la BD: ", e)
+        return regiones
+
+    def getPaises(self):
         paises = []
         try:
             with self.conexion:
-                self.cursor.execute()
+                self.cursor.execute('''
+                SELECT
+                Paises.idPais as idPais,
+                Paises.nombre as nombrePais
+                FROM Paises''')
+                while row := self.cursor.fetchone():
+                        paises.append(row)
         except sqlite3.Error as e:
-            print("Error consultando las Reseñas en la BD: ", e)
+            print("Error consultando los Paises en la BD: ", e)
         return paises 
 
     def getRegionesFull(self):
@@ -296,7 +334,7 @@ class ConexionDB:
                     Bodegas.historia as historiaBodega,
                     Bodegas.periodoActu as periodoActualizacionBodega,
                     Regiones.nombre as nombreRegion,
-                    Regiones.descripcion as descripcionRegion,
+                    Regiones.descripcion as descripcionRegion
                     FROM Vinos
                     LEFT JOIN Bodegas ON Vinos.idBod = Bodegas.idBod
                     LEFT JOIN Regiones ON Bodegas.idReg = Regiones.idReg;''')

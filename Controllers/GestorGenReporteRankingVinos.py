@@ -46,7 +46,7 @@ class GestorGenReporteRankingVinos(Iiterable):
     def cargarDatosEnMemoria(self):
         self._DB = MatDesmat()
         self.getVinos()
-        # self._paises = self._DB
+        self.getPaises()
         self.getTiposReseña()
 
 

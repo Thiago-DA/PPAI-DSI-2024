@@ -60,14 +60,50 @@ class MatDesmat:
         return Bodega(d[0], [d[1], d[2]], d[3],
                       d[4],d[5],region)
 
+    # def materializarDatosProvincia(self, datosPr):
+    #     d = datosPr
+    #     regionesDesmat = 
+
     def materializarDatosRegion(self, datosR):
         r = datosR
         return RegiónVitivinícola(r[0], r[1])
 
-    def materializarPaises(self):
-        regionesDesmat = self._DB.getRegionesFull()
+    def materializarRegionesDeProvincia(self, idProv):
+        regionesDesmat = self._DB.getRegionesDeProvincia(idProv)
+        regionesObj = []
         for r in regionesDesmat:
-            nombreReg = r[0],
-            descReg = r[1],
-            provReg = r[2],
-            Pais(r[3], )
+            regionesObj.append(
+                RegiónVitivinícola(r[0], r[1])
+            )
+        return regionesObj
+
+    def materializarProvinciasDePais(self, idPais):
+        provinciasDesmat = self._DB.getProvinciasDePais(idPais)
+        provinciasObj = []
+        for pr in provinciasDesmat:
+            regiones = self.materializarRegionesDeProvincia(pr[0])
+            provinciasObj.append(
+                Provincia(pr[1], regiones)
+            )
+        return provinciasObj
+
+
+    def materializarPaises(self):
+        paisesDesmat = self._DB.getPaises()
+        paisesObj = []
+        for pa in paisesDesmat:
+            provincias = self.materializarProvinciasDePais(pa[0])
+            paisesObj.append(
+                Pais(pa[1], provincias)
+            )
+        print(paisesObj)
+        return paisesObj
+
+
+        # Pais(nombre, provinciasPais)
+
+        # for r in regionesDesmat:
+        #     nombreReg = r[0],
+        #     descReg = r[1],
+        #     provReg = r[2],
+        #     Pais(r[3], )
