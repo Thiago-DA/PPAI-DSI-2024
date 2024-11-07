@@ -15,15 +15,15 @@ class Iiterador(ABC):
         )
 
     @abstractmethod
-    def Primero(self):
+    def primero(self):
         pass
     @abstractmethod
-    def Siguiente(self):
+    def siguiente(self):
         pass
     @abstractmethod    
-    def HaTerminado(self) -> bool:
+    def haTerminado(self) -> bool:
         pass
     @abstractmethod
-    def Actual(self) -> object:
+    def actual(self) -> object:
         pass
     

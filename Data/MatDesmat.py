@@ -18,11 +18,9 @@ class MatDesmat:
         vinosObj=[]
         for v in vinosDesmat:
             reseñas = self.materializarReseñasDeVino(v[0])
-            datosPais = [v[17]]
-            datosProv = [v[16]]
             datosRegion = [v[14], v[15]]
             datosBodega = [v[8], v[9], v[10], v[11], v[12], v[13]]
-            bodega = self.materializarDatosBodega(datosBodega, datosRegion, datosProv, datosPais)
+            bodega = self.materializarDatosBodega(datosBodega, datosRegion)
             vinosObj.append(
                 Vino(v[1], v[2], v[3], v[4], v[5],
                      v[6],v[7], reseñas, bodega)
@@ -56,16 +54,20 @@ class MatDesmat:
         return lista_valores
 
 
-    def materializarDatosBodega(self, datosB, datosR, datosPr, datosPa):
+    def materializarDatosBodega(self, datosB, datosR):
         d = datosB
-        # region = self.materializarRegion(datosR, datosPr, datosPa)
+        region = self.materializarDatosRegion(datosR)
         return Bodega(d[0], [d[1], d[2]], d[3],
-                      d[4],d[5],RegiónVitivinícola)
+                      d[4],d[5],region)
 
-    # def materializarDatosRegion(self, datosR, datosPr, datosPa):
-    #     r = datosR
-    #     return RegiónVitivinícola(r[0], r[1])
-    #
-    # def materializarDatosPais(self, datosPa):
-    #     p = datosPa
-    #     return Pais(d[0])
+    def materializarDatosRegion(self, datosR):
+        r = datosR
+        return RegiónVitivinícola(r[0], r[1])
+
+    def materializarPaises(self):
+        regionesDesmat = self._DB.getRegionesFull()
+        for r in regionesDesmat:
+            nombreReg = r[0],
+            descReg = r[1],
+            provReg = r[2],
+            Pais(r[3], )

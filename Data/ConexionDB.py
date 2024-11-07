@@ -247,6 +247,33 @@ class ConexionDB:
             print("Error consultando las Reseñas en la BD: ", e)
         return reseñas
 
+    def getPaisesFull(self):
+        paises = []
+        try:
+            with self.conexion:
+                self.cursor.execute()
+        except sqlite3.Error as e:
+            print("Error consultando las Reseñas en la BD: ", e)
+        return paises 
+
+    def getRegionesFull(self):
+        regiones = []
+        try:
+            with self.conexion:
+                self.cursor.execute(
+                '''SELECT
+                Regiones.nombre as nombreReg,
+                Regiones.descripcion as descReg,
+                Provincias.nombre as nombreProv,
+                Paises.nombre as nombrePais
+                FROM Regiones
+                LEFT JOIN Provincias ON Regiones.idProv = Provincias.idProv
+                LEFT JOIN Paises ON Provincias.idPais = Paises.idPais;'''
+            )
+                while row := self.cursor.fetchone():
+                        regiones.append(row)
+        except sqlite3.Error as e:
+            print("Error consultando los Paises en la BD: ", e)
 
     def getVinosFull(self):
         vinos = []
@@ -270,14 +297,9 @@ class ConexionDB:
                     Bodegas.periodoActu as periodoActualizacionBodega,
                     Regiones.nombre as nombreRegion,
                     Regiones.descripcion as descripcionRegion,
-                    Provincias.nombre as nombreProvincia,
-                    Paises.nombre as nombrePais
                     FROM Vinos
                     LEFT JOIN Bodegas ON Vinos.idBod = Bodegas.idBod
-                    LEFT JOIN Regiones ON Bodegas.idReg = Regiones.idReg
-                    LEFT JOIN Provincias ON Regiones.idProv = Provincias.idProv
-                    LEFT JOIN Paises ON Provincias.idPais = Paises.idPais;'''
-                )
+                    LEFT JOIN Regiones ON Bodegas.idReg = Regiones.idReg;''')
                 while row := self.cursor.fetchone():
                         vinos.append(row)
         except sqlite3.Error as e:

@@ -34,14 +34,13 @@ class GestorGenReporteRankingVinos(Iiterable):
 
     def getTiposReseña(self):
         self._tiposReseña = self._DB.materializarTiposReseña()
-    #
-    # def getPaises(self):
-    #     self._paises = self._DB
+
+    def getPaises(self):
+        self._paises = self._DB.materializarPaises()
+
 
     def getVinos(self):
         self._vinos = self._DB.materializarVinos()
-        # print(self._vinos[3].reseñas[2].puntaje)
-        print(self._vinos[0]._bodega.coordenadasUbicación)
 
 
     def cargarDatosEnMemoria(self):
@@ -91,19 +90,19 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
 
-    def buscarVinosConReseñas(self, tipo):
+    def buscarVinosParaReporte(self, tipo):
         iterador = self.creariterador(self._vinos)
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
-        iterador.Primero()
-        while not iterador.HaTerminado():
-            vino = iterador.Actual()
+        iterador.primero()
+        while not iterador.haTerminado():
+            vino = iterador.actual()
             if tipo == "De Sommelier":
                 if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
                     return True
                 else:
-                    iterador.Siguiente()
+                    iterador.siguiente()
             elif tipo == "Normales":
                 pass
             elif tipo == "De Amigos":
@@ -116,9 +115,10 @@ class GestorGenReporteRankingVinos(Iiterable):
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
-        iterador.Primero()
-        while not iterador.HaTerminado():
-            vino = iterador.Actual()
+        iterador.primero()
+        while not iterador.haTerminado():
+            vino = iterador.actual()
+            # podría ser otro strategy
             if tipo == "De Sommelier":
                 if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
                     vino.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
@@ -126,7 +126,7 @@ class GestorGenReporteRankingVinos(Iiterable):
                 pass
             elif tipo == "De Amigos":
                 pass
-            iterador.Siguiente()
+            iterador.siguiente()
 
 
     def generarReporte(self, vinosOrdenados:list):
@@ -199,7 +199,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         """
 
         try:
-            self.buscarVinosConReseñas(self._tipoReseñaSel)
+            self.buscarVinosParaReporte(self._tipoReseñaSel)
         except LookupError:
             self._pantalla.informarNoSePudoGenerarReporte("No hay reseñas suficientes para generar un reporte")
             return
@@ -227,10 +227,10 @@ class GestorGenReporteRankingVinos(Iiterable):
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
-        iterador.Primero()
+        iterador.primero()
         vinosOrdenados = []
-        while not iterador.HaTerminado():
-            vino = iterador.Actual()
+        while not iterador.haTerminado():
+            vino = iterador.actual()
             if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
                 if len(vinosOrdenados) > 0:
                     for index, vinoOrd in enumerate(vinosOrdenados):
@@ -242,7 +242,7 @@ class GestorGenReporteRankingVinos(Iiterable):
                                 vinosOrdenados.append(vino)
                 else:
                     vinosOrdenados.append(vino)
-            iterador.Siguiente()
+            iterador.siguiente()
         return vinosOrdenados
 
 
