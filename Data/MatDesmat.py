@@ -13,42 +13,25 @@ class MatDesmat:
         self._DB = ConexionDB()
 
 
-    # def genericCheck(self, col, callable):
-    #     if col is not None:
-    #         reseñasDesmat = col 
-    #     elif self._DB is not None:
-    #         reseñasDesmat = callable
-    #     else:
-    #         print("No se pudo establecer conexión a la BD.")
-    #         return
-
-    def materializarVinos(self, vinos=None):
-        if vinos is not None:
-            vinosDesmat = vinos
-        elif self._DB is not None:
-            vinosDesmat = self._DB.getVinos()
-        else:
-            print("No se pudo establecer conexión a la BD.")
-            return
-
+    def materializarVinos(self):
+        vinosDesmat = self._DB.getVinosFull()
         vinosObj=[]
         for v in vinosDesmat:
-            reseñas = self.materializarReseñas(v[7])
-            bodegasDesmat = v[8]
+            reseñas = self.materializarReseñasDeVino(v[0])
+            datosPais = [v[17]]
+            datosProv = [v[16]]
+            datosRegion = [v[14], v[15]]
+            datosBodega = [v[8], v[9], v[10], v[11], v[12], v[13]]
+            bodega = self.materializarDatosBodega(datosBodega, datosRegion, datosProv, datosPais)
             vinosObj.append(
-                Vino(v[0], v[1], v[2], v[3], v[4],
-                     v[5],v[6], reseñas, Bodega)
+                Vino(v[1], v[2], v[3], v[4], v[5],
+                     v[6],v[7], reseñas, bodega)
             )
         return vinosObj
 
-    def materializarReseñas(self, reseñas=None):
-        if reseñas is not None:
-            reseñasDesmat = reseñas
-        elif self._DB is not None:
-            reseñasDesmat = self._DB.getReseñas()
-        else:
-            print("No se pudo establecer conexión a la BD.")
-            return
+
+    def materializarReseñasDeVino(self, idVino):
+        reseñasDesmat = self._DB.getReseñasDeVino(idVino)
         reseñasObj = []
         for r in reseñasDesmat:
 
@@ -66,18 +49,23 @@ class MatDesmat:
             )
         return reseñasObj
 
+
     def materializarTiposReseña(self):
-        print("SI SE EJECUTO ESTO")
         tipos = self._DB.getTiposReseña()
         lista_valores = [tipo[0] for tipo in tipos]
         return lista_valores
 
-    def materializarBodegas(self, bodegas=None):
-        if bodegas is not None:
-            bodegasDesmat = bodegas
-        elif self._DB is not None:
-            bodegasDesmat = self._DB.getBodegas()
-        else:
-            print("No se pudo establecer conexión a la BD.")
-            return
-        reseñasObj = []
+
+    def materializarDatosBodega(self, datosB, datosR, datosPr, datosPa):
+        d = datosB
+        # region = self.materializarRegion(datosR, datosPr, datosPa)
+        return Bodega(d[0], [d[1], d[2]], d[3],
+                      d[4],d[5],RegiónVitivinícola)
+
+    # def materializarDatosRegion(self, datosR, datosPr, datosPa):
+    #     r = datosR
+    #     return RegiónVitivinícola(r[0], r[1])
+    #
+    # def materializarDatosPais(self, datosPa):
+    #     p = datosPa
+    #     return Pais(d[0])

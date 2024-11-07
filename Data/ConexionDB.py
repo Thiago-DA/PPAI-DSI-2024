@@ -227,26 +227,7 @@ class ConexionDB:
         return tipos
 
 
-    def getBodegas(self):
-        bodegas = []
-        try:
-            with self.conexion:
-                self.cursor.execute(
-                    '''SELECT
-                    Bodegas.nombre as nombreBodega,
-                    Bodegas.latUbicacion as latUbicacionBodega,
-                    Bodegas.longUbicacion as longUbicacionBodega,
-                    Bodegas.descripcion as descripcionBodega,
-                    Bodegas.historia as historiaBodega,
-                    Bodegas.periodoActu as periodoActualizacionBodega
-                    from Bodegas
-                    '''
-                )
-        except sqlite3.Error as e:
-            print("Error consultando las Bodegas en la BD: ", e)
-        return bodegas
-
-    def getReseñas(self):
+    def getReseñasDeVino(self, idVino:int):
         reseñas = []
         try:
             with self.conexion:
@@ -255,20 +236,25 @@ class ConexionDB:
                 Reseñas.puntaje,
                 Reseñas.esPremium,
                 Reseñas.fecha,
-                Reseñas.comentario
-                FROM Reseñas'''
+                Reseñas.comentario,
+                Reseñas.idTipo
+                FROM Reseñas
+                WHERE Reseñas.idVino = ?''', (idVino,)
             )
+                while row := self.cursor.fetchone():
+                        reseñas.append(row)
         except sqlite3.Error as e:
             print("Error consultando las Reseñas en la BD: ", e)
         return reseñas
 
 
-    def getVinos(self):
+    def getVinosFull(self):
         vinos = []
         try:
             with self.conexion:
                 self.cursor.execute(
                     '''SELECT
+                    Vinos.idVino as idVino,
                     Vinos.nombre as nombreVino,
                     Vinos.varietal as varietalVino,
                     Vinos.precio as precioVino,

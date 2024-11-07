@@ -34,19 +34,19 @@ class GestorGenReporteRankingVinos(Iiterable):
 
     def getTiposReseña(self):
         self._tiposReseña = self._DB.materializarTiposReseña()
-        print(self._tiposReseña)
     #
     # def getPaises(self):
     #     self._paises = self._DB
 
     def getVinos(self):
-        if self._DB is not None:
-            pass
+        self._vinos = self._DB.materializarVinos()
+        # print(self._vinos[3].reseñas[2].puntaje)
+        print(self._vinos[0]._bodega.coordenadasUbicación)
 
 
     def cargarDatosEnMemoria(self):
         self._DB = MatDesmat()
-        # self.getVinos()
+        self.getVinos()
         # self._paises = self._DB
         self.getTiposReseña()
 
