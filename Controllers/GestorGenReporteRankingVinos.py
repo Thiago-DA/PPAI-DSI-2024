@@ -101,12 +101,11 @@ class GestorGenReporteRankingVinos(Iiterable):
             if tipo == "De Sommelier":
                 if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
                     return True
-                else:
-                    iterador.siguiente()
             elif tipo == "Normales":
                 pass
             elif tipo == "De Amigos":
                 pass
+            iterador.siguiente()
         raise(LookupError)
 
 
@@ -178,8 +177,6 @@ class GestorGenReporteRankingVinos(Iiterable):
                 self._pantalla.informarEstadoGeneraciónReporte(
                     False, "Código del error: CHORIPÁN, contacte al administrador del sistema."
                 )
-
-
         except:
             self._pantalla.informarEstadoGeneraciónReporte(False)
             self.resetearAtributos()
@@ -201,7 +198,8 @@ class GestorGenReporteRankingVinos(Iiterable):
         try:
             self.buscarVinosParaReporte(self._tipoReseñaSel)
         except LookupError:
-            self._pantalla.informarNoSePudoGenerarReporte("No hay reseñas suficientes para generar un reporte")
+            self._pantalla.informarNoSePudoGenerarReporte("No fue posible generar un reporte.\n"\
+                "Puede que no hayan reseñas suficientes,\no que el tipo seleccionado no esté implementado.")
             return
 
         self.calcularPromedioReseñas(self._tipoReseñaSel)
