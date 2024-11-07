@@ -1,29 +1,32 @@
-from Data.ConexionDB import ConexionDB
 from Models.Vino import Vino
 from Models.Reseña import Reseña
 from Models.Bodega import Bodega
 from Models.Pais import Pais
 from Models.Provincia import Provincia
 from Models.RegiónVitivinícola import RegiónVitivinícola
+from Data.ConsultorDB import ConsultorDB
 from datetime import datetime, date
 
 
 class MatDesmat:
     def __init__(self):
-        self._DB = ConexionDB()
+        self._DB = ConsultorDB()
 
 
     def materializarVinos(self):
+        # Retorna una lista con tuplas
         vinosDesmat = self._DB.getVinosFull()
         vinosObj=[]
         for v in vinosDesmat:
-            reseñas = self.materializarReseñasDeVino(v[0])
+            # Cada índice de la tupla se corresponde con la posición
+            # en que se pidió el valor en la consulta a la BD (ver método getVinosFull)
+            reseñasVino = self.materializarReseñasDeVino(v[0])
             datosRegion = [v[14], v[15]]
             datosBodega = [v[8], v[9], v[10], v[11], v[12], v[13]]
-            bodega = self.materializarDatosBodega(datosBodega, datosRegion)
+            bodegaVino = self.materializarDatosBodega(datosBodega, datosRegion)
             vinosObj.append(
                 Vino(v[1], v[2], v[3], v[4], v[5],
-                     v[6],v[7], reseñas, bodega)
+                     v[6],v[7], reseñasVino, bodegaVino)
             )
         return vinosObj
 
@@ -60,13 +63,11 @@ class MatDesmat:
         return Bodega(d[0], [d[1], d[2]], d[3],
                       d[4],d[5],region)
 
-    # def materializarDatosProvincia(self, datosPr):
-    #     d = datosPr
-    #     regionesDesmat = 
 
     def materializarDatosRegion(self, datosR):
         r = datosR
         return RegiónVitivinícola(r[0], r[1])
+
 
     def materializarRegionesDeProvincia(self, idProv):
         regionesDesmat = self._DB.getRegionesDeProvincia(idProv)
@@ -76,6 +77,7 @@ class MatDesmat:
                 RegiónVitivinícola(r[0], r[1])
             )
         return regionesObj
+
 
     def materializarProvinciasDePais(self, idPais):
         provinciasDesmat = self._DB.getProvinciasDePais(idPais)
@@ -96,14 +98,5 @@ class MatDesmat:
             paisesObj.append(
                 Pais(pa[1], provincias)
             )
-        print(paisesObj)
         return paisesObj
 
-
-        # Pais(nombre, provinciasPais)
-
-        # for r in regionesDesmat:
-        #     nombreReg = r[0],
-        #     descReg = r[1],
-        #     provReg = r[2],
-        #     Pais(r[3], )

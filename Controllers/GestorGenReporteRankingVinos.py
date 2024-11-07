@@ -32,22 +32,24 @@ class GestorGenReporteRankingVinos(Iiterable):
     def promediosSommelier(self, value: list):
         self._promediosSommelier = value
 
-    def getTiposReseña(self):
+
+    def getTiposReseñaDB(self):
         self._tiposReseña = self._DB.materializarTiposReseña()
 
-    def getPaises(self):
+
+    def getPaisesDB(self):
         self._paises = self._DB.materializarPaises()
 
 
-    def getVinos(self):
+    def getVinosDB(self):
         self._vinos = self._DB.materializarVinos()
 
 
     def cargarDatosEnMemoria(self):
         self._DB = MatDesmat()
-        self.getVinos()
-        self.getPaises()
-        self.getTiposReseña()
+        self.getVinosDB()
+        self.getPaisesDB()
+        self.getTiposReseñaDB()
 
 
     def generarRankingVinos(self, pantalla):

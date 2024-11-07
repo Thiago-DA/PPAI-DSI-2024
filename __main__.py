@@ -2,13 +2,13 @@
 
 import sys
 from Views.VistaPrincipal import VentanaPrincipal
-from Data.ConexionDB import ConexionDB
+from Data.CreadorDB import CreadorDB
 from PyQt6.QtWidgets import QApplication
 
 if __name__ == "__main__":
-    conexionDB = ConexionDB()
+    creadorDB = CreadorDB()
     try:
-        conexionDB.crearDB()
+        creadorDB.crearDB()
     except:
         # Si ya está creada, no hacer nada
         pass
