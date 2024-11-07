@@ -1,4 +1,8 @@
 import xlsxwriter
+import os
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from datetime import datetime
 from Interfaces.Impresora import ImpresoraReportes
 
@@ -50,11 +54,49 @@ class ImpresoraExcel(ImpresoraReportes):
                 worksheet.write(f'G{i+2}', str(paisesBod[i]))
 
             workbook.close()
-            return [True, ""]
+            return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
         except:
             return [False, ""]
 
 
 class ImpresoraPDF(ImpresoraReportes):
     def crearReporteVinos(self, datosReporte):
-        return [False, "Formato de reporte aún no implementado"]
+        try:
+            tipoReseña = datosReporte[0]
+            fechaDesde = datosReporte[1]
+            fechaHasta = datosReporte[2]
+            vinos = datosReporte[3]
+            califs = datosReporte[4]
+            precios = datosReporte[5]
+            varietales = datosReporte[6]
+            nombresBod = datosReporte[7]
+            regionesBod = datosReporte[8]
+            paisesBod = datosReporte[9]
+
+            # Remove Windows incompatible characters
+            fechaHoraActual = datetime.now().strftime("%Y-%m-%d %H.%M.%S")
+            fechaHoraActual.replace(":", "-")
+            c = canvas.Canvas(
+                f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.pdf',
+            pagesize=(612, 1400))
+            t = c.beginText()
+            t.setTextOrigin(10, 1350)
+            pdfmetrics.registerFont(TTFont('GoogleSans', 'Resources/GoogleSans.ttf'))
+            t.setFont("GoogleSans", 12)
+            t.textLine(f"Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}")
+            t.textLine(" ")
+            t.textLine("----------------------------------")
+            for i in range(len(vinos)):
+                t.textLine(f"Nombre vino: {vinos[i]}")
+                t.textLine(f"Calificación: {califs[i]}")
+                t.textLine(f"Precio vino: {precios[i]}")
+                t.textLine(f"Varietal vino: {varietales[i]}")
+                t.textLine(f"Nombre bodega: {nombresBod[i]}")
+                t.textLine(f"Región bodega: {regionesBod[i]}")
+                t.textLine(f"País bodega: {paisesBod[i]}")
+                t.textLine("----------------------------------")
+            c.drawText(t)
+            c.save()
+            return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
+        except:
+            return [False, ""]
