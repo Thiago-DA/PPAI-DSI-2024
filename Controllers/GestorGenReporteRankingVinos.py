@@ -4,7 +4,7 @@ from Interfaces.Iiterable import Iiterable
 from Interfaces.Iiterador import Iiterador
 from Models.Vino import Vino
 from Models.VinoIterator import VinoIterator
-from Data.MatDesmat import MatDesmat
+from Data.Desmaterializador import Desmaterializador
 
 
 class GestorGenReporteRankingVinos(Iiterable):
@@ -20,7 +20,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._paises = []
         self._vinos = []
         self._tipoReseñaSel = ""
-        self._DB = MatDesmat()
+        self._DB = Desmaterializador()
         self._impresoraReporte = None
         
     @property
@@ -33,19 +33,18 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def getTiposReseñaDB(self):
-        self._tiposReseña = self._DB.materializarTiposReseña()
+        self._tiposReseña = self._DB.desMaterializarTiposReseña()
 
 
     def getPaisesDB(self):
-        self._paises = self._DB.materializarPaises()
+        self._paises = self._DB.desMaterializarPaises()
 
 
     def getVinosDB(self):
-        self._vinos = self._DB.materializarVinos()
+        self._vinos = self._DB.desMaterializarVinos()
 
 
     def cargarDatosEnMemoria(self):
-        self._DB = MatDesmat()
         self.getVinosDB()
         self.getPaisesDB()
         self.getTiposReseñaDB()
