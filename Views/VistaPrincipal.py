@@ -47,3 +47,4 @@ class VentanaPrincipal(QMainWindow):
     def closeEvent(self, a0):
         if a0 is not None:
             a0.accept()
+            exit(0)
