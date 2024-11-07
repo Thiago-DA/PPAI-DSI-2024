@@ -1,4 +1,5 @@
 import xlsxwriter
+import subprocess
 import os
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -22,10 +23,9 @@ class ImpresoraExcel(ImpresoraReportes):
             # Remove Windows incompatible characters
             fechaHoraActual = datetime.now().strftime("%Y-%m-%d %H.%M.%S")
             fechaHoraActual.replace(":", "-")
+            nombreArchivo = f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.xlsx'
             # Create an new Excel file and add a worksheet.
-            workbook = xlsxwriter.Workbook(
-                f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.xlsx'
-            )
+            workbook = xlsxwriter.Workbook(nombreArchivo)
             worksheet = workbook.add_worksheet()
 
             # Widen the columns to make the text clearer.
@@ -54,6 +54,7 @@ class ImpresoraExcel(ImpresoraReportes):
                 worksheet.write(f'G{i+2}', str(paisesBod[i]))
 
             workbook.close()
+            subprocess.run(["xdg-open", nombreArchivo])
             return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
         except:
             return [False, ""]
@@ -76,14 +77,13 @@ class ImpresoraPDF(ImpresoraReportes):
             # Remove Windows incompatible characters
             fechaHoraActual = datetime.now().strftime("%Y-%m-%d %H.%M.%S")
             fechaHoraActual.replace(":", "-")
-            c = canvas.Canvas(
-                f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.pdf',
-            pagesize=(612, 1400))
+            nombreArchivo = f'Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}.pdf'
+            c = canvas.Canvas(nombreArchivo, pagesize=(612, 1400))
             t = c.beginText()
             t.setTextOrigin(10, 1350)
             pdfmetrics.registerFont(TTFont('GoogleSans', 'Resources/GoogleSans.ttf'))
             t.setFont("GoogleSans", 12)
-            t.textLine(f"Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {datetime.now()}")
+            t.textLine(f"Reporte {tipoReseña} ({fechaDesde}-{fechaHasta}) generado en {fechaHoraActual}")
             t.textLine(" ")
             t.textLine("----------------------------------")
             for i in range(len(vinos)):
@@ -97,6 +97,7 @@ class ImpresoraPDF(ImpresoraReportes):
                 t.textLine("----------------------------------")
             c.drawText(t)
             c.save()
+            subprocess.run(["xdg-open", nombreArchivo])
             return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
         except:
             return [False, ""]
