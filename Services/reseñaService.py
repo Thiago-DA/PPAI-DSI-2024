@@ -4,7 +4,6 @@ from random import randrange, randint
 
 class ReseñaService(object):
 
-    """Devuelve algunas reseñas"""
 
     def __init__(self):
         pass

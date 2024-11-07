@@ -25,7 +25,6 @@ class GestorGenReporteRankingVinos(Iiterable):
         
     @property
     def promediosSommelier(self) -> list:
-        """Resultado del promedio de únicamente todas las reseñas realizadas por sommeliers"""
         return self._promediosSommelier
 
     @promediosSommelier.setter
@@ -60,14 +59,12 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
-        """Almacena las fechas desde y hasta para filtrar reseñas """
         self._fechaDesde = fechaDesde
         self._fechaHasta = fechaHasta
         return self.validarFechas()
 
 
     def validarFechas(self):
-        """Valida que la fecha desde no sea mayor a la fecha hasta"""
         # Si las fechas son iguales entonces se toman todas las de un solo día
         sonValidas = self._fechaDesde <= self._fechaHasta
         self._pantalla.solicitarTipoReseña(sonValidas, self._tiposReseña)
@@ -75,7 +72,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def tomarTipoReseña(self, tipo:str|None):
-        """Almacena el tipo de reseña seleccionado por el usuario """
         self._tipoReseñaSel = tipo
         habilitado = True
         if tipo is None:
@@ -84,7 +80,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def tomarTipoReporte(self, tipo:ImpresoraReportes|None):
-        """Almacena el tipo de reporte seleccionado por el usuario"""
         self._impresoraReporte = tipo
         habilitado = True
         if tipo is None:
@@ -192,11 +187,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def tomarConfirmaciónGenReporte(self):
-        """
-        Busca toda la información para generar el reporte
-        y llama al método que lo genera
-        """
-
         try:
             self.buscarVinosParaReporte(self._tipoReseñaSel)
         except LookupError:
@@ -222,7 +212,6 @@ class GestorGenReporteRankingVinos(Iiterable):
     
 
     def ordenarPorCalificaciónPremium(self):
-        """Ordena los vinos según su promedio de reseñas premium"""
         iterador = self.creariterador(self._vinos)
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
@@ -247,7 +236,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def getPaisBodega(self, región):
-        """TODO)) Devuelve el país en el que se encuentra una bodega"""
         for pais in self._paises:
             if pais.esTuRegión(región):
                 return pais.nombre

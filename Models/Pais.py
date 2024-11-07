@@ -1,6 +1,5 @@
 class Pais(object):
 
-    """País en el que se encuentra una bodega"""
 
     def __init__(self, nombre, provincias):
         self._nombre = nombre
@@ -9,7 +8,6 @@ class Pais(object):
 
     @property
     def nombre(self) -> str:
-        """Nombre del país"""
         return self._nombre
 
     @nombre.setter
@@ -27,7 +25,6 @@ class Pais(object):
 
 
     def esTuRegión(self, región):
-        """Busca la región a la que pertenece una bodega? """
         for provincia in self._provincias:
             if provincia.esTuRegión(región):
                 return True

@@ -1,6 +1,5 @@
 class Bodega(object):
 
-    """Bodega de la cual proviene un vino"""
 
     def __init__(self, nombre, coordenadasUbicación, descripción, historia, periodoActualización, región):
         self._nombre = nombre
@@ -13,7 +12,6 @@ class Bodega(object):
 
     @property
     def nombre(self) -> str:
-        """Nombre de la bodega"""
         return self._nombre
 
     @nombre.setter
@@ -23,7 +21,6 @@ class Bodega(object):
 
     @property
     def coordenadasUbicación(self) -> list:
-        """Lista que contiene latitud y longitud de la ubicación de la bodega"""
         return self._coordenadasUbicación
 
     @coordenadasUbicación.setter
@@ -33,7 +30,6 @@ class Bodega(object):
 
     @property
     def descripción(self) -> str:
-        """Información sobre la bodega, como ser por qué se destacan, etc"""
         return self._descripción
 
     @descripción.setter
@@ -43,7 +39,6 @@ class Bodega(object):
 
     @property
     def historia(self) -> str:
-        """Historia de los orígenes de la bodega"""
         return self._historia
 
     @historia.setter
@@ -53,7 +48,6 @@ class Bodega(object):
 
     @property
     def periodoActualización(self) -> str:
-        """Ni idea"""
         return self._periodoActualización
 
     @periodoActualización.setter
@@ -62,7 +56,6 @@ class Bodega(object):
 
 
     def getRegiónBodega(self):
-        """Obtiene la región en la que se encuentra ubicada la bodega"""
         # Debería devolver el nombre?
         return self._región.nombre
 

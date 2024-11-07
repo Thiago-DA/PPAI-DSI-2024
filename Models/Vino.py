@@ -4,7 +4,6 @@ from Models.Reseña import Reseña
 
 class Vino(object):
 
-    """Bebida alcohólica a evaluar por el usuario"""
 
     def __init__(self, nombre, varietal, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas, bodega):
         self._nombre = nombre
@@ -21,7 +20,6 @@ class Vino(object):
 
     @property
     def nombre(self) -> str:
-        """Nombre del vino"""
         return self._nombre
 
     @nombre.setter
@@ -31,7 +29,6 @@ class Vino(object):
 
     @property
     def varietal(self) -> str:
-        """Variedad del vino"""
         return self._varietal
 
     @varietal.setter
@@ -41,7 +38,6 @@ class Vino(object):
 
     @property
     def precioARS(self) -> float:
-        """Precio sugerido en pesos argentinos"""
         return self._precioARS
 
     @precioARS.setter
@@ -51,7 +47,6 @@ class Vino(object):
 
     @property
     def añada(self) -> int:
-        """Cuántos años tiene de añejamiento el vino"""
         return self._añada
 
     @añada.setter
@@ -61,7 +56,6 @@ class Vino(object):
 
     @property
     def fechaActualización(self) -> datetime:
-        """¿Última vez que se actualizaron los datos del vino?"""
         return self._fechaActualización
 
     @fechaActualización.setter
@@ -84,7 +78,6 @@ class Vino(object):
 
     @property
     def notaDeCataBodega(self) -> str:
-        """No sé si refiere a una nota numérica o a una nota escrita"""
         return self._notaDeCataBodega
 
     @notaDeCataBodega.setter
@@ -94,7 +87,6 @@ class Vino(object):
 
     @property
     def reseñas(self) -> list[Reseña]:
-        """Reseñas asociadas a un vino"""
         return self._reseñas
 
     @reseñas.setter
@@ -112,10 +104,6 @@ class Vino(object):
 
 
     def tieneReseñasPremiumEnPeriodo(self, fechaDesde, fechaHasta) -> bool:
-        """
-        Comprueba que las reseñas de un vino
-        hayan sido realizadas en el periodo ingresado por pantalla
-        """
         for reseña in self.reseñas:
             if reseña.esPremium:
                 if reseña.tieneFechaEnPeriodo(fechaDesde, fechaHasta):
@@ -124,15 +112,10 @@ class Vino(object):
 
     
     def promediar(self, sumatoria:float, cantidad:float):
-        """Divide la sumatoria entre la cantidad """
         return sumatoria / cantidad
 
 
     def calcularPromedioReseñasPremium(self, fechaDesde, fechaHasta):
-        """
-        Para un conjunto de reseñas, calcula el promedio
-        del puntaje de dichas reseñas
-        """
         puntaje_total = 0
         cantidad_reseñas = 0
         for reseña in self.reseñas:
@@ -145,18 +128,15 @@ class Vino(object):
 
 
     def getNombreBodega(self):
-        """Devuelve el nombre de la bodega que produce el vino """
         return self._bodega.nombre
 
 
     def getRegiónBodega(self):
-        """Devuelve la región a la que pertenece la bodega que produce el vino """
         return self._bodega.getRegiónBodega()
 
 
     def getPaísBodega(self):
-        """Devuelve el país al que pertenece la bodega que produce el vino """
-        # TODO))
+        """No lo utilizamos"""
         pass
 
 

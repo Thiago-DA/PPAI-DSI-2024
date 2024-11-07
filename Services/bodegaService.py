@@ -5,7 +5,6 @@ from Services.paisService import PaisService
 
 class BodegaService(object):
 
-    """Devuelve las bodegas que se supone están en la base de datos"""
 
     def __init__(self):
         pass

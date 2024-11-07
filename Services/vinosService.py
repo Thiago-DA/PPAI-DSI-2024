@@ -7,7 +7,6 @@ from random import randrange
 
 class VinoService(object):
 
-    """Devuelve algunos vinos"""
 
     def __init__(self):
         pass
