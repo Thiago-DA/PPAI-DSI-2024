@@ -1,3 +1,4 @@
+from PyQt6.QtGui import QTextCursor
 from PyQt6.QtWidgets import QDialog, QPushButton, QTextEdit, QVBoxLayout, QWidget
 from Interfaces.Impresora import ImpresoraReportes
 from datetime import date, datetime
@@ -48,6 +49,7 @@ class VentanaReporte(QWidget):
         txtReporte.setReadOnly(True)
         for linea in lineasReporte:
             txtReporte.append(linea)
+        txtReporte.moveCursor(txtReporte.textCursor().MoveOperation.Start)
 
         btnCerrar = QPushButton("Cerrar")
         btnCerrar.clicked.connect(dlg.close)

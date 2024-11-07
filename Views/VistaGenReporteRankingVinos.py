@@ -74,6 +74,8 @@ class WindowGenReporte(QMainWindow):
         dlg.setWindowTitle("Generación de Reporte")
         if fueExitosa:
             dlg.setText("El reporte fue generado con éxito")
+            if msgPersonalizado != "":
+                dlg.setText(msgPersonalizado)
             dlg.setIcon(QMessageBox.Icon.Information)
         else:
             dlg.setText("Ocurrió un error al generar el reporte")
