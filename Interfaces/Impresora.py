@@ -9,4 +9,4 @@ class ImpresoraReportes(ABC, metaclass=ABCMeta):
 
     @abstractmethod
     def crearReporteVinos(self, datosReporte) -> list:
-        pass
+        raise NotImplementedError

@@ -10,5 +10,5 @@ class Iiterable(ABC, metaclass=ABCMeta):
     
     @abstractmethod
     def creariterador(self, elementos) -> Iiterador|None:
-        pass
+        raise NotImplementedError
 

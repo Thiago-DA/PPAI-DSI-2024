@@ -16,14 +16,14 @@ class Iiterador(ABC):
 
     @abstractmethod
     def primero(self):
-        pass
+        raise NotImplementedError
     @abstractmethod
     def siguiente(self):
-        pass
+        raise NotImplementedError
     @abstractmethod    
     def haTerminado(self) -> bool:
-        pass
+        raise NotImplementedError
     @abstractmethod
     def actual(self) -> object:
-        pass
+        raise NotImplementedError
     
