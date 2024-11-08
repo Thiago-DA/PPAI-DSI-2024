@@ -42,6 +42,9 @@ class VinoIterator(Iiterador):
     #     return self.actual().tieneReseñasPremiumEnPeriodo((self.fechaDesde, self.fechaHasta))
     #op2
     def cumpleFiltro(self):
-        return self._collection[self._position].tieneReseñasPremiumEnPeriodo(
-            self._fechaDesde, self._fechaHasta)
+        vino = self._collection[self._position]
+        if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
+            vino.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
+            
+            
         
