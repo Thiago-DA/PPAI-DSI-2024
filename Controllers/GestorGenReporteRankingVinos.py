@@ -91,6 +91,30 @@ class GestorGenReporteRankingVinos(Iiterable):
             habilitado = False
         self._pantalla.solicitarConfirmaciónGenReporte(habilitado)
 
+    # def filtro(self, vino:Vino, tipo:str, fechaDesde:date, fechaHasta:date ):
+    #     return vino.tieneReseñasPremiumEnPeriodo(fechaDesde, fechaHasta)
+
+    def buscarVinosYPromediar(self, tipo):
+        vinosFiltrados = []
+        iterador = self.creariterador(self._vinos)
+        if iterador is None or not isinstance(iterador, VinoIterator):
+            return
+        iterador.primero()
+        while not iterador.haTerminado():
+            if tipo == "De Sommelier":
+                #if iterador.cumpleFiltro():
+                    #vinosFiltrados.__add__(iterador.actual())
+                vinoFiltrado = iterador.actual()
+                if vinoFiltrado is not None:
+                    vinosFiltrados.__add__(iterador.actual())
+            elif tipo == "Normales":
+                pass
+            elif tipo == "De Amigos":
+                pass
+            iterador.siguiente()
+        raise(LookupError)
+
+
 
     def buscarVinosParaReporte(self, tipo):
         iterador = self.creariterador(self._vinos)
