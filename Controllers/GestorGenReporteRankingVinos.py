@@ -22,6 +22,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._tipoReseñaSel = ""
         self._DB = MatDesmat()
         self._impresoraReporte = None
+        self._vinosFiltrados = []
         
     @property
     def promediosSommelier(self) -> list:
@@ -95,7 +96,6 @@ class GestorGenReporteRankingVinos(Iiterable):
     #     return vino.tieneReseñasPremiumEnPeriodo(fechaDesde, fechaHasta)
 
     def buscarVinosYPromediar(self, tipo):
-        vinosFiltrados = []
         iterador = self.creariterador(self._vinos)
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
@@ -104,9 +104,9 @@ class GestorGenReporteRankingVinos(Iiterable):
             if tipo == "De Sommelier":
                 #if iterador.cumpleFiltro():
                     #vinosFiltrados.__add__(iterador.actual())
-                vinoFiltrado = iterador.actual()
+                vinoFiltrado = iterador.actual(checkFiltrer=True)
                 if vinoFiltrado is not None:
-                    vinosFiltrados.__add__(iterador.actual())
+                    self._vinosFiltrados.__add__(iterador.actual())
             elif tipo == "Normales":
                 pass
             elif tipo == "De Amigos":
@@ -247,27 +247,27 @@ class GestorGenReporteRankingVinos(Iiterable):
 
     def ordenarPorCalificaciónPremium(self):
         """Ordena los vinos según su promedio de reseñas premium"""
-        iterador = self.creariterador(self._vinos)
+        iterador = self.creariterador(self._vinosFiltrados)
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
         iterador.primero()
-        vinosOrdenados = []
+        vinosPromediosOrdenados = []
         while not iterador.haTerminado():
             vino = iterador.actual()
             if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
-                if len(vinosOrdenados) > 0:
-                    for index, vinoOrd in enumerate(vinosOrdenados):
+                if len(vinosPromediosOrdenados) > 0:
+                    for index, vinoOrd in enumerate(vinosPromediosOrdenados):
                         if vino.promedioPremium >= vinoOrd.promedioPremium:
-                            vinosOrdenados.insert(index, vino)
+                            vinosPromediosOrdenados.insert(index, vino)
                             break
                         else:
-                            if index + 1 == len(vinosOrdenados):
-                                vinosOrdenados.append(vino)
+                            if index + 1 == len(vinosPromediosOrdenados):
+                                vinosPromediosOrdenados.append(vino)
                 else:
-                    vinosOrdenados.append(vino)
+                    vinosPromediosOrdenados.append(vino)
             iterador.siguiente()
-        return vinosOrdenados
+        return vinosPromediosOrdenados
 
 
     def getPaisBodega(self, región):

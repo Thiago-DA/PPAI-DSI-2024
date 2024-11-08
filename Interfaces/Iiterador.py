@@ -24,7 +24,7 @@ class Iiterador(ABC):
     def haTerminado(self) -> bool:
         raise NotImplementedError
     @abstractmethod
-    def actual(self) -> object:
+    def actual(self, checkFiltrer:bool) -> object:
         raise NotImplementedError
     @abstractmethod
     def cumpleFiltro(self) -> bool:

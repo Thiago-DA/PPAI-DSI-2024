@@ -27,8 +27,9 @@ class VinoIterator(Iiterador):
     #     return self._collection[self._position]
 
     #op2
-    def actual(self) -> Vino:
-        while not self.haTerminado():
+    def actual(self, checkFiltrer = False) -> Vino:
+        
+        while not self.haTerminado() and checkFiltrer:
             if self.cumpleFiltro():
                 return self._collection[self._position]
             else:
