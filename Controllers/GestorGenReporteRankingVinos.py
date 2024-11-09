@@ -58,6 +58,59 @@ class GestorGenReporteRankingVinos(Iiterable):
         self._pantalla.solicitarFechaDesdeYHasta()
 
 
+    def tomarConfirmaciónGenReporte(self):
+        try:
+            vinosConReseñaPremium = self.buscarVinosYPromediar(self._tipoReseñaSel)
+            if vinosConReseñaPremium is not None:
+                self.generarReporte(self.ordenarPorCalificaciónPremium(vinosConReseñaPremium))
+        except LookupError:
+            self._pantalla.informarNoSePudoGenerarReporte("No fue posible generar un reporte.\n"\
+                "Puede que no hayan reseñas suficientes,\no que el tipo seleccionado no esté implementado.")
+            return
+        except NotImplementedError:
+            print("Alguna macana se mandó el programador.")
+        except Exception as e:
+            print(e)
+
+
+    def buscarVinosYPromediar(self, tipo):
+        iterador = self.crearIterador(self._vinos)
+        if iterador is None or not isinstance(iterador, VinoIterator):
+            raise NotImplementedError
+        iterador.primero()
+        vinosFiltrados = []
+        while not iterador.haTerminado():
+            if tipo == "De Sommelier":
+                try:
+                    vinoFiltrado = iterador.actual([self._fechaDesde,  self._fechaHasta])
+                    if vinoFiltrado is not None:
+                        vinoFiltrado.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
+                        vinosFiltrados.append(vinoFiltrado)
+                except Exception as e:
+                    print("Error en buscarVinosYPromediar: ", e)
+                    raise LookupError
+            elif tipo == "Normales":
+                raise LookupError
+            elif tipo == "De Amigos":
+                raise LookupError
+            iterador.siguiente()
+        return vinosFiltrados
+
+
+    def ordenarPorCalificaciónPremium(self, vinosConReseñaPremium):
+        iterador = self.crearIterador(vinosConReseñaPremium)
+        # Fail early if needed
+        if iterador is None or not isinstance(iterador, VinoIterator):
+            return
+        iterador.primero()
+        vPromOrdenados = []
+        while not iterador.haTerminado():
+            vino = iterador.actual()
+            if vino is None:
+                break
+            vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
+            iterador.siguiente()
+        return vPromOrdenados
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
         self._fechaDesde = fechaDesde
         self._fechaHasta = fechaHasta
@@ -88,30 +141,6 @@ class GestorGenReporteRankingVinos(Iiterable):
 
     # def filtro(self, vino:Vino, tipo:str, fechaDesde:date, fechaHasta:date ):
     #     return vino.tieneReseñasPremiumEnPeriodo(fechaDesde, fechaHasta)
-
-    def buscarVinosYPromediar(self, tipo):
-        iterador = self.crearIterador(self._vinos)
-        if iterador is None or not isinstance(iterador, VinoIterator):
-            raise NotImplementedError
-        iterador.primero()
-        vinosFiltrados = []
-        while not iterador.haTerminado():
-            if tipo == "De Sommelier":
-                try:
-                    vinoFiltrado = iterador.actual([self._fechaDesde,  self._fechaHasta])
-                    if vinoFiltrado is not None:
-                        vinoFiltrado.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
-                        vinosFiltrados.append(vinoFiltrado)
-                except Exception as e:
-                    print("Error en buscarVinosYPromediar: ", e)
-                    raise LookupError
-            elif tipo == "Normales":
-                raise LookupError
-            elif tipo == "De Amigos":
-                raise LookupError
-            iterador.siguiente()
-        return vinosFiltrados
-
 
 
     # def buscarVinosParaReporte(self, tipo):
@@ -173,7 +202,7 @@ class GestorGenReporteRankingVinos(Iiterable):
 
                     region = vino.getRegiónBodega()
                     regionesBodegas.append(region)
-                    paisesBodegas.append(self.getPaisBodega(region))
+                    paisesBodegas.append(self.getPaisRegión(region))
                     vinosParseados += 1
             vinosParseados = 0
 
@@ -213,21 +242,6 @@ class GestorGenReporteRankingVinos(Iiterable):
             vino.promedioPremium = None
 
 
-    def tomarConfirmaciónGenReporte(self):
-        try:
-            vinosConReseñaPremium = self.buscarVinosYPromediar(self._tipoReseñaSel)
-            if vinosConReseñaPremium is not None:
-                self.generarReporte(self.ordenarPorCalificaciónPremium(vinosConReseñaPremium))
-        except LookupError:
-            self._pantalla.informarNoSePudoGenerarReporte("No fue posible generar un reporte.\n"\
-                "Puede que no hayan reseñas suficientes,\no que el tipo seleccionado no esté implementado.")
-            return
-        except NotImplementedError:
-            print("Alguna macana se mandó el programador.")
-        except Exception as e:
-            print(e)
-
-
     def crearIterador(self, elementos) -> Iiterador|None:
         if all(isinstance(e, Vino) for e in elementos):
             return VinoIterator(elementos)
@@ -257,23 +271,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         return listaOrdenadaModificable
 
 
-    def ordenarPorCalificaciónPremium(self, vinosConReseñaPremium):
-        iterador = self.crearIterador(vinosConReseñaPremium)
-        # Fail early if needed
-        if iterador is None or not isinstance(iterador, VinoIterator):
-            return
-        iterador.primero()
-        vPromOrdenados = []
-        while not iterador.haTerminado():
-            vino = iterador.actual()
-            if vino is None:
-                break
-            vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
-            iterador.siguiente()
-        return vPromOrdenados
-
-
-    def getPaisBodega(self, región):
+    def getPaisRegión(self, región):
         for pais in self._paises:
             if pais.esTuRegión(región):
                 return pais.nombre
