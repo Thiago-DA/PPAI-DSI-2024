@@ -97,7 +97,8 @@ class WindowGenReporte(QMainWindow):
     # para que vuelva a mostrar la ventana principal
     def closeEvent(self, a0):
         if a0 is not None:
-            self._ventanaPrincipal.show()
+            if self.windowTitle() != "Administración de Bonvino":
+                self._ventanaPrincipal.show()
             a0.accept()
 
 

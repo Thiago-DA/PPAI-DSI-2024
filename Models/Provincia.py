@@ -1,6 +1,5 @@
 class Provincia(object):
 
-    """Provincia dentro de un País al que pertenece la bodega"""
 
     def __init__(self, nombre, regiones):
         self._nombre = nombre
@@ -8,7 +7,6 @@ class Provincia(object):
         
     @property
     def nombre(self) -> str:
-        """Devuelve el nombre de la provincia"""
         return self._nombre
 
     @nombre.setter
@@ -26,7 +24,6 @@ class Provincia(object):
 
 
     def esTuRegión(self, región):
-        """Conocer región de la bodega """
         for region in self._regiones:
             if region.esMiRegión(región):
                 return True

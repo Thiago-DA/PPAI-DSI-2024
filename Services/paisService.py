@@ -4,7 +4,6 @@ from Services.provinciasService import ProvinciaService
 
 class PaisService(object):
 
-    """Devuelve algunos países"""
 
     def __init__(self):
         pass

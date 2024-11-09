@@ -5,7 +5,6 @@ from Services.regionService import RegionService
 
 class ProvinciaService(object):
 
-    """Devuelve algunas provincias"""
 
     def __init__(self):
         pass

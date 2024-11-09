@@ -4,7 +4,6 @@ from random import randrange
 
 class RegionService(object):
 
-    """Devuelve algunas regiones"""
 
     def __init__(self):
         pass

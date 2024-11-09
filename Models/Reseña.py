@@ -3,7 +3,6 @@ from datetime import date
 
 class Reseña(object):
 
-    """Devolución realizada por cada usuario para un vino"""
 
     def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, comentario:str, tipoReseña:str):
         self._puntaje = puntaje
@@ -24,7 +23,6 @@ class Reseña(object):
 
     @property
     def fechaReseña(self) -> date:
-        """dd/mm/yyyy, Cuándo se realizó la reseña"""
         return self._fechaReseña
 
     @fechaReseña.setter
@@ -34,7 +32,6 @@ class Reseña(object):
 
     @property
     def tipoReseña(self) -> str:
-        """Ni idea qué tipos puede haber"""
         return self._tipoReseña
 
     @tipoReseña.setter
@@ -63,11 +60,6 @@ class Reseña(object):
         
 
     def tieneFechaEnPeriodo(self, fechaDesde, fechaHasta):
-        """
-        Valida que las fechas correspondientes
-        a cada reseña estén dentro
-        del período ingresado por pantalla
-        """
         return fechaDesde <= self.fechaReseña <= fechaHasta
 
 

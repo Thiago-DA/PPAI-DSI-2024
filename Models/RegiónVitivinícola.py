@@ -1,6 +1,5 @@
 class RegiónVitivinícola(object):
 
-    """Región, dentro de una provincia, a la que pertenece una bodega"""
 
     def __init__(self, nombre, descripción):
         self._nombre = nombre
@@ -9,7 +8,6 @@ class RegiónVitivinícola(object):
 
     @property
     def nombre(self) -> str:
-        """Nombre de la región"""
         return self._nombre
 
     @nombre.setter
@@ -19,7 +17,6 @@ class RegiónVitivinícola(object):
 
     @property
     def descripción(self) -> str:
-        """Descripción de la región"""
         return self._descripción
 
     @descripción.setter
@@ -28,7 +25,6 @@ class RegiónVitivinícola(object):
 
 
     def getRegión(self) -> str:
-        """Devuelve el nombre de la región? O se supone que devuelve al objeto en sí? """
         return self.nombre
 
     def esMiRegión(self, nombreRegión) -> bool:

@@ -7,45 +7,47 @@ class VinoIterator(Iiterador):
     #     self._position:int
     #     self._collection = collection
     #     self._funcionFiltro = funcionFiltro
-    def __init__(self, collection:list[Vino], fechaDesde:datetime, fechaHasta:datetime):
+    def __init__(self, collection:list[Vino]):
         self._position:int
         self._collection = collection
-        self._fechaDesde = fechaDesde
-        self._fechaHasta = fechaHasta
+
 
     def primero(self):
         self._position = 0
+
     
     def siguiente(self):
         self._position += 1
+
         
     def haTerminado(self) -> bool:
         return self._position == len(self._collection)
     
-    #op1
-    # def actual(self) -> Vino:
-    #     return self._collection[self._position]
 
-    #op2
-    def actual(self, checkFiltrer = False) -> Vino:
-        
-        while not self.haTerminado() and checkFiltrer:
-            if self.cumpleFiltro():
-                return self._collection[self._position]
-            else:
-                self.siguiente()
+    def actual(self, filtros=[]) -> Vino|None:
+        if not isinstance(filtros, list):
+            raise NotImplementedError
+
+        if len(filtros) == 0:
+            return self._collection[self._position]
+
+        while not self.haTerminado():
+            try:
+                if self.cumpleFiltro(filtros):
+                    return self._collection[self._position]
+                else:
+                    self.siguiente()
+            except Exception as e:
+                print(e)
+                raise e
+
         return None
-    #TODO)) VER SI SE PUEDE PASAR FILTRO COMO FUNCION POR PARAMETRO
-    # def cumpleFiltro(self): 
-    #     self._funcionFiltro()
-    #op1
-    # def cumpleFiltro(self): 
-    #     return self.actual().tieneReseñasPremiumEnPeriodo((self.fechaDesde, self.fechaHasta))
-    #op2
-    def cumpleFiltro(self):
+
+
+    def cumpleFiltro(self, filtros) -> bool:
+        if not isinstance(filtros, list):
+            raise NotImplementedError
+
         vino = self._collection[self._position]
-        if vino.tieneReseñasPremiumEnPeriodo(self._fechaDesde, self._fechaHasta):
-            vino.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
-            
-            
+        return vino.tieneReseñasPremiumEnPeriodo(filtros[0], filtros[1])
         
