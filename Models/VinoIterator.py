@@ -1,6 +1,5 @@
 from Interfaces.Iiterador import Iiterador
 from Models.Vino import Vino
-from datetime import datetime
 
 class VinoIterator(Iiterador):
     # def __init__(self, collection:list[Vino], funcionFiltro:callable):
@@ -31,17 +30,14 @@ class VinoIterator(Iiterador):
         if len(filtros) == 0:
             return self._collection[self._position]
 
-        while not self.haTerminado():
-            try:
-                if self.cumpleFiltro(filtros):
-                    return self._collection[self._position]
-                else:
-                    self.siguiente()
-            except Exception as e:
-                print(e)
-                raise e
-
-        return None
+        try:
+            if self.cumpleFiltro(filtros):
+                return self._collection[self._position]
+            else:
+                return None
+        except Exception as e:
+            print(e)
+            raise e
 
 
     def cumpleFiltro(self, filtros) -> bool:

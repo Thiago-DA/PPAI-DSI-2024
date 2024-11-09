@@ -92,7 +92,7 @@ class GestorGenReporteRankingVinos(Iiterable):
     def buscarVinosYPromediar(self, tipo):
         iterador = self.crearIterador(self._vinos)
         if iterador is None or not isinstance(iterador, VinoIterator):
-            return
+            raise NotImplementedError
         iterador.primero()
         vinosFiltrados = []
         while not iterador.haTerminado():
