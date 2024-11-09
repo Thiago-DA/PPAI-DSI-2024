@@ -1,3 +1,5 @@
 *__pycache__*
 venv
 Data/Datos.db
+*.pdf
+*.xlsx
