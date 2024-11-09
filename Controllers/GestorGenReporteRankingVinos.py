@@ -238,33 +238,39 @@ class GestorGenReporteRankingVinos(Iiterable):
         return None
     
 
+    def ordenarVinosMayorAMenor(self, vino, listaOrdenada, atributo="premium"):
+        listaOrdenadaModificable = listaOrdenada[:]
+        if len(listaOrdenadaModificable) > 0:
+            for index, vinoOrd in enumerate(listaOrdenadaModificable):
+                # Posible strategy
+                if atributo == "premium":
+                    if vino.promedioPremium >= vinoOrd.promedioPremium:
+                        listaOrdenadaModificable.insert(index, vino)
+                        break
+                    elif index + 1 == len(listaOrdenadaModificable):
+                        listaOrdenadaModificable.append(vino)
+                elif atributo == "precio":
+                    # lógica ordenamiento por precio
+                    pass
+        else:
+            listaOrdenadaModificable.append(vino)
+        return listaOrdenadaModificable
+
+
     def ordenarPorCalificaciónPremium(self, vinosConReseñaPremium):
         iterador = self.crearIterador(vinosConReseñaPremium)
         # Fail early if needed
         if iterador is None or not isinstance(iterador, VinoIterator):
             return
         iterador.primero()
-        vinosPromediosOrdenados = []
+        vPromOrdenados = []
         while not iterador.haTerminado():
             vino = iterador.actual()
             if vino is None:
                 break
-
-            # Inicio algoritmo ordenamiento
-            if len(vinosPromediosOrdenados) > 0:
-                for index, vinoOrd in enumerate(vinosPromediosOrdenados):
-                    try:
-                        if vino.promedioPremium >= vinoOrd.promedioPremium:
-                            vinosPromediosOrdenados.insert(index, vino)
-                            break
-                        elif index + 1 == len(vinosPromediosOrdenados):
-                            vinosPromediosOrdenados.append(vino)
-                    except Exception as e:
-                        print("Error comparando para ordenar: ", e)
-            else:
-                vinosPromediosOrdenados.append(vino)
+            vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
             iterador.siguiente()
-        return vinosPromediosOrdenados
+        return vPromOrdenados
 
 
     def getPaisBodega(self, región):
