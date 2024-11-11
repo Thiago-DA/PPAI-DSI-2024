@@ -106,11 +106,12 @@ class GestorGenReporteRankingVinos(Iiterable):
         vPromOrdenados = []
         while not iterador.haTerminado():
             vino = iterador.actual()
-            if vino is None:
-                break
-            vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
+            if vino is not None:
+                vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
             iterador.siguiente()
         return vPromOrdenados
+
+
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
         self._fechaDesde = fechaDesde
         self._fechaHasta = fechaHasta
@@ -211,23 +212,23 @@ class GestorGenReporteRankingVinos(Iiterable):
         return None
     
 
-    def ordenarVinosMayorAMenor(self, vino, listaOrdenada, atributo="premium"):
-        listaOrdenadaModificable = listaOrdenada[:]
-        if len(listaOrdenadaModificable) > 0:
-            for index, vinoOrd in enumerate(listaOrdenadaModificable):
+    def ordenarVinosMayorAMenor(self, vino, listaParaInsertarVinoEnOrden, atributoAOrdenar="premium"):
+        listaOrdenada = listaParaInsertarVinoEnOrden[:]
+        if len(listaOrdenada) > 0:
+            for index, vinoOrd in enumerate(listaOrdenada):
                 # Posible strategy
-                if atributo == "premium":
+                if atributoAOrdenar == "premium":
                     if vino.promedioPremium >= vinoOrd.promedioPremium:
-                        listaOrdenadaModificable.insert(index, vino)
+                        listaOrdenada.insert(index, vino)
                         break
-                    elif index + 1 == len(listaOrdenadaModificable):
-                        listaOrdenadaModificable.append(vino)
-                elif atributo == "precio":
+                    elif index + 1 == len(listaOrdenada):
+                        listaOrdenada.append(vino)
+                elif atributoAOrdenar == "precio":
                     # lógica ordenamiento por precio
                     pass
         else:
-            listaOrdenadaModificable.append(vino)
-        return listaOrdenadaModificable
+            listaOrdenada.append(vino)
+        return listaOrdenada
 
 
     def getPaisRegión(self, región):

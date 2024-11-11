@@ -1,8 +1,11 @@
 from datetime import datetime
 from Models.Reseña import Reseña
+from Interfaces.Iiterador import Iiterador
+from Interfaces.Iiterable import Iiterable
+from Models.ReseñaIterator import ReseñaIterator
 
 
-class Vino(object):
+class Vino(Iiterable):
 
 
     def __init__(self, nombre, varietal, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas, bodega):
@@ -104,11 +107,23 @@ class Vino(object):
 
 
     def tieneReseñasPremiumEnPeriodo(self, fechaDesde, fechaHasta) -> bool:
-        for reseña in self.reseñas:
-            if reseña.esPremium:
-                if reseña.tieneFechaEnPeriodo(fechaDesde, fechaHasta):
-                    return True 
+        iterador = self.crearIterador(self.reseñas)
+        if iterador is None or not isinstance(iterador, ReseñaIterator):
+            raise Exception
+
+        iterador.primero()
+        while not iterador.haTerminado():
+            reseña = iterador.actual([fechaDesde, fechaHasta])
+            if reseña is not None:
+                return True
+            iterador.siguiente()
         return False
+
+
+    def crearIterador(self, elementos) -> Iiterador|None:
+        if all(isinstance(e, Reseña) for e in elementos):
+            return ReseñaIterator(elementos)
+        return None
 
     
     def promediar(self, sumatoria:float, cantidad:float):
@@ -116,13 +131,19 @@ class Vino(object):
 
 
     def calcularPromedioReseñasPremium(self, fechaDesde, fechaHasta):
+        iterador = self.crearIterador(self.reseñas)
+        if iterador is None or not isinstance(iterador, ReseñaIterator):
+            return
         puntaje_total = 0
         cantidad_reseñas = 0
-        for reseña in self.reseñas:
-            if reseña.esPremium:
-                if reseña.tieneFechaEnPeriodo(fechaDesde, fechaHasta):
-                    puntaje_total += reseña.puntaje
-                    cantidad_reseñas += 1
+
+        iterador.primero()
+        while not iterador.haTerminado():
+            reseña = iterador.actual([fechaDesde, fechaHasta])
+            if reseña is not None:
+                puntaje_total += reseña.puntaje
+                cantidad_reseñas += 1
+            iterador.siguiente()
 
         self.promedioPremium = self.promediar(puntaje_total, cantidad_reseñas)
 
