@@ -8,7 +8,7 @@ from Models.ReseñaIterator import ReseñaIterator
 class Vino(Iiterable):
 
 
-    def __init__(self, nombre, varietal, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, reseñas, bodega):
+    def __init__(self, nombre, varietal, precioARS, añada, fechaActualización, imagenEtiqueta, notaDeCataBodega, bodega):
         self._nombre = nombre
         self._varietal = varietal
         self._precioARS = precioARS
@@ -16,7 +16,7 @@ class Vino(Iiterable):
         self._fechaActualización = fechaActualización
         self._imagenEtiqueta = imagenEtiqueta
         self._notaDeCataBodega = notaDeCataBodega
-        self._reseñas = reseñas
+        self._reseñas = []
         self._bodega = bodega
         self._promedioPremium = None
         
@@ -146,6 +146,10 @@ class Vino(Iiterable):
             iterador.siguiente()
 
         self.promedioPremium = self.promediar(puntaje_total, cantidad_reseñas)
+
+
+    def añadirReseña(self, reseña:Reseña):
+        self.reseñas.append(reseña)
 
 
     def getNombreBodega(self):

@@ -20,18 +20,38 @@ class Desmaterializador:
         for v in vinosDesmat:
             # Cada índice de la tupla se corresponde con la posición
             # en que se pidió el valor en la consulta a la BD (ver método getVinosFull)
-            reseñasVino = self.desMaterializarReseñasDeVino(v[0])
-            datosRegion = [v[14], v[15]]
-            datosBodega = [v[8], v[9], v[10], v[11], v[12], v[13]]
+            idVino = v[0]
+            nombreV = v[1]
+            varietalV = v[2]
+            precioV = v[3]
+            añadaV = v[4]
+            fechaActuV = v[5]
+            imgEtiquetaV = v[6]
+            notaCataV = v[7]
+            nombreBodV = v[8]
+            latUbiBodV = v[9]
+            longUbiBodV = v[10]
+            descBodV = v[11]
+            historiaBodV = v[12]
+            perActuBodV = v[13]
+            nombreRegBodV = v[14]
+            descRegBodV = v[15]
+
+            datosRegion = [nombreRegBodV, descRegBodV]
+            datosBodega = [nombreBodV, latUbiBodV, longUbiBodV, descBodV, historiaBodV, perActuBodV]
             bodegaVino = self.desMaterializarDatosBodega(datosBodega, datosRegion)
-            vinosObj.append(
-                Vino(v[1], v[2], v[3], v[4], v[5],
-                     v[6],v[7], reseñasVino, bodegaVino)
+
+            nuevoObjVino = Vino(
+                nombreV, varietalV, precioV, añadaV, fechaActuV, imgEtiquetaV, notaCataV, bodegaVino
             )
+            reseñasVino = self.desMaterializarReseñasDeVino(idVino, nuevoObjVino)
+            for reseña in reseñasVino:
+                nuevoObjVino.añadirReseña(reseña)
+            vinosObj.append(nuevoObjVino)
         return vinosObj
 
 
-    def desMaterializarReseñasDeVino(self, idVino):
+    def desMaterializarReseñasDeVino(self, idVino, vino):
         reseñasDesmat = self._DB.getReseñasDeVino(idVino)
         reseñasObj = []
         for r in reseñasDesmat:
@@ -45,8 +65,9 @@ class Desmaterializador:
             # La lista tiene índices de 0 a 2, pero en la BD cada
             # tipo está asociado a un número de 1 a 3, por eso restamos 1
             tipoReseña = self.desMaterializarTiposReseña()[r[4] - 1]
+            comentarioRes = r[3]
             reseñasObj.append(
-                Reseña(r[0], esPremium, fechaReseña, r[3], tipoReseña)
+                Reseña(r[0], esPremium, fechaReseña, comentarioRes, tipoReseña, vino)
             )
         return reseñasObj
 

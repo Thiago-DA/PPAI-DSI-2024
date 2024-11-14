@@ -4,12 +4,13 @@ from datetime import date
 class Reseña(object):
 
 
-    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, comentario:str, tipoReseña:str):
+    def __init__(self, puntaje:int, esPremium:bool, fechaReseña:date, comentario:str, tipoReseña:str, vino):
         self._puntaje = puntaje
         self._esPremium = esPremium
         self._fechaReseña = fechaReseña
         self._tipoReseña = tipoReseña
         self._comentario = comentario
+        self._vino = vino
         
 
     @property
