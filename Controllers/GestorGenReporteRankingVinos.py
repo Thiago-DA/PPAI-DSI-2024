@@ -99,23 +99,34 @@ class GestorGenReporteRankingVinos(Iiterable):
         return None
 
 
-    def ordenarPorCalificaciónPremium(self, vinosConReseñaPremium):
-        iterador = self.crearIterador(vinosConReseñaPremium)
-        # Fail early if needed
-        if iterador is None or not isinstance(iterador, VinoIterator):
-            return
-        iterador.primero()
-        vPromOrdenados = []
-        while not iterador.haTerminado():
-            vino = iterador.actual()
-            if vino is not None:
-                try:
-                    vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
-                except Exception as e:
-                    print("Probablemente se pasaron vinos sin reseñas premium a la función. Error: ", e)
-                    raise LookupError
-            iterador.siguiente()
-        return vPromOrdenados
+    def ordenarPorCalificaciónPremium(self, listaDeVinos):
+        vinosOrdenados = []
+        for vino in listaDeVinos:
+            try:
+                vinosOrdenados = self.insertarVinoOrdenMayorAMenor(vino, vinosOrdenados)
+            except Exception as e:
+                print("Probablemente se pasaron vinos sin reseñas premium a la función. Error: ", e)
+                raise LookupError
+        return vinosOrdenados
+    
+
+    def insertarVinoOrdenMayorAMenor(self, vino, listaParaInsertar, atributoAOrdenar="premium"):
+        listaOrdenada = listaParaInsertar[:]
+        if len(listaOrdenada) > 0:
+            for index, vinoOrd in enumerate(listaOrdenada):
+                # Posible strategy
+                if atributoAOrdenar == "premium":
+                    if vino.promedioPremium >= vinoOrd.promedioPremium:
+                        listaOrdenada.insert(index, vino)
+                        break
+                    elif index + 1 == len(listaOrdenada):
+                        listaOrdenada.append(vino)
+                elif atributoAOrdenar == "precio":
+                    # lógica ordenamiento por precio
+                    pass
+        else:
+            listaOrdenada.append(vino)
+        return listaOrdenada
 
 
     def tomarFechaDesdeYHasta(self, fechaDesde:date, fechaHasta:date):
@@ -212,25 +223,6 @@ class GestorGenReporteRankingVinos(Iiterable):
         if all(isinstance(e, Vino) for e in elementos):
             return VinoIterator(elementos, filtros)
         return None
-    
-
-    def ordenarVinosMayorAMenor(self, vino, listaParaInsertarVinoEnOrden, atributoAOrdenar="premium"):
-        listaOrdenada = listaParaInsertarVinoEnOrden[:]
-        if len(listaOrdenada) > 0:
-            for index, vinoOrd in enumerate(listaOrdenada):
-                # Posible strategy
-                if atributoAOrdenar == "premium":
-                    if vino.promedioPremium >= vinoOrd.promedioPremium:
-                        listaOrdenada.insert(index, vino)
-                        break
-                    elif index + 1 == len(listaOrdenada):
-                        listaOrdenada.append(vino)
-                elif atributoAOrdenar == "precio":
-                    # lógica ordenamiento por precio
-                    pass
-        else:
-            listaOrdenada.append(vino)
-        return listaOrdenada
 
 
     def getPaisRegión(self, región):

@@ -16,7 +16,6 @@ class Iiterador(ABC):
             callable(subclass.__cumpleFiltro)
         )
 
-    @abstractmethod
 
     @abstractmethod
     def primero(self):

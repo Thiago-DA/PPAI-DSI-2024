@@ -2,11 +2,7 @@ from Interfaces.Iiterador import Iiterador
 from Models.Reseña import Reseña
 
 class ReseñaIterator(Iiterador):
-    # def __init__(self, collection:list[Vino], funcionFiltro:callable):
-    #     self._position:int
-    #     self._collection = collection
-    #     self._funcionFiltro = funcionFiltro
-    def __init__(self, collection:list[Reseña], filtros=[]):
+    def __init__(self, collection, filtros=[]):
         self._position:int
         self._collection = collection
         self._filtros = filtros
