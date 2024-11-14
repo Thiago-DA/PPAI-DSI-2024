@@ -74,7 +74,7 @@ class GestorGenReporteRankingVinos(Iiterable):
 
 
     def buscarVinosYPromediar(self, tipo):
-        iterador = self.crearIterador(self._vinos)
+        iterador = self.crearIterador(self._vinos, [self._fechaDesde, self._fechaHasta])
         if iterador is None or not isinstance(iterador, VinoIterator):
             raise NotImplementedError
         iterador.primero()
@@ -82,7 +82,7 @@ class GestorGenReporteRankingVinos(Iiterable):
         while not iterador.haTerminado():
             if tipo == "De Sommelier":
                 try:
-                    vinoFiltrado = iterador.actual([self._fechaDesde,  self._fechaHasta])
+                    vinoFiltrado = iterador.actual()
                     if vinoFiltrado is not None:
                         vinoFiltrado.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
                         vinosFiltrados.append(vinoFiltrado)
@@ -202,9 +202,9 @@ class GestorGenReporteRankingVinos(Iiterable):
             vino.promedioPremium = None
 
 
-    def crearIterador(self, elementos) -> Iiterador|None:
+    def crearIterador(self, elementos, filtros:list=[]) -> Iiterador|None:
         if all(isinstance(e, Vino) for e in elementos):
-            return VinoIterator(elementos)
+            return VinoIterator(elementos, filtros)
         # elif all(isinstance(e, Reseña) for e in elementos):
         #     return ReseñaIterator
         # elif all(isinstance(e, Pais) for e in elementos):

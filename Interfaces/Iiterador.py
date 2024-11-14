@@ -11,8 +11,12 @@ class Iiterador(ABC):
             hasattr(subclass, 'HaTerminado') and
             callable(subclass.haterminado) and
             hasattr(subclass, 'Actual') and
-            callable(subclass.actual)
+            callable(subclass.actual) and
+            hasattr(subclass, '__cumpleFiltro') and
+            callable(subclass.__cumpleFiltro)
         )
+
+    @abstractmethod
 
     @abstractmethod
     def primero(self):
@@ -24,8 +28,8 @@ class Iiterador(ABC):
     def haTerminado(self) -> bool:
         raise NotImplementedError
     @abstractmethod
-    def actual(self, filtros:object) -> object|None:
+    def actual(self) -> object|None:
         raise NotImplementedError
     @abstractmethod
-    def cumpleFiltro(self, filtros:object) -> bool:
+    def _cumpleFiltro(self, filtros:object) -> bool:
         raise NotImplementedError

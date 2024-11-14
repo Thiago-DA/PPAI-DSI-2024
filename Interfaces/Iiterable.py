@@ -1,4 +1,3 @@
-from typing import Type
 from abc import ABC, ABCMeta, abstractmethod
 from Interfaces.Iiterador import Iiterador
 
@@ -9,6 +8,6 @@ class Iiterable(ABC, metaclass=ABCMeta):
             callable(subclass.creariterador))
     
     @abstractmethod
-    def crearIterador(self, elementos) -> Iiterador|None:
+    def crearIterador(self, elementos, filtros:list=[]) -> Iiterador|None:
         raise NotImplementedError
 
