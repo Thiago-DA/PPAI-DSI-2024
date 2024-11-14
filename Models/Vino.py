@@ -133,7 +133,7 @@ class Vino(Iiterable):
     def calcularPromedioReseñasPremium(self, fechaDesde, fechaHasta):
         iterador = self.crearIterador(self.reseñas, [fechaDesde, fechaHasta])
         if iterador is None or not isinstance(iterador, ReseñaIterator):
-            return
+            return None
         puntaje_total = 0
         cantidad_reseñas = 0
 
@@ -145,7 +145,11 @@ class Vino(Iiterable):
                 cantidad_reseñas += 1
             iterador.siguiente()
 
-        self.promedioPremium = self.promediar(puntaje_total, cantidad_reseñas)
+        if puntaje_total > 0:
+            promedio = self.promediar(puntaje_total, cantidad_reseñas)
+            self.promedioPremium = promedio
+            return promedio
+        return None
 
 
     def añadirReseña(self, reseña:Reseña):

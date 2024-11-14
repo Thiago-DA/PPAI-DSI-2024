@@ -62,7 +62,8 @@ class GestorGenReporteRankingVinos(Iiterable):
         try:
             vinosConReseñaPremium = self.buscarVinosYPromediar(self._tipoReseñaSel)
             if vinosConReseñaPremium is not None:
-                self.generarReporte(self.ordenarPorCalificaciónPremium(vinosConReseñaPremium))
+                vinosOrdenados = self.ordenarPorCalificaciónPremium(vinosConReseñaPremium)
+                self.generarReporte(vinosOrdenados)
         except LookupError:
             self._pantalla.informarNoSePudoGenerarReporte("No fue posible generar un reporte.\n"\
                 "Puede que no hayan reseñas suficientes,\no que el tipo seleccionado no esté implementado.")
@@ -82,10 +83,9 @@ class GestorGenReporteRankingVinos(Iiterable):
         while not iterador.haTerminado():
             if tipo == "De Sommelier":
                 try:
-                    vinoFiltrado = iterador.actual()
-                    if vinoFiltrado is not None:
-                        vinoFiltrado.calcularPromedioReseñasPremium(self._fechaDesde, self._fechaHasta)
-                        vinosFiltrados.append(vinoFiltrado)
+                    vinoFiltradoConPromedio = iterador.actual()
+                    if vinoFiltradoConPromedio is not None:
+                        vinosFiltrados.append(vinoFiltradoConPromedio)
                 except Exception as e:
                     print("Error en buscarVinosYPromediar: ", e)
                     raise LookupError
@@ -94,7 +94,9 @@ class GestorGenReporteRankingVinos(Iiterable):
             elif tipo == "De Amigos":
                 raise LookupError
             iterador.siguiente()
-        return vinosFiltrados
+        if len(vinosFiltrados) > 0:
+            return vinosFiltrados
+        return None
 
 
     def ordenarPorCalificaciónPremium(self, vinosConReseñaPremium):
@@ -107,7 +109,11 @@ class GestorGenReporteRankingVinos(Iiterable):
         while not iterador.haTerminado():
             vino = iterador.actual()
             if vino is not None:
-                vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
+                try:
+                    vPromOrdenados = self.ordenarVinosMayorAMenor(vino, vPromOrdenados)
+                except Exception as e:
+                    print("Probablemente se pasaron vinos sin reseñas premium a la función. Error: ", e)
+                    raise LookupError
             iterador.siguiente()
         return vPromOrdenados
 

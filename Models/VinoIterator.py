@@ -43,5 +43,8 @@ class VinoIterator(Iiterador):
             raise NotImplementedError
 
         vino = self._collection[self._position]
-        return vino.tieneReseñasPremiumEnPeriodo(filtros[0], filtros[1])
+        promedio = vino.calcularPromedioReseñasPremium(filtros[0], filtros[1])
+        if promedio is not None:
+            return True
+        return False
         
