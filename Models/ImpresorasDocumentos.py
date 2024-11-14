@@ -1,6 +1,7 @@
 import xlsxwriter
 import subprocess
 import os
+from sys import platform
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -54,7 +55,8 @@ class ImpresoraExcel(ImpresoraReportes):
                 worksheet.write(f'G{i+2}', str(paisesBod[i]))
 
             workbook.close()
-            subprocess.run(["xdg-open", nombreArchivo])
+            if platform == "linux" or platform == "linux2":
+                subprocess.run(["xdg-open", nombreArchivo])
             return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
         except:
             return [False, ""]
@@ -97,7 +99,8 @@ class ImpresoraPDF(ImpresoraReportes):
                 t.textLine("----------------------------------")
             c.drawText(t)
             c.save()
-            subprocess.run(["xdg-open", nombreArchivo])
+            if platform == "linux" or platform == "linux2":
+                subprocess.run(["xdg-open", nombreArchivo])
             return [True, f"El reporte fue generado con éxito en la carpeta '{os.getcwd()}''"]
         except:
             return [False, ""]
