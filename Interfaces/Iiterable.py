@@ -8,6 +8,6 @@ class Iiterable(ABC, metaclass=ABCMeta):
             callable(subclass.creariterador))
     
     @abstractmethod
-    def crearIterador(self, elementos, filtros:list=[]) -> Iiterador|None:
+    def crearIterador(self, elementos, filtros=[]) -> Iiterador|None:
         raise NotImplementedError
 

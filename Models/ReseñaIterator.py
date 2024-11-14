@@ -6,7 +6,7 @@ class ReseñaIterator(Iiterador):
     #     self._position:int
     #     self._collection = collection
     #     self._funcionFiltro = funcionFiltro
-    def __init__(self, collection:list[Reseña], filtros:list=[]):
+    def __init__(self, collection:list[Reseña], filtros=[]):
         self._position:int
         self._collection = collection
         self._filtros = filtros
@@ -25,10 +25,10 @@ class ReseñaIterator(Iiterador):
     
 
     def actual(self) -> Reseña|None:
-        if len(self._filtros) == 0:
-            return self._collection[self._position]
-
         try:
+            if len(self._filtros) == 0:
+                return self._collection[self._position]
+
             if self._cumpleFiltro(self._filtros):
                 return self._collection[self._position]
             else:

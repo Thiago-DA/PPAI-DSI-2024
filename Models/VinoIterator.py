@@ -6,7 +6,7 @@ class VinoIterator(Iiterador):
     #     self._position:int
     #     self._collection = collection
     #     self._funcionFiltro = funcionFiltro
-    def __init__(self, collection:list[Vino], filtros:list=[]):
+    def __init__(self, collection:list[Vino], filtros=[]):
         self._position:int
         self._collection = collection
         self._filtros = filtros
@@ -25,10 +25,10 @@ class VinoIterator(Iiterador):
     
 
     def actual(self) -> Vino|None:
-        if len(self._filtros) == 0:
-            return self._collection[self._position]
-
         try:
+            if len(self._filtros) == 0:
+                return self._collection[self._position]
+
             if self._cumpleFiltro(self._filtros):
                 return self._collection[self._position]
             else:
@@ -43,8 +43,5 @@ class VinoIterator(Iiterador):
             raise NotImplementedError
 
         vino = self._collection[self._position]
-        promedio = vino.calcularPromedioReseñasPremium(filtros[0], filtros[1])
-        if promedio is not None:
-            return True
-        return False
+        return vino.comprobarYCalcularPromPremium(filtros[0], filtros[1])
         

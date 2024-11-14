@@ -208,13 +208,9 @@ class GestorGenReporteRankingVinos(Iiterable):
             vino.promedioPremium = None
 
 
-    def crearIterador(self, elementos, filtros:list=[]) -> Iiterador|None:
+    def crearIterador(self, elementos, filtros=[]) -> Iiterador|None:
         if all(isinstance(e, Vino) for e in elementos):
             return VinoIterator(elementos, filtros)
-        # elif all(isinstance(e, Reseña) for e in elementos):
-        #     return ReseñaIterator
-        # elif all(isinstance(e, Pais) for e in elementos):
-        #     return PaisIterator 
         return None
     
 
