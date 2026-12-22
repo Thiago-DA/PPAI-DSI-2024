@@ -1,8 +1,9 @@
-# Interfaz funcional pero nada bonita
-https://github.com/Thiago-DA/PPAI-DSI-2024/assets/110916465/e4f438ac-604e-4fc7-9091-2dc4ddd3bb57
+# ¿Qué es?
+Implementación en python y QT 6 de un Caso de Uso para la generación de reportes de una especie de red social de somelieres. En el historial del repositorio se observa el flujo desde una implementación inicial, trabajando con objetos en memoria, hasta la aplicación de los patrones de diseño Iterator y Singleton, así como también la incorporación de una Base de Datos.
+No se utilizó IA en ningún momento durante el desarrollo del trabajo.
 
-# Para evitar conflictos de código
-Trabajamos cada uno en una rama propia y nos ponemos de acuerdo por Discord/WhatsApp para hacer un merge a master, o bien se crea un Pull Request para hacer merge, cualquiera de las dos.
+# Demo desactualizada
+https://github.com/Thiago-DA/PPAI-DSI-2024/assets/110916465/e4f438ac-604e-4fc7-9091-2dc4ddd3bb57
 
 # Instalación de dependencias
 
